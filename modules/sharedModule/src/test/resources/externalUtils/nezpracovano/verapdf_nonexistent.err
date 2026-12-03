@@ -1,0 +1,4 @@
+pro 03, 2026 3:58:33 ODP. org.verapdf.apps.utils.ApplicationUtils filterPdfFiles
+SEVERE: File /data/neexistuje-xyz.pdf doesn't exist.
+pro 03, 2026 3:58:33 ODP. org.verapdf.cli.VeraPdfCliProcessor processFilePaths
+SEVERE: There are no files to process.

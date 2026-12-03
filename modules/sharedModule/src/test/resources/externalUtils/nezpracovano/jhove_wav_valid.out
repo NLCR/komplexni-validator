@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jhove xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schema.openpreservation.org/ois/xml/ns/jhove" xsi:schemaLocation="http://schema.openpreservation.org/ois/xml/ns/jhove https://schema.openpreservation.org/ois/xml/xsd/jhove/1.10/jhove.xsd" name="Jhove" release="1.34.0" date="2025-07-02">
+ <date>2026-12-03T15:58:22+01:00</date>
+ <repInfo uri="file:////data/01-valid.wav">
+  <reportingModule release="1.8.3" date="2024-03-05">WAVE-hul</reportingModule>
+  <lastModified>2026-12-03T15:57:46+01:00</lastModified>
+  <size>89756226</size>
+  <format>WAVE</format>
+  <status>Well-Formed and valid</status>
+  <sigMatch>
+  <module>WAVE-hul</module>
+  </sigMatch>
+  <messages>
+   <message offset="12" severity="info" id="WAVE-HUL-7" infoLink="https://github.com/openpreserve/jhove/wiki/WAVE-hul-Messages#wave-hul-7">Ignored unrecognized chunk: "JUNK"</message>
+  </messages>
+  <mimeType>audio/vnd.wave; codec=1</mimeType>
+  <profiles>
+   <profile>PCMWAVEFORMAT</profile>
+   <profile>BWF</profile>
+  </profiles>
+  <properties>
+   <property>
+    <name>WAVEMetadata</name>
+    <values arity="List" type="Property">
+    <property>
+     <name>AESAudioMetadata</name>
+     <values arity="Scalar" type="AESAudioMetadata">
+      <value>
+      <aes:audioObject xmlns:aes="http://www.aes.org/audioObject" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="J4" analogDigitalFlag="FILE_DIGITAL" disposition="Validated by JHOVE" schemaVersion="1.0.0">
+       <aes:format specificationVersion="">WAVE</aes:format>
+       <aes:audioDataEncoding>PCM audio in integer format</aes:audioDataEncoding>
+       <aes:byteOrder>LITTLE_ENDIAN</aes:byteOrder>
+       <aes:firstSampleOffset>80</aes:firstSampleOffset>
+       <aes:use useType="OTHER" otherType="JHOVE_validation"/>
+       <aes:primaryIdentifier identifierType="FILE_NAME">/data/01-valid.wav</aes:primaryIdentifier>
+       <aes:face direction="NONE" ID="J3" audioObjectRef="J4" label="Face">
+        <aes:timeline>
+         <aes:startTime editRate="96000" factorNumerator="1" factorDenominator="1">0</aes:startTime>
+         <aes:duration editRate="96000" factorNumerator="1" factorDenominator="1">14959215</aes:duration>
+        </aes:timeline>
+        <aes:region ID="J2" formatRef="J1" faceRef="J3" label="BuiltByJHOVE">
+         <aes:timeRange>
+          <aes:startTime editRate="96000" factorNumerator="1" factorDenominator="1">0</aes:startTime>
+          <aes:duration editRate="96000" factorNumerator="1" factorDenominator="1">14959215</aes:duration>
+         </aes:timeRange>
+         <aes:numChannels>2</aes:numChannels>
+         <aes:stream ID="J90" label="JHOVE" faceRegionRef="J2">
+          <aes:channelAssignment channelNum="0"/>
+         </aes:stream>
+         <aes:stream ID="J91" label="JHOVE" faceRegionRef="J2">
+          <aes:channelAssignment channelNum="1"/>
+         </aes:stream>
+        </aes:region>
+       </aes:face>
+       <aes:formatList>
+        <aes:formatRegion ID="J1" xsi:type="aes:formatRegionType" ownerRef="J2" label="JHOVE">
+         <aes:bitDepth>24</aes:bitDepth>
+         <aes:sampleRate>96000</aes:sampleRate>
+        </aes:formatRegion>
+       </aes:formatList>
+      </aes:audioObject>
+      </value>
+     </values>
+    </property>
+    <property>
+     <name>CompressionCode</name>
+     <values arity="Scalar" type="String">
+      <value>PCM audio in integer format</value>
+     </values>
+    </property>
+    <property>
+     <name>AverageBytesPerSecond</name>
+     <values arity="Scalar" type="Long">
+      <value>576000</value>
+     </values>
+    </property>
+    <property>
+     <name>BlockAlign</name>
+     <values arity="Scalar" type="Integer">
+      <value>6</value>
+     </values>
+    </property>
+    <property>
+     <name>Data</name>
+     <values arity="Scalar" type="Property">
+     <property>
+      <name>DataLength</name>
+      <values arity="Scalar" type="Long">
+       <value>89755290</value>
+      </values>
+     </property>
+     </values>
+    </property>
+    <property>
+     <name>BroadcastAudioExtension</name>
+     <values arity="List" type="Property">
+     <property>
+      <name>Description</name>
+      <values arity="Scalar" type="String">
+       <value>CollectionID: NM-CMH. SourceObjectID: GG05. FileUse: Preservation Master. OriginalFileName: MC-GG05-01-01-01</value>
+      </values>
+     </property>
+     <property>
+      <name>Originator</name>
+      <values arity="Scalar" type="String">
+       <value>WaveLab Pro 9.0.30</value>
+      </values>
+     </property>
+     <property>
+      <name>OriginatorReference</name>
+      <values arity="Scalar" type="String">
+       <value>_________________142910404847617</value>
+      </values>
+     </property>
+     <property>
+      <name>OriginationDate</name>
+      <values arity="Scalar" type="String">
+       <value>2017-08-07</value>
+      </values>
+     </property>
+     <property>
+      <name>OriginationTime</name>
+      <values arity="Scalar" type="String">
+       <value>14:29:10</value>
+      </values>
+     </property>
+     <property>
+      <name>TimeReference</name>
+      <values arity="Scalar" type="Long">
+       <value>0</value>
+      </values>
+     </property>
+     <property>
+      <name>Version</name>
+      <values arity="Scalar" type="Integer">
+       <value>2</value>
+      </values>
+     </property>
+     <property>
+      <name>UMID</name>
+      <values arity="Scalar" type="String">
+       <value>060A2B3401010101010102211300000030375AADE1B1426BBED2BFA9D5CF0AE4</value>
+      </values>
+     </property>
+     <property>
+      <name>LoudnessValue</name>
+      <values arity="Scalar" type="String">
+       <value>-22,26</value>
+      </values>
+     </property>
+     <property>
+      <name>LoudnessRange</name>
+      <values arity="Scalar" type="String">
+       <value>10,79</value>
+      </values>
+     </property>
+     <property>
+      <name>MaxTruePeakLevel</name>
+      <values arity="Scalar" type="String">
+       <value>-4,13</value>
+      </values>
+     </property>
+     <property>
+      <name>MaxMomentaryLoudness</name>
+      <values arity="Scalar" type="String">
+       <value>-11,56</value>
+      </values>
+     </property>
+     <property>
+      <name>MaxShortTermLoudness</name>
+      <values arity="Scalar" type="String">
+       <value>-16,78</value>
+      </values>
+     </property>
+     <property>
+      <name>CodingHistory</name>
+      <values arity="Scalar" type="String">
+       <value>A=ANALOG,M=mono,T=Technics SP-15; SFNN015N01; Shure N78S; 78 rpm; phonograph record; FLAT; HighCutFilter=4kHz,
+A=PCM,F=96000,W=24,M=mono,T=VADLYD; MD12 MK4; SNMD124098; A/D, A=PCM,F=96000,W=24,M=mono,T=Prism Media; Orpheus Firewire; SN01642; DIO</value>
+      </values>
+     </property>
+     </values>
+    </property>
+    </values>
+   </property>
+  </properties>
+ </repInfo>
+</jhove>

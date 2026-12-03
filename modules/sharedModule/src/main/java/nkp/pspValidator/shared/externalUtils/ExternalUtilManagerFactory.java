@@ -161,6 +161,7 @@ public class ExternalUtilManagerFactory {
     /**
      * Znak zpracování souboru (element processedFileEvidence, volitelný): regexp, který musí být v daném proudu
      * výstupu, např. &lt;processedFileEvidence stream="STDOUT"&gt;Consumed [0-9,]+ tile-part&lt;/processedFileEvidence&gt;.
+     * Volitelný atribut onlyIfProfileSilent (true/false, výchozí false), viz {@link UtilHandler.ProcessedEvidence}.
      */
     private static UtilHandler.ProcessedEvidence parseProcessedEvidence(ExternalUtil util, String executionName, OperatingSystem os, Element evidenceEl) throws ValidatorConfigurationException {
         if (evidenceEl == null) {
@@ -177,8 +178,12 @@ public class ExternalUtilManagerFactory {
         if (regexp.isEmpty()) {
             throw new ValidatorConfigurationException("%s: chybí regulární výraz", where);
         }
+        String onlyIfProfileSilent = evidenceEl.getAttribute("onlyIfProfileSilent").trim();
+        if (!onlyIfProfileSilent.isEmpty() && !"true".equals(onlyIfProfileSilent) && !"false".equals(onlyIfProfileSilent)) {
+            throw new ValidatorConfigurationException("%s: neplatná hodnota onlyIfProfileSilent '%s' (true nebo false)", where, onlyIfProfileSilent);
+        }
         try {
-            return new UtilHandler.ProcessedEvidence(stream, regexp);
+            return new UtilHandler.ProcessedEvidence(stream, regexp, "true".equals(onlyIfProfileSilent));
         } catch (PatternSyntaxException e) {
             throw new ValidatorConfigurationException("%s: neplatný regulární výraz: %s", where, e.getDescription());
         }

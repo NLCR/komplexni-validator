@@ -1,6 +1,7 @@
 package nkp.pspValidator.shared.externalUtils;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Arrays;
@@ -14,6 +15,7 @@ public class CliCommand {
 
     private final String[] command;
     private final Map<String, String> extraEnvironment;
+    private final File workingDirectory;
 
     public CliCommand(String[] command) {
         this(command, Collections.emptyMap());
@@ -24,8 +26,16 @@ public class CliCommand {
      *                         (např. cesta ke knihovnám nástroje, viz {@link LibraryPathEnvironment})
      */
     public CliCommand(String[] command, Map<String, String> extraEnvironment) {
+        this(command, extraEnvironment, null);
+    }
+
+    /**
+     * @param workingDirectory pracovní adresář spouštěného procesu, null = pracovní adresář validátoru
+     */
+    public CliCommand(String[] command, Map<String, String> extraEnvironment, File workingDirectory) {
         this.command = command;
         this.extraEnvironment = extraEnvironment == null ? Collections.emptyMap() : extraEnvironment;
+        this.workingDirectory = workingDirectory;
     }
 
     public Result execute() throws CliCommandException {
@@ -33,6 +43,9 @@ public class CliCommand {
             //System.out.println("command: " + this);
             ProcessBuilder builder = new ProcessBuilder(command);
             builder.environment().putAll(extraEnvironment);
+            if (workingDirectory != null) {
+                builder.directory(workingDirectory);
+            }
             Process process = builder.start();
             //TODO: perhaps thread pooling here
 

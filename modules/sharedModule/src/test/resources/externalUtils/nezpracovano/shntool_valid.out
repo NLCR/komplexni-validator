@@ -1,0 +1,33 @@
+-------------------------------------------------------------------------------
+File name:                    /data/01-valid.wav
+Handled by:                   wav format module
+Length:                       2:35.825
+WAVE format:                  0x0001 (Microsoft PCM)
+Channels:                     2
+Bits/sample:                  24
+Samples/sec:                  96000
+Average bytes/sec:            576000
+Rate (calculated):            576000
+Block align:                  6
+Header size:                  80 bytes
+Data size:                    89755290 bytes
+Chunk size:                   89756218 bytes
+Total size (chunk size + 8):  89756226 bytes
+Actual file size:             89756226
+File is compressed:           no
+Compression ratio:            1.0000
+CD-quality properties:
+  CD quality:                 no
+  Cut on sector boundary:     n/a
+  Sector misalignment:        n/a
+  Long enough to be burned:   n/a
+WAVE properties:
+  Non-canonical header:       yes
+  Extra RIFF chunks:          yes (856 bytes)
+Possible problems:
+  File contains ID3v2 tag:    no
+  Data chunk block-aligned:   yes
+  Inconsistent header:        no
+  File probably truncated:    no
+  Junk appended to file:      no
+  Odd data size has pad byte: n/a

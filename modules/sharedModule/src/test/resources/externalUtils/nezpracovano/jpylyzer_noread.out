@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jpylyzer xmlns="http://openpreservation.org/ns/jpylyzer/v2/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://openpreservation.org/ns/jpylyzer/v2/ http://jpylyzer.openpreservation.org/jpylyzer-v-2-2.xsd">
+<toolInfo>
+    <toolName>jpylyzer</toolName>
+    <toolVersion>2.2.1</toolVersion>
+</toolInfo>
+<file>
+    <fileInfo>
+        <fileName>noread.jp2</fileName>
+        <filePath>/data/noread.jp2</filePath>
+        <fileSizeInBytes>4596633</fileSizeInBytes>
+        <fileLastModified>2026-12-03T15:57:49.747740</fileLastModified>
+    </fileInfo>
+    <statusInfo>
+        <success>False</success>
+        <failureMessage>unknown error, please report to developers by creating an issue at https://github.com/openpreserve/jpylyzer/issues</failureMessage>
+    </statusInfo>
+    <isValid format="jp2">False</isValid>
+    <tests/>
+    <properties/>
+    <warnings>
+        <warning>unknown error, please report to developers by creating an issue at https://github.com/openpreserve/jpylyzer/issues</warning>
+    </warnings>
+</file>
+</jpylyzer>

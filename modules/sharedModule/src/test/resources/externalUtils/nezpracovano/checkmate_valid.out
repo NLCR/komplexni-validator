@@ -1,0 +1,11 @@
+SUMMARY: /data/01-valid.mp3
+    version                       MPEG v1.0
+    layer                         3
+    bitrate                       128000 bps
+    samplerate                    44100 Hz
+    frames                        5968
+    time                          2:35.898
+    unidentified                  0 b (0%)
+    errors                        none
+    result                        Ok
+

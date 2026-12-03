@@ -6,6 +6,7 @@ import nkp.pspValidator.shared.externalUtils.UtilHandler.CommandData;
 import nkp.pspValidator.shared.externalUtils.UtilHandler.Parser;
 
 import java.io.File;
+import java.nio.charset.Charset;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -225,7 +226,7 @@ public class ExternalUtilManager {
     public ExecutionOutcome runUtilExecutionChecked(ExternalUtilExecution utilExecution, File targetFile) throws CliCommand.CliCommandException {
         UtilHandler utilHandler = utilExecutionHandlers.get(utilExecution);
         CliCommand.Result result = execute(utilHandler, targetFile);
-        return utilHandler.evaluateExecution(result);
+        return utilHandler.evaluateExecution(result, targetFile);
     }
 
     /** Nastavení spuštění nástroje (příkaz, parser, posouzení výsledku), nebo null, když spuštění není definováno. */
@@ -233,12 +234,115 @@ public class ExternalUtilManager {
         return utilExecutionHandlers.get(utilExecution);
     }
 
+    /** Windows: validátor běží na Windows (jen tam se nástroj někdy spouští v adresáři souboru) */
+    private boolean windowsHost = Platform.detectOs().getOperatingSystem() == OperatingSystem.WINDOWS;
+    /** znaková sada, ve které Windows předá argumenty programům, které je nečtou v Unicode (systémová sada ANSI) */
+    private Charset argumentCharset = nativeCharset();
+
+    private static Charset nativeCharset() {
+        try {
+            return Charset.forName(System.getProperty("sun.jnu.encoding"));
+        } catch (RuntimeException e) {
+            return Charset.defaultCharset();
+        }
+    }
+
+    /** Jen pro testy: chování jako na Windows (nebo mimo Windows) se systémovou znakovou sadou argumentCharset. */
+    void setHost(boolean windowsHost, Charset argumentCharset) {
+        this.windowsHost = windowsHost;
+        this.argumentCharset = argumentCharset;
+    }
+
+    /**
+     * Spustí nástroj nad souborem. Nástroj běžně dostane absolutní cestu souboru. Na Windows by ale některá cesta
+     * k nástroji nedošla (viz {@link #runsInFileDirectory}): pak nástroj běží v adresáři souboru a dostane jen název
+     * souboru, takže se cesta k balíku do příkazu vůbec nedostane.
+     */
     private CliCommand.Result execute(UtilHandler utilHandler, File targetFile) throws CliCommand.CliCommandException {
-        String[] command = buildCommand(utilHandler.getCommandData(), targetFile);
-        return new CliCommand(command, libraryEnvironment(utilHandler.getCommandData())).execute();
+        CommandData commandData = utilHandler.getCommandData();
+        String program = buildCommand(commandData, targetFile, false)[0];
+        checkBatchFileArgument(program, targetFile);
+        Map<String, String> environment = libraryEnvironment(commandData);
+        if (!runsInFileDirectory(windowsHost, argumentCharset, program, targetFile)) {
+            return new CliCommand(buildCommand(commandData, targetFile, false), environment).execute();
+        }
+        environment = new HashMap<>(environment);
+        // cmd.exe jinak hledá programy nejdřív v pracovním adresáři: dávka nástroje (jhove.bat volá „java“) by spustila
+        // java.bat nebo java.exe podstrčený v adresáři balíku
+        environment.put("NoDefaultCurrentDirectoryInExePath", "1");
+        return new CliCommand(buildCommand(commandData, targetFile, true), environment, targetFile.getAbsoluteFile().getParentFile()).execute();
+    }
+
+    /** znaky, které cmd.exe v argumentu dávky vykládá jako součást příkazu */
+    private static final String BATCH_FILE_UNSAFE_CHARS = "&|<>^%\"";
+
+    private static boolean isBatchFile(String program) {
+        String lower = program.toLowerCase();
+        return lower.endsWith(".bat") || lower.endsWith(".cmd");
+    }
+
+    private static int indexOfBatchFileUnsafeChar(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            if (BATCH_FILE_UNSAFE_CHARS.indexOf(text.charAt(i)) >= 0) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * Na Windows se nástroj spustí v adresáři souboru (a dostane jen jeho název), když by absolutní cesta k nástroji
+     * nedošla v pořádku:
+     * <ul>
+     * <li>cesta obsahuje znak mimo systémovou znakovou sadu (např. azbuka v českých Windows): nástroje v Javě (JHOVE,
+     * veraPDF, EPUBCheck) a Kakadu, shntool a MP3val čtou argumenty v této sadě a dostaly by místo znaku otazník
+     * (issue #32);</li>
+     * <li>nástroj je dávka (.bat, .cmd) a adresář obsahuje znak &amp; | &lt; &gt; ^ % ", který by cmd.exe vyložil jako
+     * součást příkazu.</li>
+     * </ul>
+     * Jinde a u ostatních cest se nic nemění (absolutní cesta, pracovní adresář validátoru).
+     */
+    static boolean runsInFileDirectory(boolean windowsHost, Charset argumentCharset, String program, File targetFile) {
+        if (!windowsHost) {
+            return false;
+        }
+        File absolute = targetFile.getAbsoluteFile();
+        if (!argumentCharset.newEncoder().canEncode(absolute.getPath())) {
+            return true;
+        }
+        File directory = absolute.getParentFile();
+        return isBatchFile(program) && directory != null && indexOfBatchFileUnsafeChar(directory.getPath()) >= 0;
+    }
+
+    /**
+     * Dávku (.bat, .cmd) spouští Windows přes cmd.exe, který znaky &amp; | &lt; &gt; ^ % " v argumentu vykládá jako
+     * součást příkazu (&amp; by spustil další příkaz). Soubor s takovým názvem se dávce nepředá; takový znak v adresáři
+     * řeší spuštění v adresáři souboru.
+     */
+    static void checkBatchFileArgument(String program, File targetFile) throws CliCommand.CliCommandException {
+        if (!isBatchFile(program)) {
+            return;
+        }
+        String name = targetFile.getName();
+        int index = indexOfBatchFileUnsafeChar(name);
+        if (index >= 0) {
+            throw new CliCommand.CliCommandException(
+                    "název souboru obsahuje znak '" + name.charAt(index) + "', se kterým nelze spustit dávku nástroje (& | < > ^ % \")");
+        }
     }
 
     private String[] buildCommand(CommandData commandData, File targetFile) {
+        return buildCommand(commandData, targetFile, false);
+    }
+
+    /**
+     * Příkaz podle externalUtils.xml: ${UTIL_PATH} je adresář nástroje (prázdný, když se nástroj hledá v PATH),
+     * ${TARGET_FILE} absolutní cesta souboru. Pro spuštění v adresáři souboru (inFileDirectory) je ${TARGET_FILE} jen
+     * název souboru (s předponou „.“ a oddělovačem, když začíná pomlčkou, aby ho nástroj nevzal jako přepínač)
+     * a prázdné ${UTIL_PATH} v argumentech (např. „java -jar ${UTIL_PATH}epubcheck.jar“) se nahradí pracovním
+     * adresářem validátoru, ke kterému se taková cesta vztahovala.
+     */
+    static String[] buildCommand(CommandData commandData, File targetFile, boolean inFileDirectory) {
         String utilPath = commandData.getPath() == null ? "" : commandData.getPath().getAbsolutePath();
         if (!utilPath.isEmpty() && !utilPath.endsWith(File.separator)) {
             utilPath = utilPath + File.separatorChar;
@@ -246,9 +350,18 @@ public class ExternalUtilManager {
 
         String[] result = commandData.getRawCommand().split("\\s");
         for (int i = 0; i < result.length; i++) {
-            result[i] = result[i].replace("${UTIL_PATH}", utilPath);
+            String utilPathHere = utilPath;
+            if (inFileDirectory && utilPath.isEmpty() && i > 0) {
+                utilPathHere = new File("").getAbsolutePath() + File.separatorChar;
+            }
+            result[i] = result[i].replace("${UTIL_PATH}", utilPathHere);
             if (targetFile != null) {
-                result[i] = result[i].replace("${TARGET_FILE}", targetFile.getAbsolutePath());
+                String target = targetFile.getAbsolutePath();
+                if (inFileDirectory) {
+                    String name = targetFile.getName();
+                    target = name.startsWith("-") ? "." + File.separator + name : name;
+                }
+                result[i] = result[i].replace("${TARGET_FILE}", target);
             }
         }
         return result;

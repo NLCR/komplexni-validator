@@ -60,32 +60,55 @@ public class UtilHandler {
 
     /**
      * Posoudí spuštění nad souborem: návratový kód podle {@link ExitCodePolicy}, pak znak zpracování souboru
-     * ({@link ProcessedEvidence}). Bez nastavení (starší konfigurace) vrátí jen výstup jako dřív.
+     * ({@link ProcessedEvidence}). Neočekávaný kód je selhání. Chybějící znak je selhání také, jen u znaku
+     * s {@link ProcessedEvidence#isOnlyIfProfileSilent()} o něm rozhodne až profil (hláška se použije, když profil
+     * sám nic nenašel). Bez nastavení (starší konfigurace) vrátí jen výstup jako dřív.
      */
     public ExecutionOutcome evaluateExecution(CliCommand.Result result) {
+        return evaluateExecution(result, null);
+    }
+
+    /**
+     * @param targetFile soubor, nad kterým nástroj běžel (jeho adresář se z úryvku výstupu v hlášce vypustí), nebo null
+     */
+    public ExecutionOutcome evaluateExecution(CliCommand.Result result, File targetFile) {
         if (exitCodePolicy != null) {
             String failure = exitCodePolicy.describeFailure(result.getExitValue());
             if (failure != null) {
-                return ExecutionOutcome.failed(failure + ", " + outputExcerpt(result));
+                return ExecutionOutcome.failed(failure + ", " + outputExcerpt(result, targetFile));
             }
         }
-        String output = parseOutput(result);
         if (processedEvidence != null && !processedEvidence.isFoundIn(result)) {
-            return ExecutionOutcome.withoutEvidence(output,
-                    "ve výstupu chybí údaj o zpracování souboru (kód " + result.getExitValue() + "), " + outputExcerpt(result));
+            String message = "ve výstupu chybí údaj o zpracování souboru (kód " + result.getExitValue() + "), " + outputExcerpt(result, targetFile);
+            return processedEvidence.isOnlyIfProfileSilent()
+                    ? ExecutionOutcome.withoutEvidence(parseOutput(result), message)
+                    : ExecutionOutcome.failed(message);
         }
-        return ExecutionOutcome.completed(output);
+        return ExecutionOutcome.completed(parseOutput(result));
     }
 
     /**
      * Začátek výstupu nástroje pro hlášku: neprázdné řádky stderr (a za nimi stdout) spojené mezerou, nejvýš
-     * {@link #OUTPUT_EXCERPT_MAX_LENGTH} znaků („výstup: …“), nebo „bez výstupu“.
+     * {@link #OUTPUT_EXCERPT_MAX_LENGTH} znaků („výstup: …“), nebo „bez výstupu“. Z výstupu v XML se berou jen texty
+     * elementů. Adresář souboru targetFile (nástroje ho do výstupu doplňují sami) se vypustí, zůstane název souboru.
      */
     static String outputExcerpt(CliCommand.Result result) {
+        return outputExcerpt(result, null);
+    }
+
+    static String outputExcerpt(CliCommand.Result result, File targetFile) {
+        File directory = targetFile == null ? null : targetFile.getAbsoluteFile().getParentFile();
         StringBuilder text = new StringBuilder();
         for (String stream : new String[]{result.getStderr(), result.getStdout()}) {
             if (stream == null) {
                 continue;
+            }
+            if (directory != null) {
+                stream = stream.replace(directory.getPath() + File.separator, "");
+            }
+            if (stream.trim().startsWith("<")) {
+                //výstup v XML (JHOVE, veraPDF, EPUBCheck): do hlášky jen texty elementů, ne značky a jmenné prostory
+                stream = stream.replaceAll("(?s)<[^>]*>", "\n");
             }
             for (String line : stream.split("\\r?\\n")) {
                 String trimmed = line.trim();
@@ -170,15 +193,28 @@ public class UtilHandler {
 
     /**
      * Znak, že nástroj soubor opravdu zpracoval (element processedFileEvidence): regexp, který se musí najít
-     * v daném proudu výstupu (např. řádek „Consumed … tile-part(s)“ na stdout u Kakadu).
+     * v daném proudu výstupu (např. řádek „Consumed … tile-part(s)“ na stdout u Kakadu). Když chybí, nástroj soubor
+     * nezkontroloval a profil se nevyhodnocuje. S onlyIfProfileSilent se profil vyhodnotí a chybějící znak se ohlásí,
+     * jen když profil žádný problém nenašel: pro nástroje, které u vadného souboru znak nevypíšou, ale vypíšou chybu,
+     * kterou profil hlásí (ImageMagick, Kakadu).
      */
     public static class ProcessedEvidence {
         private final Stream stream;
         private final Pattern pattern;
+        private final boolean onlyIfProfileSilent;
 
         public ProcessedEvidence(Stream stream, String regexp) {
+            this(stream, regexp, false);
+        }
+
+        public ProcessedEvidence(Stream stream, String regexp, boolean onlyIfProfileSilent) {
             this.stream = stream;
             this.pattern = Pattern.compile(regexp);
+            this.onlyIfProfileSilent = onlyIfProfileSilent;
+        }
+
+        public boolean isOnlyIfProfileSilent() {
+            return onlyIfProfileSilent;
         }
 
         public Stream getStream() {

@@ -17,6 +17,7 @@ import javax.tools.ToolProvider;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.*;
@@ -341,11 +342,13 @@ public class ExternalUtilManagerTest {
      * "error=2, No such file or directory". Kontroluje se proto jen kod 2 (soubor nenalezen) v zapisu daneho systemu.
      */
     private static void assertMissingProgramMessage(String program, String message) {
-        assertTrue(message, message.startsWith("Cannot run program \"" + program + "\": "));
+        // u spusteni nad souborem Java doplni pracovni adresar: Cannot run program "…" (in directory "…"): …
+        assertTrue(message, message.startsWith("Cannot run program \"" + program + "\": ")
+                || message.startsWith("Cannot run program \"" + program + "\" (in directory \""));
         if (FakeExternalUtils.WINDOWS_HOST) {
-            assertTrue(message, message.contains("\": CreateProcess error=2, "));
+            assertTrue(message, message.contains(": CreateProcess error=2, "));
         } else {
-            assertTrue(message, message.contains("\": error=2, ") || message.contains("\": Exec failed, error: 2 "));
+            assertTrue(message, message.contains(": error=2, ") || message.contains(": Exec failed, error: 2 "));
         }
     }
 
@@ -372,10 +375,9 @@ public class ExternalUtilManagerTest {
         ExternalUtilManager manager = manager(OperatingSystem.MAC);
         manager.setPath(ExternalUtil.JHOVE, fakeUtilsDir);
         assertEquals("", manager.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.JHOVE), new File("x.jp2")));
-        // prazdny vystup s beznym kodem 0 pak profil hlasi jako chybu parsovani XML
-        List<String> errors = loadProfile(manager, "fund_unit_0.2", "mc", ExternalUtil.JHOVE).validate("jp2k", new File("x.jp2"));
-        assertEquals(1, errors.size());
-        assertTrue(errors.get(0), errors.get(0).startsWith("chyba parsování xml (výstup nástroje JHOVE)"));
+        // vystup bez XML s beznym kodem 0: chybi znak zpracovani souboru (driv chyba parsovani XML)
+        assertEquals(Collections.singletonList("nástroj JHOVE soubor nezkontroloval: ve výstupu chybí údaj o zpracování souboru (kód 0), výstup: Exception in thread \"main\""),
+                loadProfile(manager, "fund_unit_0.2", "mc", ExternalUtil.JHOVE).validate("jp2k", new File("x.jp2")));
 
         // JHOVE konci vzdy kodem 0; kod 1 (napr. vyjimka v Jave) znamena, ze soubor nezkontroloval (od 3.0)
         fakeUtil(fakeUtilsDir, "jhove", textFile("Exception in thread \"main\"\n"), null, 1);
@@ -415,6 +417,116 @@ public class ExternalUtilManagerTest {
         assertEquals("identify: chyba na stderr",
                 manager.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.IMAGE_MAGICK), target));
         assertEquals("[-verbose][" + target.getAbsolutePath() + "]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "identify"));
+        // pracovni adresar validatoru se nemeni
+        assertEquals(new File("").getCanonicalFile(), FakeExternalUtils.recordedWorkingDir(fakeUtilsDir, "identify"));
+    }
+
+    // Windows: cesta, ktera by k nastroji nedosla, se resi spustenim v adresari souboru (issue #32)
+
+    private static final Charset CP1250 = Charset.forName("windows-1250");
+
+    @Test
+    public void runsInFileDirectoryOnlyOnWindowsForPathsThatWouldNotArrive() {
+        File czech = new File("/data/Příliš žluťoučký kůň/mc 0001.jp2");
+        File cyrillic = new File("/data/эксперимент/mc_0001.jp2");
+        // e + U+0301 (kombinujici carka), pripad z issue #32; ve Windows-1250 neni
+        File combining = new File("/data/experime\u0301nt/mc_0001.jp2");
+        File cyrillicName = new File("/data/ascii/файл.jp2");
+        File percent = new File("/data/100% hotovo/mc_0001.jp2");
+        File ampersand = new File("/data/A&B/mc_0001.jp2");
+        File plain = new File("/data/balik (1) 'x' !/mc_0001.jp2");
+
+        // mimo Windows nikdy: argumenty se predavaji po bajtech beze zmeny
+        for (File file : new File[]{czech, cyrillic, combining, cyrillicName, percent, ampersand, plain}) {
+            assertFalse(file.getPath(), ExternalUtilManager.runsInFileDirectory(false, CP1250, "/usr/bin/jhove", file));
+            assertFalse(file.getPath(), ExternalUtilManager.runsInFileDirectory(false, CP1250, "jhove.bat", file));
+        }
+        // Windows, znak mimo systemovou znakovou sadu: u kazdeho programu
+        for (String program : new String[]{"C:\\x\\kdu_expand.exe", "C:\\x\\jhove.bat"}) {
+            assertFalse(program, ExternalUtilManager.runsInFileDirectory(true, CP1250, program, czech));
+            assertFalse(program, ExternalUtilManager.runsInFileDirectory(true, CP1250, program, plain));
+            assertTrue(program, ExternalUtilManager.runsInFileDirectory(true, CP1250, program, cyrillic));
+            assertTrue(program, ExternalUtilManager.runsInFileDirectory(true, CP1250, program, combining));
+            assertTrue(program, ExternalUtilManager.runsInFileDirectory(true, CP1250, program, cyrillicName));
+        }
+        // Windows s UTF-8 jako systemovou znakovou sadou: vse jde zakodovat
+        assertFalse(ExternalUtilManager.runsInFileDirectory(true, StandardCharsets.UTF_8, "C:\\x\\kdu_expand.exe", cyrillic));
+        // Windows, znaky prikazu cmd.exe v adresari: jen u davky
+        for (File file : new File[]{percent, ampersand}) {
+            assertTrue(file.getPath(), ExternalUtilManager.runsInFileDirectory(true, CP1250, "C:\\x\\jhove.bat", file));
+            assertTrue(file.getPath(), ExternalUtilManager.runsInFileDirectory(true, CP1250, "verapdf.CMD", file));
+            assertFalse(file.getPath(), ExternalUtilManager.runsInFileDirectory(true, CP1250, "C:\\x\\kdu_expand.exe", file));
+        }
+    }
+
+    @Test
+    public void utilRunsInFileDirectoryWithFileNameOnly() throws Exception {
+        // chovani jako na Windows se sadou Windows-1250 (falesna davka je na Unixu skript pojmenovany .bat)
+        File dir = tmp.newFolder("эксперимент & 100%");
+        File target = new File(dir, "mc 0001.jp2");
+        fakeUtil(fakeUtilsDir, "jhove.bat", outputFile("jhove", "tools_mc.xml"), null, 0);
+        ExternalUtilManager manager = manager(OperatingSystem.WINDOWS);
+        manager.setHost(true, CP1250);
+        manager.setPath(ExternalUtil.JHOVE, fakeUtilsDir);
+        assertTrue(manager.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.JHOVE), target).startsWith("<?xml"));
+        assertEquals("[-h][XML][-m][jpeg2000-hul][-k][mc 0001.jp2]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "jhove.bat"));
+        assertEquals(dir.getCanonicalFile(), FakeExternalUtils.recordedWorkingDir(fakeUtilsDir, "jhove.bat"));
+
+        // stejny manazer, cesta bez takovych znaku: absolutni cesta a pracovni adresar validatoru jako vzdy
+        File plain = new File(tmp.newFolder("Balíky test"), "mc 0001.jp2");
+        manager.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.JHOVE), plain);
+        assertEquals("[-h][XML][-m][jpeg2000-hul][-k][" + plain.getAbsolutePath() + "]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "jhove.bat"));
+        assertEquals(new File("").getCanonicalFile(), FakeExternalUtils.recordedWorkingDir(fakeUtilsDir, "jhove.bat"));
+    }
+
+    @Test
+    public void commandForFileDirectory() {
+        File target = new File("/data/эксперимент/-x.epub");
+        // nazev zacinajici pomlckou nesmi nastroj vzit jako prepinac
+        UtilHandler.CommandData withPath = new UtilHandler.CommandData("java -jar ${UTIL_PATH}epubcheck.jar --out - -q ${TARGET_FILE}");
+        withPath.setPath(new File("/opt/epubcheck"));
+        assertArrayEquals(new String[]{"java", "-jar", new File("/opt/epubcheck").getAbsolutePath() + File.separator + "epubcheck.jar", "--out", "-", "-q", "." + File.separator + "-x.epub"},
+                ExternalUtilManager.buildCommand(withPath, target, true));
+        // nastroj bez nastaveneho adresare: cesta k jaru se vztahovala k pracovnimu adresari validatoru, ne k adresari souboru
+        UtilHandler.CommandData withoutPath = new UtilHandler.CommandData("java -jar ${UTIL_PATH}epubcheck.jar ${TARGET_FILE}");
+        assertArrayEquals(new String[]{"java", "-jar", new File("").getAbsolutePath() + File.separator + "epubcheck.jar", "." + File.separator + "-x.epub"},
+                ExternalUtilManager.buildCommand(withoutPath, target, true));
+        // program samotny (prvni polozka) se bez adresare dal hleda v PATH
+        assertArrayEquals(new String[]{"jhove.bat", "-k", "mc.jp2"},
+                ExternalUtilManager.buildCommand(new UtilHandler.CommandData("${UTIL_PATH}jhove.bat -k ${TARGET_FILE}"), new File("/data/mc.jp2"), true));
+        // bezne spusteni: absolutni cesta, prazdne UTIL_PATH zustava prazdne
+        assertArrayEquals(new String[]{"java", "-jar", "epubcheck.jar", target.getAbsolutePath()},
+                ExternalUtilManager.buildCommand(withoutPath, target, false));
+    }
+
+    @Test
+    public void batchFileDoesNotGetFileNameWithCommandCharacters() throws Exception {
+        // davku (.bat, .cmd) spousti Windows pres cmd.exe: & v argumentu by spustil dalsi prikaz, % by rozvinul promennou.
+        // Kontrola je podle nazvu programu, plati na kazdem systemu; davka se vubec nespusti.
+        File dir = tmp.newFolder("davky");
+        for (String character : new String[]{"&", "|", "<", ">", "^", "%", "\""}) {
+            try {
+                ExternalUtilManager.checkBatchFileArgument(new File(dir, "jhove.bat").getPath(), new File(dir, "a" + character + "b.jp2"));
+                fail(character);
+            } catch (CliCommand.CliCommandException e) {
+                assertEquals("název souboru obsahuje znak '" + character + "', se kterým nelze spustit dávku nástroje (& | < > ^ % \")", e.getMessage());
+            }
+        }
+        // bezne znaky vcetne mezery, zavorek, apostrofu, vykricniku a diakritiky projdou; adresar se neposuzuje
+        ExternalUtilManager.checkBatchFileArgument("C:\\x\\JHOVE.BAT", new File(new File(dir, "a&b %TEMP%"), "mc (1) ěš' !.jp2"));
+        ExternalUtilManager.checkBatchFileArgument("verapdf.cmd", new File("x.pdf"));
+        // program, ktery neni davka, dostane jakykoli nazev
+        ExternalUtilManager.checkBatchFileArgument("C:\\x\\kdu_expand.exe", new File("a&b%c.jp2"));
+        ExternalUtilManager.checkBatchFileArgument("/usr/bin/jhove", new File("a&b%c.jp2"));
+
+        // pres manazer: davka se nespusti (zadne zaznamenane argumenty) a profil ohlasi jednu chybu
+        fakeUtil(fakeUtilsDir, "jhove.bat", outputFile("jhove", "tools_mc.xml"), null, 0);
+        ExternalUtilManager manager = manager(OperatingSystem.WINDOWS);
+        manager.setPath(ExternalUtil.JHOVE, fakeUtilsDir);
+        assertEquals(Collections.singletonList("nástroj JHOVE soubor nezkontroloval: nejde spustit: název souboru obsahuje znak '&', "
+                        + "se kterým nelze spustit dávku nástroje (& | < > ^ % \")"),
+                loadProfile(manager, "fund_unit_0.2", "mc", ExternalUtil.JHOVE).validate("jp2k", new File(tmp.getRoot(), "x&whoami&.jp2")));
+        assertFalse(new File(fakeUtilsDir, FakeExternalUtils.hostFileName("jhove.bat") + ".args").exists());
     }
 
     @Test

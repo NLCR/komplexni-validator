@@ -977,10 +977,13 @@ public class VfCheckBinaryFilesValidByExternalUtilTest {
     @Test
     public void veraPdfEmptyFile() throws Exception {
         assumeAvailable(ExternalUtil.VERAPDF);
-        assertEquals(Arrays.asList(
-                        "ERROR: Soubor musí být validní: kontrolovaná hodnota nenalezena",
-                        "ERROR: Soubor PDF/A by měl být v podporované verzi: kontrolovaná hodnota nenalezena"),
-                levelsAndMessages(validateEPublication(ExternalUtil.VERAPDF, emptyFile("prazdny.pdf"))));
+        // veraPDF prázdný soubor nezpracuje (kód 7, ve zprávě taskException místo validationReport): jedna chyba
+        // s příčinou z výstupu nástroje; před 3.0-beta2 dvě hlášky profilu „kontrolovaná hodnota nenalezena“
+        List<String> problems = levelsAndMessages(validateEPublication(ExternalUtil.VERAPDF, emptyFile("prazdny.pdf")));
+        assertEquals(problems.toString(), 1, problems.size());
+        assertTrue(problems.get(0), problems.get(0).startsWith(
+                "ERROR: nástroj veraPDF soubor nezkontroloval: ve výstupu chybí údaj o zpracování souboru (kód 7), výstup: "));
+        assertTrue(problems.get(0), problems.get(0).contains("prazdny.pdf doesn't appear to be a valid PDF."));
     }
 
     @Test

@@ -156,6 +156,30 @@ Názvy souborů obrazových nástrojů: `<adresář vstupu>_<název vstupu>`, vs
   nevypíše (ověřeno se syntetickým EPUB s `META-INF/encryption.xml`), validace „Kontrola DRM“ profilu VEP proto
   s aktuální verzí nic nenajde.
 
+## Soubor, který nástroj nezpracoval (`nezpracovano/`, reálné výstupy, issue #32)
+
+Výstupy všech nástrojů kromě ImageMagicku a Kakadu nad čtyřmi vstupy: platný soubor (`valid`), neexistující soubor
+(`nonexistent`), soubor 0 bajtů (`empty`) a soubor bez práva čtení (`noread`, `chmod 000`). Pořízeny 3. 12. 2026 na
+macOS příkazy z `externalUtils.xml` (JHOVE 1.34.0, Jpylyzer 2.2.1, MP3val 0.1.8, shntool 3.0.10, mpck 0.22,
+veraPDF 1.30, EPUBCheck 5.4.0). Soubor `<nástroj>_<vstup>.out` je stdout, `.err` stderr. Absolutní cesty jsou
+zkrácené na `/data/`; u Jpylyzeru je ze stderr vypuštěn řádek „User warning: jp2In does not exist“ (vypisoval ho
+kvůli nadbytečnému argumentu `jp2In` v tehdejším příkazu).
+
+| Nástroj | valid | nonexistent | empty | noread |
+|---|---|---|---|---|
+| JHOVE (jp2k, wav) | 0 | 0 | 0 | 0 |
+| Jpylyzer | 0 | 249 | 0 | 0 |
+| MP3val | 0 | 0 | 0 | 0 |
+| shntool | 0 | 1 | 1 | 1 |
+| Checkmate (mpck) | 0 | 2 | 0 | 13 |
+| veraPDF | 1 | 4 | 7 | 0 |
+| EPUBCheck | 1 | 1 | 1 | 1 |
+
+(návratové kódy; vzorové PDF nevyhovuje PDF/A a vzorový EPUB má chyby, proto u `valid` kód 1)
+
+Používá je `NotProcessedFileTest`: kde ve výstupu chybí znak zpracování souboru (`processedFileEvidence`
+v `externalUtils.xml`), má validace ohlásit jednu chybu „nástroj … soubor nezkontroloval“ místo hlášek profilu.
+
 ## Profily e-publikací
 
 Testy berou profily veraPDF a EPUBCheck přímo z fDMF `emonograph_3.0` (port z VEP 2.4, krok P4). Profily všech

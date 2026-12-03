@@ -1,0 +1,2045 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jhove xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schema.openpreservation.org/ois/xml/ns/jhove" xsi:schemaLocation="http://schema.openpreservation.org/ois/xml/ns/jhove https://schema.openpreservation.org/ois/xml/xsd/jhove/1.10/jhove.xsd" name="Jhove" release="1.34.0" date="2025-07-02">
+ <date>2026-12-03T15:58:01+01:00</date>
+ <repInfo uri="in/valid.jp2">
+  <reportingModule release="1.4.5" date="2025-03-12">JPEG2000-hul</reportingModule>
+  <lastModified>2026-12-03T15:57:40+01:00</lastModified>
+  <size>4596633</size>
+  <format>JPEG 2000</format>
+  <status>Well-Formed and valid</status>
+  <sigMatch>
+  <module>JPEG2000-hul</module>
+  </sigMatch>
+  <mimeType>image/jp2</mimeType>
+  <profiles>
+   <profile>JP2</profile>
+  </profiles>
+  <properties>
+   <property>
+    <name>JPEG2000Metadata</name>
+    <values arity="List" type="Property">
+    <property>
+     <name>Brand</name>
+     <values arity="Scalar" type="String">
+      <value>jp2 </value>
+     </values>
+    </property>
+    <property>
+     <name>MinorVersion</name>
+     <values arity="Scalar" type="Long">
+      <value>0</value>
+     </values>
+    </property>
+    <property>
+     <name>Compatibility</name>
+     <values arity="List" type="String">
+      <value>jp2 </value>
+     </values>
+    </property>
+    <property>
+     <name>ColorspaceUnknown</name>
+     <values arity="Scalar" type="Boolean">
+      <value>true</value>
+     </values>
+    </property>
+    <property>
+     <name>CaptureResolution</name>
+     <values arity="Array" type="Property">
+     <property>
+      <name>HorizResolution</name>
+      <values arity="List" type="Property">
+      <property>
+       <name>Numerator</name>
+       <values arity="Scalar" type="Integer">
+        <value>15748</value>
+       </values>
+      </property>
+      <property>
+       <name>Denominator</name>
+       <values arity="Scalar" type="Integer">
+        <value>1</value>
+       </values>
+      </property>
+      <property>
+       <name>Exponent</name>
+       <values arity="Scalar" type="Integer">
+        <value>0</value>
+       </values>
+      </property>
+      </values>
+     </property>
+     <property>
+      <name>VertResolution</name>
+      <values arity="List" type="Property">
+      <property>
+       <name>Numerator</name>
+       <values arity="Scalar" type="Integer">
+        <value>15748</value>
+       </values>
+      </property>
+      <property>
+       <name>Denominator</name>
+       <values arity="Scalar" type="Integer">
+        <value>1</value>
+       </values>
+      </property>
+      <property>
+       <name>Exponent</name>
+       <values arity="Scalar" type="Integer">
+        <value>0</value>
+       </values>
+      </property>
+      </values>
+     </property>
+     </values>
+    </property>
+    <property>
+     <name>ColorSpecs</name>
+     <values arity="List" type="Property">
+     <property>
+      <name>ColorSpec</name>
+      <values arity="List" type="Property">
+      <property>
+       <name>Method</name>
+       <values arity="Scalar" type="String">
+        <value>Enumerated Colorspace</value>
+       </values>
+      </property>
+      <property>
+       <name>Precedence</name>
+       <values arity="Scalar" type="Integer">
+        <value>0</value>
+       </values>
+      </property>
+      <property>
+       <name>Approx</name>
+       <values arity="Scalar" type="Integer">
+        <value>0</value>
+       </values>
+      </property>
+      <property>
+       <name>EnumCS</name>
+       <values arity="Scalar" type="String">
+        <value>sRGB</value>
+       </values>
+      </property>
+      </values>
+     </property>
+     </values>
+    </property>
+    <property>
+     <name>Codestreams</name>
+     <values arity="List" type="Property">
+     <property>
+      <name>Codestream</name>
+      <values arity="List" type="Property">
+      <property>
+       <name>ImageAndTileSize</name>
+       <values arity="List" type="Property">
+       <property>
+        <name>Capabilities</name>
+        <values arity="Scalar" type="Integer">
+         <value>0</value>
+        </values>
+       </property>
+       <property>
+        <name>XSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>2936</value>
+        </values>
+       </property>
+       <property>
+        <name>YSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>4175</value>
+        </values>
+       </property>
+       <property>
+        <name>XOSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>0</value>
+        </values>
+       </property>
+       <property>
+        <name>YOSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>0</value>
+        </values>
+       </property>
+       <property>
+        <name>XTSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>1024</value>
+        </values>
+       </property>
+       <property>
+        <name>YTSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>1024</value>
+        </values>
+       </property>
+       <property>
+        <name>XTOSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>0</value>
+        </values>
+       </property>
+       <property>
+        <name>YTOSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>0</value>
+        </values>
+       </property>
+       <property>
+        <name>CSize</name>
+        <values arity="Scalar" type="Integer">
+         <value>3</value>
+        </values>
+       </property>
+       <property>
+        <name>SSize</name>
+        <values arity="Array" type="Integer">
+         <value>7</value>
+         <value>1</value>
+         <value>1</value>
+        </values>
+       </property>
+       <property>
+        <name>XRSize</name>
+        <values arity="Array" type="Integer">
+         <value>7</value>
+         <value>1</value>
+         <value>1</value>
+        </values>
+       </property>
+       <property>
+        <name>YRSize</name>
+        <values arity="Array" type="Integer">
+         <value>7</value>
+         <value>1</value>
+         <value>1</value>
+        </values>
+       </property>
+       </values>
+      </property>
+      <property>
+       <name>CodingStyleDefault</name>
+       <values arity="List" type="Property">
+       <property>
+        <name>CodingStyle</name>
+        <values arity="Scalar" type="Integer">
+         <value>1</value>
+        </values>
+       </property>
+       <property>
+        <name>ProgressionOrder</name>
+        <values arity="Scalar" type="Integer">
+         <value>2</value>
+        </values>
+       </property>
+       <property>
+        <name>NumberOfLayers</name>
+        <values arity="Scalar" type="Integer">
+         <value>12</value>
+        </values>
+       </property>
+       <property>
+        <name>MultipleComponentTransformation</name>
+        <values arity="Scalar" type="Integer">
+         <value>1</value>
+        </values>
+       </property>
+       <property>
+        <name>NumberDecompositionLevels</name>
+        <values arity="Scalar" type="Integer">
+         <value>5</value>
+        </values>
+       </property>
+       <property>
+        <name>CodeBlockWidth</name>
+        <values arity="Scalar" type="Integer">
+         <value>4</value>
+        </values>
+       </property>
+       <property>
+        <name>CodeBlockHeight</name>
+        <values arity="Scalar" type="Integer">
+         <value>4</value>
+        </values>
+       </property>
+       <property>
+        <name>CodeBlockStyle</name>
+        <values arity="Scalar" type="Integer">
+         <value>1</value>
+        </values>
+       </property>
+       <property>
+        <name>Transformation</name>
+        <values arity="Scalar" type="Integer">
+         <value>0</value>
+        </values>
+       </property>
+       <property>
+        <name>PrecinctSize</name>
+        <values arity="Array" type="Integer">
+         <value>119</value>
+         <value>119</value>
+         <value>119</value>
+         <value>119</value>
+         <value>136</value>
+         <value>136</value>
+        </values>
+       </property>
+       </values>
+      </property>
+      <property>
+       <name>QuantizationDefault</name>
+       <values arity="List" type="Property">
+       <property>
+        <name>QuantizationStyle</name>
+        <values arity="Scalar" type="Integer">
+         <value>34</value>
+        </values>
+       </property>
+       <property>
+        <name>StepValue</name>
+        <values arity="Array" type="Integer">
+         <value>30494</value>
+         <value>30442</value>
+         <value>30442</value>
+         <value>30396</value>
+         <value>28416</value>
+         <value>28416</value>
+         <value>28386</value>
+         <value>26444</value>
+         <value>26444</value>
+         <value>26468</value>
+         <value>20483</value>
+         <value>20483</value>
+         <value>20549</value>
+         <value>22482</value>
+         <value>22482</value>
+         <value>22369</value>
+        </values>
+       </property>
+       </values>
+      </property>
+      <property>
+       <name>NisoImageMetadata</name>
+       <values arity="Scalar" type="NISOImageMetadata">
+        <value>
+      <mix:mix xmlns:mix="http://www.loc.gov/mix/v20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/mix/v20 http://www.loc.gov/standards/mix/mix20/mix20.xsd">
+       <mix:BasicDigitalObjectInformation>
+        <mix:ObjectIdentifier>
+         <mix:objectIdentifierType>JHOVE</mix:objectIdentifierType>
+        </mix:ObjectIdentifier>
+        <mix:FormatDesignation>
+         <mix:formatName>image/jp2</mix:formatName>
+        </mix:FormatDesignation>
+        <mix:byteOrder>big endian</mix:byteOrder>
+        <mix:Compression>
+         <mix:compressionScheme>JPEG2000 Lossy</mix:compressionScheme>
+          <mix:compressionRatio>
+           <mix:numerator>8</mix:numerator>
+          </mix:compressionRatio>
+        </mix:Compression>
+       </mix:BasicDigitalObjectInformation>
+       <mix:BasicImageInformation>
+        <mix:BasicImageCharacteristics>
+         <mix:imageWidth>2936</mix:imageWidth>
+         <mix:imageHeight>4175</mix:imageHeight>
+        </mix:BasicImageCharacteristics>
+        <mix:SpecialFormatCharacteristics>
+         <mix:JPEG2000>
+          <mix:EncodingOptions>
+           <mix:Tiles>
+            <mix:tileWidth>1024</mix:tileWidth>
+            <mix:tileHeight>1024</mix:tileHeight>
+           </mix:Tiles>
+           <mix:qualityLayers>12</mix:qualityLayers>
+           <mix:resolutionLevels>5</mix:resolutionLevels>
+          </mix:EncodingOptions>
+         </mix:JPEG2000>
+        </mix:SpecialFormatCharacteristics>
+       </mix:BasicImageInformation>
+       <mix:ImageAssessmentMetadata>
+        <mix:SpatialMetrics>
+         <mix:samplingFrequencyUnit>cm</mix:samplingFrequencyUnit>
+         <mix:xSamplingFrequency>
+          <mix:numerator>15748</mix:numerator>
+          <mix:denominator>100</mix:denominator>
+         </mix:xSamplingFrequency>
+         <mix:ySamplingFrequency>
+          <mix:numerator>15748</mix:numerator>
+          <mix:denominator>100</mix:denominator>
+         </mix:ySamplingFrequency>
+        </mix:SpatialMetrics>
+        <mix:ImageColorEncoding>
+         <mix:BitsPerSample>
+          <mix:bitsPerSampleValue>8</mix:bitsPerSampleValue>
+          <mix:bitsPerSampleValue>8</mix:bitsPerSampleValue>
+          <mix:bitsPerSampleValue>8</mix:bitsPerSampleValue>
+          <mix:bitsPerSampleUnit>integer</mix:bitsPerSampleUnit>
+         </mix:BitsPerSample>
+         <mix:samplesPerPixel>3</mix:samplesPerPixel>
+        </mix:ImageColorEncoding>
+       </mix:ImageAssessmentMetadata>
+      </mix:mix>
+        </value>
+       </values>
+      </property>
+      <property>
+       <name>Tiles</name>
+       <values arity="List" type="Property">
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3725</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8993</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>30448</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>89862</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>161639</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>123299</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3709</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8876</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>29387</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>87394</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>157687</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>121105</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3303</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7781</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>25551</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>74905</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>132986</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>100430</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3624</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8780</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>29305</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>86402</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>149282</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>97481</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3522</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8573</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>29142</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>88414</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>156725</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>109154</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3204</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7533</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>25124</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>75709</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>131123</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>89712</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3532</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8413</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>29417</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>88398</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>155456</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>108465</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3485</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7994</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>27049</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>83035</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>153930</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>148256</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3073</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7266</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>25144</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>76543</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>134792</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>92262</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3531</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8143</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>28339</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>85769</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>150411</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>94280</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3462</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7924</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>26967</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>81994</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>150227</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>119662</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>3040</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7060</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>24195</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>73867</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>132682</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>87476</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>375</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>617</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>1982</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>5878</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>10179</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>7898</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>373</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>608</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>1953</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>5917</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>10353</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>8014</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       <property>
+        <name>Tile</name>
+        <values arity="List" type="Property">
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>0</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>347</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>1</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>559</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>2</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>1732</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>3</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>5182</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>4</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>9037</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        <property>
+         <name>TilePart</name>
+         <values arity="List" type="Property">
+         <property>
+          <name>Index</name>
+          <values arity="Scalar" type="Integer">
+           <value>5</value>
+          </values>
+         </property>
+         <property>
+          <name>Length</name>
+          <values arity="Scalar" type="Long">
+           <value>5680</value>
+          </values>
+         </property>
+         </values>
+        </property>
+        </values>
+       </property>
+       </values>
+      </property>
+      <property>
+       <name>Comments</name>
+       <values arity="List" type="Property">
+       <property>
+        <name>Comment</name>
+        <values arity="Scalar" type="String">
+         <value>Kakadu-v8.0.6</value>
+        </values>
+       </property>
+       <property>
+        <name>Comment</name>
+        <values arity="Scalar" type="String">
+         <value>Kdu-Layer-Info: log_2{Delta-D(squared-error)/Delta-L(bytes)}, L(bytes)
+ -18.3,  1.2e+05
+ -19.4,  2.0e+05
+ -20.6,  3.0e+05
+ -21.8,  4.0e+05
+ -23.0,  5.9e+05
+ -24.1,  8.5e+05
+ -25.3,  1.1e+06
+ -26.5,  1.5e+06
+ -27.7,  1.9e+06
+ -28.8,  2.5e+06
+ -30.0,  3.3e+06
+ -31.8,  4.6e+06
+</value>
+        </values>
+       </property>
+       </values>
+      </property>
+      </values>
+     </property>
+     </values>
+    </property>
+    </values>
+   </property>
+  </properties>
+  <checksums>
+   <checksum type="CRC32">ab9becbc</checksum>
+   <checksum type="MD5">4e74742090a82408a293c417a4834948</checksum>
+   <checksum type="SHA-1">12fa49f153bdec24b4dc4734ed73fa3d4cedda8f</checksum>
+   <checksum type="SHA-256">da47dfbdd16cd28153295b6cda79923114548736631f3eed5b7695118cc7e4fe</checksum>
+  </checksums>
+ </repInfo>
+</jhove>

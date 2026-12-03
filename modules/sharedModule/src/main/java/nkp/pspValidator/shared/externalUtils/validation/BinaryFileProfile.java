@@ -45,11 +45,11 @@ public abstract class BinaryFileProfile {
     /**
      * Spustí nástroj nad souborem a vyhodnotí všechny validace profilu.
      * <p>
-     * Když nástroj soubor prokazatelně nezkontroloval (nejde spustit, spadl, skončil neočekávaným kódem podle
-     * externalUtils.xml), je to jediný problém úrovně ERROR „nástroj … soubor nezkontroloval: …“ a validace profilu
-     * se nevyhodnocují. Když nástroj skončil běžně, ale ve výstupu chybí znak zpracování souboru, vyhodnotí se
-     * validace profilu a hláška o nezkontrolovaném souboru (ERROR) se přidá, jen když profil žádný problém nenašel
-     * (u poškozeného souboru tak nevznikne druhá, matoucí chyba).
+     * Když nástroj soubor nezkontroloval (nejde spustit, spadl, skončil neočekávaným kódem nebo ve výstupu chybí
+     * znak zpracování souboru podle externalUtils.xml), je to jediný problém úrovně ERROR „nástroj … soubor
+     * nezkontroloval: …“ a validace profilu se nevyhodnocují. Jen u znaku zpracování s onlyIfProfileSilent
+     * (ImageMagick, Kakadu) se validace profilu vyhodnotí a hláška o nezkontrolovaném souboru (ERROR) se přidá,
+     * jen když profil žádný problém nenašel (u poškozeného souboru tak nevznikne druhá, matoucí chyba).
      * <p>
      * Chyba parsování výstupu nebo extrakce hodnoty je problém s úrovní null (úroveň z rules.xml).
      * Neočekávaná výjimka (např. NullPointerException, ClassCastException při chybné konfiguraci profilu) se nepolyká:

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jhove xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schema.openpreservation.org/ois/xml/ns/jhove" xsi:schemaLocation="http://schema.openpreservation.org/ois/xml/ns/jhove https://schema.openpreservation.org/ois/xml/xsd/jhove/1.10/jhove.xsd" name="Jhove" release="1.34.0" date="2025-07-02">
+ <date>2026-12-03T15:58:06+01:00</date>
+ <repInfo uri="in/empty.jp2">
+  <reportingModule release="1.4.5" date="2025-03-12">JPEG2000-hul</reportingModule>
+  <lastModified>2026-12-03T15:57:49+01:00</lastModified>
+  <size>0</size>
+  <format>JPEG 2000</format>
+  <status>Not well-formed</status>
+  <messages>
+   <message offset="0" severity="error" id="JPEG2000-HUL-35" infoLink="https://github.com/openpreserve/jhove/wiki/JPEG2000-hul-Messages#jpeg2000-hul-35">No JPEG 2000 header</message>
+  </messages>
+  <mimeType>image/jp2</mimeType>
+ </repInfo>
+</jhove>

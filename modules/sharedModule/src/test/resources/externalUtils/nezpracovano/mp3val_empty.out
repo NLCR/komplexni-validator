@@ -1,0 +1,5 @@
+Analyzing file "03-empty.mp3"...
+WARNING: "/data/03-empty.mp3": Too few MPEG frames (it's unlikely that this is a MPEG audio file)
+WARNING: "/data/03-empty.mp3": No supported tags in the file
+INFO: "/data/03-empty.mp3": No MPEG frames, no tags, CBR
+Done!

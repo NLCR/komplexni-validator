@@ -120,11 +120,21 @@ public final class FakeExternalUtils {
         return new String(Files.readAllBytes(args.toPath()), StandardCharsets.UTF_8);
     }
 
+    /**
+     * Pracovni adresar posledniho spusteni falesneho nastroje programName v adresari dir (skutecna cesta bez
+     * symbolickych odkazu).
+     */
+    public static File recordedWorkingDir(File dir, String programName) throws IOException {
+        File cwd = new File(dir, hostFileName(programName) + ".cwd");
+        return new File(new String(Files.readAllBytes(cwd.toPath()), StandardCharsets.UTF_8)).getCanonicalFile();
+    }
+
     private static String shellScript(String fileName, boolean stdout, boolean stderr, int exitCode) {
         StringBuilder s = new StringBuilder("#!/bin/sh\n");
         s.append("D=$(dirname \"$0\")\n");
         s.append(": > \"$D/").append(fileName).append(".args\"\n");
         s.append("for a in \"$@\"; do printf '[%s]' \"$a\" >> \"$D/").append(fileName).append(".args\"; done\n");
+        s.append("printf '%s' \"$(pwd -P)\" > \"$D/").append(fileName).append(".cwd\"\n");
         if (stdout) {
             s.append("cat \"$D/").append(fileName).append(".stdout\"\n");
         }
@@ -153,6 +163,7 @@ public final class FakeExternalUtils {
         s.append("shift\r\n");
         s.append("goto dalsi\r\n");
         s.append(":konec\r\n");
+        s.append(">\"%FAKE_DIR%").append(fileName).append(".cwd\" <nul set /p \"=%CD%\"\r\n");
         if (stdout) {
             s.append("type \"%FAKE_DIR%").append(fileName).append(".stdout\"\r\n");
         }

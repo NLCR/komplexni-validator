@@ -148,9 +148,26 @@ public class ToolFailureDetectionTest {
         }
     }
 
+    /**
+     * Znak zpracování souboru má každé spuštění na každé platformě. Výrazy ručně podle skutečných výstupů nástrojů
+     * (README.md v externalUtils, adresář nezpracovano), ne z konfigurace. Jen ImageMagick a Kakadu mají
+     * onlyIfProfileSilent: u vadného souboru znak nevypíšou, ale vypíšou chybu, kterou hlásí profil.
+     */
     @Test
-    public void configHasProcessedEvidenceOnlyForKakaduAndImageMagick() throws Exception {
+    public void configHasProcessedEvidenceForEveryExecution() throws Exception {
+        Map<String, String> expected = new HashMap<>();
+        expected.put("JPYLYZER/jp2k", "<success>True</success>");
+        expected.put("IMAGE_MAGICK/jp2k", "(?m)^\\s*Geometry: [0-9]");
+        expected.put("JHOVE/jp2k", "<status>(Well-Formed|Not well-formed)");
+        expected.put("JHOVE/wav", "<status>(Well-Formed|Not well-formed)");
+        expected.put("KAKADU/jp2k", "Consumed [0-9,]+ tile-part\\(s\\)");
+        expected.put("MP3VAL/mp3", "(?m)^Done!");
+        expected.put("SHNTOOL/wav", "Handled by: .* format module");
+        expected.put("CHECKMATE/mp3", "(?m)^\\s+result\\s+(Ok|Bad)\\s*$");
+        expected.put("VERAPDF/pdf", "<validationReport\\b");
+        expected.put("EPUBCHECK/epub", "<format>application/epub\\+zip</format>|<message\\b");
         for (OperatingSystem os : OperatingSystem.values()) {
+            int found = 0;
             for (ExternalUtil util : ExternalUtil.values()) {
                 for (String execution : new String[]{"jp2k", "wav", "mp3", "pdf", "epub"}) {
                     UtilHandler handler = new ExternalUtilManagerFactory(EXTERNAL_UTILS_CONFIG).buildExternalUtilManager(os)
@@ -158,21 +175,16 @@ public class ToolFailureDetectionTest {
                     if (handler == null) {
                         continue;
                     }
+                    found++;
                     UtilHandler.ProcessedEvidence evidence = handler.getProcessedEvidence();
                     String where = os + "/" + util + "/" + execution;
-                    if (util == ExternalUtil.KAKADU) {
-                        assertNotNull(where, evidence);
-                        assertEquals(where, Stream.STDOUT, evidence.getStream());
-                        assertEquals(where, "Consumed [0-9,]+ tile-part\\(s\\)", evidence.getRegexp());
-                    } else if (util == ExternalUtil.IMAGE_MAGICK) {
-                        assertNotNull(where, evidence);
-                        assertEquals(where, Stream.STDOUT, evidence.getStream());
-                        assertEquals(where, "(?m)^\\s*Geometry: [0-9]", evidence.getRegexp());
-                    } else {
-                        assertNull(where, evidence);
-                    }
+                    assertNotNull(where, evidence);
+                    assertEquals(where, Stream.STDOUT, evidence.getStream());
+                    assertEquals(where, expected.get(util + "/" + execution), evidence.getRegexp());
+                    assertEquals(where, util == ExternalUtil.KAKADU || util == ExternalUtil.IMAGE_MAGICK, evidence.isOnlyIfProfileSilent());
                 }
             }
+            assertEquals(os.name(), 10, found);
         }
     }
 
@@ -244,6 +256,8 @@ public class ToolFailureDetectionTest {
                 "KAKADU, spuštění jp2k, MAC: processedFileEvidence: neplatný proud '' (STDOUT nebo STDERR)");
         assertInvalidConfig("<processedFileEvidence stream=\"STDOUT\">  </processedFileEvidence>",
                 "KAKADU, spuštění jp2k, MAC: processedFileEvidence: chybí regulární výraz");
+        assertInvalidConfig("<processedFileEvidence stream=\"STDOUT\" onlyIfProfileSilent=\"ano\">x</processedFileEvidence>",
+                "KAKADU, spuštění jp2k, MAC: processedFileEvidence: neplatná hodnota onlyIfProfileSilent 'ano' (true nebo false)");
         assertInvalidConfig("<processedFileEvidence stream=\"STDOUT\">Consumed (</processedFileEvidence>",
                 "KAKADU, spuštění jp2k, MAC: processedFileEvidence: neplatný regulární výraz: Unclosed group");
     }
@@ -256,9 +270,29 @@ public class ToolFailureDetectionTest {
         UtilHandler handler = manager.getExecutionHandler(new ExternalUtilExecution("jp2k", ExternalUtil.KAKADU));
         assertNull(handler.getExitCodePolicy().getNormalCodes());
         assertEquals(Stream.STDERR, handler.getProcessedEvidence().getStream());
-        assertNull(handler.evaluateExecution(new CliCommand.Result(1, "", "hotovo\n")).getMissingEvidence());
-        assertEquals("ve výstupu chybí údaj o zpracování souboru (kód 0), výstup: hotovo",
-                handler.evaluateExecution(new CliCommand.Result(0, "hotovo\n", "")).getMissingEvidence());
+        assertFalse(handler.getProcessedEvidence().isOnlyIfProfileSilent());
+        ExecutionOutcome withEvidence = handler.evaluateExecution(new CliCommand.Result(1, "", "hotovo\n"));
+        assertNull(withEvidence.getFailure());
+        assertNull(withEvidence.getMissingEvidence());
+        // chybějící znak je selhání: výstup se nevyhodnocuje
+        ExecutionOutcome withoutEvidence = handler.evaluateExecution(new CliCommand.Result(0, "hotovo\n", ""));
+        assertEquals("ve výstupu chybí údaj o zpracování souboru (kód 0), výstup: hotovo", withoutEvidence.getFailure());
+        assertNull(withoutEvidence.getMissingEvidence());
+        assertNull(withoutEvidence.getOutput());
+
+        // onlyIfProfileSilent: chybějící znak posoudí až profil, výstup zůstává
+        for (String attribute : new String[]{"onlyIfProfileSilent=\"false\"", "onlyIfProfileSilent=\"true\""}) {
+            UtilHandler other = new ExternalUtilManagerFactory(configWithKakaduMacExecution(
+                    "<processedFileEvidence stream=\"STDOUT\" " + attribute + ">hotovo</processedFileEvidence>")).buildExternalUtilManager(OperatingSystem.MAC)
+                    .getExecutionHandler(new ExternalUtilExecution("jp2k", ExternalUtil.KAKADU));
+            boolean silent = attribute.contains("true");
+            assertEquals(attribute, silent, other.getProcessedEvidence().isOnlyIfProfileSilent());
+            ExecutionOutcome outcome = other.evaluateExecution(new CliCommand.Result(0, "", "chyba\n"));
+            String message = "ve výstupu chybí údaj o zpracování souboru (kód 0), výstup: chyba";
+            assertEquals(attribute, silent ? null : message, outcome.getFailure());
+            assertEquals(attribute, silent ? message : null, outcome.getMissingEvidence());
+            assertEquals(attribute, silent ? "chyba" : null, outcome.getOutput());
+        }
     }
 
     // -----------------------------------------------------------------------------------------------------------------
@@ -377,20 +411,15 @@ public class ToolFailureDetectionTest {
     }
 
     @Test
-    public void shntoolUnreadableWavKeepsProfileResult() throws Exception {
-        // shntool 1 u WAV, který nepřečte (prázdný soubor ve vzorku gramodesek 0.3): profil hlásí jako dřív, kód je běžný
+    public void shntoolUnreadableWavIsSingleError() throws Exception {
+        // shntool 1 u WAV, který nepřečte (prázdný soubor ve vzorku gramodesek 0.3): kód je běžný, ale chybí znak
+        // zpracování „Handled by: … format module“; před 3.0-beta2 šest hlášek profilu „kontrolovaná hodnota nenalezena“
         fakeUtil("shntool", textFile(""), textFile("shntool [info]: warning: none of the builtin format modules handle input file: [x.wav]\n"), 1);
         ExternalUtilManager manager = manager(OperatingSystem.LINUX);
         manager.setPath(ExternalUtil.SHNTOOL, fakeUtilsDir);
-        // stejných 6 hlášek na soubor jako před 3.0 (CLI se skutečným shntool 3.0.10, audio_gram_0.3/1234567890, 23. 11. 2026)
-        assertEquals(Arrays.asList(
-                "WAVE format musí mít hodnotu '(Microsoft PCM)': kontrolovaná hodnota nenalezena",
-                "Bits/sample musí mít hodnotu '24': kontrolovaná hodnota nenalezena",
-                "Samples/sec musí mít hodnotu '96000': kontrolovaná hodnota nenalezena",
-                "File is compressed musí mít hodnotu 'no': kontrolovaná hodnota nenalezena",
-                "Inconsistent header musí mít hodnotu 'no': kontrolovaná hodnota nenalezena",
-                "File probably truncated musí mít hodnotu 'no': kontrolovaná hodnota nenalezena"
-        ), loadProfile(manager, "audio_gram_0.3", "sa", ExternalUtil.SHNTOOL).validate("wav", new File("x.wav")));
+        assertEquals(Collections.singletonList("ERROR: nástroj shntool soubor nezkontroloval: ve výstupu chybí údaj o zpracování souboru (kód 1), "
+                        + "výstup: shntool [info]: warning: none of the builtin format modules handle input file: [x.wav]"),
+                toStrings(loadProfile(manager, "audio_gram_0.3", "sa", ExternalUtil.SHNTOOL).validateProblems("wav", new File("x.wav"))));
     }
 
     // -----------------------------------------------------------------------------------------------------------------

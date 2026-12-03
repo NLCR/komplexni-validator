@@ -1,0 +1,2 @@
+pro 03, 2026 3:58:32 ODP. org.verapdf.processor.BatchFileProcessor processList
+SEVERE: Couldn't process: /data/07-noread.pdf is not a readable file.
