@@ -29,16 +29,7 @@
                     <xs:complexType>
                         <xs:simpleContent>
                             <xs:extension base="xs:string">
-                                <xs:attribute name="type" use="required">
-                                    <xs:simpleType>
-                                        <!--DMF e-periodika 2.6, kap. 5.1: uuid (povinně), ccnb, issn; hodnota isbn odstraněna (změnový list 2.6)-->
-                                        <xs:restriction base="xs:string">
-                                            <xs:enumeration value="issn"/>
-                                            <xs:enumeration value="ccnb"/>
-                                            <xs:enumeration value="uuid"/>
-                                        </xs:restriction>
-                                    </xs:simpleType>
-                                </xs:attribute>
+                                <xs:attribute name="type" type="xs:string" use="required"/>
                             </xs:extension>
                         </xs:simpleContent>
                     </xs:complexType>

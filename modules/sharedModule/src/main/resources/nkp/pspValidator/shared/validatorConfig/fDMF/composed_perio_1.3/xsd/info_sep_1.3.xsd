@@ -30,20 +30,7 @@
                     <xs:complexType>
                         <xs:simpleContent>
                             <xs:extension base="xs:string">
-                                <!--DMF 1.3, kap. 5.1, s. 14: identifikátory z MODS úrovně TITLE, povinná hodnota uuid, další
-                                možné ccnb, issn, isbn; "příp. jiný interní identifikátor titulu periodika" výčet nepokrývá,
-                                pravidlo INFO_XML_VALID_BY_XSD je proto jen WARNING. urnnbn byl z výčtu odstraněn už
-                                v dřívější verzi DMF (na úrovni TITLE je zakázaný).-->
-                                <xs:attribute name="type" use="required">
-                                    <xs:simpleType>
-                                        <xs:restriction base="xs:string">
-                                            <xs:enumeration value="uuid"/>
-                                            <xs:enumeration value="ccnb"/>
-                                            <xs:enumeration value="issn"/>
-                                            <xs:enumeration value="isbn"/>
-                                        </xs:restriction>
-                                    </xs:simpleType>
-                                </xs:attribute>
+                                <xs:attribute name="type" type="xs:string" use="required"/>
                             </xs:extension>
                         </xs:simpleContent>
                     </xs:complexType>
