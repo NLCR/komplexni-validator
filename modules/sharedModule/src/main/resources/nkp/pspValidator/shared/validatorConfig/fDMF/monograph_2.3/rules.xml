@@ -954,7 +954,7 @@
             </validation>
         </rule>
 
-        <rule name="INFO_INDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS">
+        <rule name="INFO_IDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS">
             <description>Identifikátory v souboru INFO by měly odpovídat identifikátorům na úrovni TITLE (v případě
                 vícesvazkové monografie) nebo VOLUME (v případě jednosvazkové monografie) v záznamu MODS.
             </description>
