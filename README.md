@@ -115,14 +115,15 @@ Návratové kódy CLI:
 Externí nástroje (ImageMagick, JHOVE, Jpylyzer, Kakadu, MP3val, shntool, Checkmate, veraPDF, EPUBCheck) se zadávají
 adresářem (`--<nástroj>-path`, např. `--jhove-path`) nebo vypínají (`--disable-<nástroj>`); bez cesty se hledají
 v PATH. Nástroj, jehož verzi se nepodaří zjistit, se pro validaci vypne: pravidlo pak hlásí jednu informaci „nástroj … není dostupný“ (dříve CLI hlásilo chybu spuštění
-u každého souboru). Když nástroj při kontrole souboru spadne, nespustí se nebo skončí neobvyklým návratovým kódem
-(běžné kódy každého nástroje uvádí `validatorConfig/externalUtils.xml`, element `exitCodes`), validace u souboru
-ohlásí chybu „nástroj … soubor nezkontroloval“ s kódem a začátkem výstupu nástroje; dříve mohl takový soubor projít bez
-hlášky. Cesty k nástrojům i k balíkům smějí obsahovat mezery a českou diakritiku (ověřeno
-na Windows 11 a macOS se všemi nástroji kromě Kakadu). Na Windows ale JHOVE, shntool, MP3val a Kakadu nenajdou soubor, jehož
-cesta obsahuje znak mimo znakovou sadu systému (v českých Windows středoevropskou, tedy například řecké nebo ruské
-písmeno v názvu adresáře); validace pak u takového balíku hlásí chyby těchto nástrojů, i když soubory jsou
-v pořádku. Balíky proto na Windows ukládejte do cest bez takových znaků. Podporované verze nástrojů a odkud je brát:
+u každého souboru). Když nástroj soubor nezkontroluje (spadne, nespustí se, skončí neobvyklým návratovým kódem nebo
+v jeho výstupu chybí údaj, že soubor zpracoval), validace u souboru ohlásí jednu chybu „nástroj … soubor nezkontroloval“
+s kódem a začátkem výstupu nástroje. Běžné kódy a znak zpracování každého nástroje uvádí
+`validatorConfig/externalUtils.xml` (elementy `exitCodes` a `processedFileEvidence`). Cesty k nástrojům i k balíkům smějí
+obsahovat mezery a českou diakritiku. Na Windows smí cesta k balíku obsahovat i znaky mimo znakovou sadu systému
+(například řecká nebo ruská písmena) a znaky `&`, `%` a `^`. Výjimky, u kterých validace ohlásí u souboru jednu
+chybu: síťová cesta (`\\server\…`) se znakem mimo znakovou sadu u nástrojů JHOVE a veraPDF, cesta delší než 260 znaků
+u nástrojů Jpylyzer, Kakadu, shntool, MP3val a Checkmate, a soubor, jehož vlastní název obsahuje znak mimo znakovou
+sadu systému nebo (u JHOVE a veraPDF) znak `& | < > ^ % "`. Podporované verze nástrojů a odkud je brát:
 [Podporované verze nástrojů](#podporované-verze-nástrojů).
 
 ### Podporované verze nástrojů
