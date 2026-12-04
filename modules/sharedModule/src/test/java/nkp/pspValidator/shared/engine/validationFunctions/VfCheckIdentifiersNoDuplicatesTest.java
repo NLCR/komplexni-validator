@@ -85,28 +85,26 @@ public class VfCheckIdentifiersNoDuplicatesTest {
     }
 
     /**
-     * fDMF e-publikaci hlasi duplicitni identifikatory jako WARNING (chovani Validatoru e-publikaci), ostatni fDMF
-     * parametr level nemaji a plati vychozi ERROR.
+     * Duplicitni identifikatory napric zaznamy jsou ve vsech fDMF chyba (vychozi ERROR funkce, issue #224): zadne
+     * fDMF parametr level nenastavuje. U e-publikaci se do 3.0-beta drzelo WARNING jako ve Validatoru e-publikaci,
+     * zruseno na zadost NK (issue #275).
      */
     @Test
-    public void ePublicationFdmfUseWarning() throws Exception {
+    public void noFdmfChangesLevelOfDuplicateIdentifiers() throws Exception {
         java.io.File fdmfDir = new java.io.File("src/main/resources/nkp/pspValidator/shared/validatorConfig/fDMF");
-        java.util.regex.Pattern call = java.util.regex.Pattern.compile(
-                "<validation functionName=\"checkIdentifiersNoDuplicates\">\\s*<params>\\s*(<!--.*?-->\\s*)?<value name=\"level\" type=\"LEVEL\">WARNING</value>", java.util.regex.Pattern.DOTALL);
+        java.util.regex.Pattern callWithLevel = java.util.regex.Pattern.compile(
+                "<validation functionName=\"checkIdentifiersNoDuplicates\">\\s*<params>(?:(?!</validation>).)*?<value name=\"level\"", java.util.regex.Pattern.DOTALL);
+        java.io.File[] dirs = fdmfDir.listFiles(java.io.File::isDirectory);
+        assertEquals(39, dirs.length);
+        for (java.io.File dir : dirs) {
+            String rules = new String(java.nio.file.Files.readAllBytes(new java.io.File(dir, "rules.xml").toPath()), java.nio.charset.StandardCharsets.UTF_8);
+            assertFalse(dir.getName(), callWithLevel.matcher(rules).find());
+        }
+        // e-publikace kontrolu maji, pro MODS i pro DC
         for (String name : new String[]{"emonograph_2.3", "emonograph_2.4", "emonograph_3.0", "emonograph_3.1",
                 "eperiodical_2.3", "eperiodical_2.4", "eperiodical_2.5", "eperiodical_2.6", "composed_perio_1.3"}) {
             String rules = new String(java.nio.file.Files.readAllBytes(new java.io.File(fdmfDir, name + "/rules.xml").toPath()), java.nio.charset.StandardCharsets.UTF_8);
-            int calls = rules.split("functionName=\"checkIdentifiersNoDuplicates\"", -1).length - 1;
-            java.util.regex.Matcher m = call.matcher(rules);
-            int withWarning = 0;
-            while (m.find()) withWarning++;
-            assertEquals(name, 2, calls);
-            assertEquals(name, calls, withWarning);
-        }
-        for (String name : new String[]{"monograph_2.3", "periodical_2.2", "fund_unit_0.2"}) {
-            String rules = new String(java.nio.file.Files.readAllBytes(new java.io.File(fdmfDir, name + "/rules.xml").toPath()), java.nio.charset.StandardCharsets.UTF_8);
-            java.util.regex.Matcher m = call.matcher(rules);
-            assertFalse(name, m.find());
+            assertEquals(name, 2, rules.split("functionName=\"checkIdentifiersNoDuplicates\"", -1).length - 1);
         }
     }
 }
