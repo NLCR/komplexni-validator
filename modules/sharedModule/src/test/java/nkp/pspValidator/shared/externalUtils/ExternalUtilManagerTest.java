@@ -615,8 +615,15 @@ public class ExternalUtilManagerTest {
         fakeUtil(fakeUtilsDir, "verapdf.bat", outputFile("verapdf", "noncompliant_dummy.xml"), null, 1);
         ExternalUtilManager manager = manager(OperatingSystem.WINDOWS);
         manager.setPath(ExternalUtil.VERAPDF, fakeUtilsDir);
+        // chovani mimo Windows (nastavene vyslovne, test bezi na kazdem systemu): absolutni cesta dojde beze zmeny
+        manager.setHost(false, CP1250);
         assertTrue(manager.runUtilExecution(new ExternalUtilExecution("pdf", ExternalUtil.VERAPDF), pdf).startsWith("<?xml"));
         assertEquals("[" + pdf.getAbsolutePath() + "]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "verapdf.bat"));
+        // chovani na Windows se sadou Windows-1250: adresar s lambdou se do prikazu nedostane, nazev souboru dojde beze zmeny
+        manager.setHost(true, CP1250);
+        assertTrue(manager.runUtilExecution(new ExternalUtilExecution("pdf", ExternalUtil.VERAPDF), pdf).startsWith("<?xml"));
+        assertEquals("[λ.pdf]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "verapdf.bat"));
+        assertEquals(pdf.getParentFile().getCanonicalFile(), FakeExternalUtils.recordedWorkingDir(fakeUtilsDir, "verapdf.bat"));
     }
 
     @Test
