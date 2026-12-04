@@ -208,7 +208,7 @@ Sekce Identifikátory: 16 problémů (2x INFO, 7x WARNING, 7x ERROR)
 -----------------------------------------------------------------
 Pravidlo INFO_NO_DUPLICATE_IDENTIFIERS: 0 problémů
 	Soubor INFO nesmí obsahovat duplikované identifikátory (tedy více identifikátorů stejného typu).
-Pravidlo INFO_INDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS: 0 problémů
+Pravidlo INFO_IDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS: 0 problémů
 	Identifikátory v souboru INFO by měly odpovídat identifikátorům na úrovni SOUNDCOLLECTION v záznamu MODS.
 Pravidlo DC_IDENTIFIERS_NO_WHITE_SPACES: 1 problém (1x INFO)
 	Identifikátory v Dublin Core záznamech by neměly obsahovat bílé znaky.

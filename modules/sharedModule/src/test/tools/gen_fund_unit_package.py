@@ -897,7 +897,7 @@ MUTATIONS = {
     "origininfo-no-eventtype": "(RDA) originInfo zdroje bez eventType -> v 0.2 BIBLIOGRAPHIC_METADATA_MATCH_PROFILE_UNIT (eventType M), v 0.1 prochází",
     "unknown-identifier-type": "(0.2) identifikátor jednotky typu 'inventory' místo barcode (MODS i DC) -> MODS/DC_IDENTIFIER_TYPES_KNOWN (WARNING)",
     "unknown-identifier-type-invalid": "(0.2) jednotka má navíc neplatný identifikátor (invalid=\"yes\") neznámého typu 'inventory' jen v MODS -> MODS_IDENTIFIER_TYPES_KNOWN (WARNING, include_invalid)",
-    "info-missing-collection-id": "(0.2) v INFO chybí titleid sysno kolekce -> INFO_INDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS (WARNING, opačný směr)",
+    "info-missing-collection-id": "(0.2) v INFO chybí titleid sysno kolekce -> INFO_IDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS (WARNING, opačný směr)",
     "top-div-type-unit-lowercase": "(0.2) TYPE rodičovského divu fyzické mapy 'Unit' místo UNIT -> PRIMARY-METS_PHYSICAL_STRUCTURAL_MAP_CORRECT",
     "unit-dc-no-format": "(0.2) DC jednotky bez dc:format -> BIBLIOGRAPHIC_METADATA_MATCH_PROFILE_UNIT (DC)",
     "premis-format-not-mime": "(0.2) formatName MC první strany 'JPEG 2000' místo image/jp2 (PREMIS i MIX) -> AMD-METS_*_MATCH_PROFILE (DMF Periodika 2.3 kap. 7.5 vyžaduje MIME)",

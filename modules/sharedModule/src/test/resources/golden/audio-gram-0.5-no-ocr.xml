@@ -504,7 +504,7 @@
                     <problems total="0"/>
                 </summary>
             </rule>
-            <rule description="Identifikátory v souboru INFO by měly odpovídat identifikátorům na úrovni SOUNDCOLLECTION v záznamu MODS." name="INFO_INDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS">
+            <rule description="Identifikátory v souboru INFO by měly odpovídat identifikátorům na úrovni SOUNDCOLLECTION v záznamu MODS." name="INFO_IDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS">
                 <summary durationMs="[MS]">
                     <problems total="0"/>
                 </summary>

@@ -359,7 +359,7 @@
                     <problems total="0"/>
                 </summary>
             </rule>
-            <rule description="Identifikátory v souboru INFO (titleid) by měly odpovídat identifikátorům na úrovni UNITCOLLECTION v záznamu MODS (DMF Jednotky fondu 0.2, kap. 7.1: titleid nese všechny platné identifikátory kolekce). Identifikátor z INFO, který v MODS není, je chyba; platný identifikátor kolekce z MODS, který v INFO chybí, je varování." name="INFO_INDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS">
+            <rule description="Identifikátory v souboru INFO (titleid) by měly odpovídat identifikátorům na úrovni UNITCOLLECTION v záznamu MODS (DMF Jednotky fondu 0.2, kap. 7.1: titleid nese všechny platné identifikátory kolekce). Identifikátor z INFO, který v MODS není, je chyba; platný identifikátor kolekce z MODS, který v INFO chybí, je varování." name="INFO_IDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS">
                 <summary durationMs="[MS]">
                     <problems total="0"/>
                 </summary>

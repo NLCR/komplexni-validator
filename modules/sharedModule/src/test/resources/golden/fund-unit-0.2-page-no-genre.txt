@@ -142,7 +142,7 @@ Pravidlo INFO_NO_DUPLICATE_IDENTIFIERS: 0 problémů
 	Soubor INFO nesmí obsahovat duplikované identifikátory (stejný typ i hodnota).
 Pravidlo INFO_IDENTIFIER_TYPES_KNOWN: 0 problémů
 	Typy identifikátorů v souboru INFO (titleid/@type) by měly být z výčtu DMF Jednotky fondu 0.2, kap. 4; jiný typ je nutné konzultovat s odd. standardů, proto jen WARNING.
-Pravidlo INFO_INDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS: 0 problémů
+Pravidlo INFO_IDENTIFIERS_MATCH_TOP_LEVEL_MODS_IDENTIFIERS: 0 problémů
 	Identifikátory v souboru INFO (titleid) by měly odpovídat identifikátorům na úrovni UNITCOLLECTION v záznamu MODS (DMF Jednotky fondu 0.2, kap. 7.1: titleid nese všechny platné identifikátory kolekce). Identifikátor z INFO, který v MODS není, je chyba; platný identifikátor kolekce z MODS, který v INFO chybí, je varování.
 Pravidlo INFO_MANDATORY_IDENTIFIERS_PRESENT: 0 problémů
 	Soubor INFO musí obsahovat identifikátor kolekce typu uuid (titleid type="uuid", DMF Jednotky fondu 0.2, kap. 7.1: „povinná hodnota: uuid“).
