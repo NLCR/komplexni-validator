@@ -262,6 +262,7 @@ public class ExternalUtilManager {
         CommandData commandData = utilHandler.getCommandData();
         String program = buildCommand(commandData, targetFile, false)[0];
         checkBatchFileArgument(program, targetFile);
+        checkFileNameArrives(windowsHost, argumentCharset, targetFile);
         Map<String, String> environment = libraryEnvironment(commandData);
         if (!runsInFileDirectory(windowsHost, argumentCharset, program, targetFile)) {
             return new CliCommand(buildCommand(commandData, targetFile, false), environment).execute();
@@ -328,6 +329,28 @@ public class ExternalUtilManager {
         if (index >= 0) {
             throw new CliCommand.CliCommandException(
                     "název souboru obsahuje znak '" + name.charAt(index) + "', se kterým nelze spustit dávku nástroje (& | < > ^ % \")");
+        }
+    }
+
+    /**
+     * Na Windows se nástroji nepředá soubor, jehož název (ne adresář, ten řeší spuštění v adresáři souboru) obsahuje
+     * znak mimo systémovou znakovou sadu. Nástroje, které čtou argumenty v této sadě, by místo znaku dostaly otazník
+     * a spouštěč Javy otazník bere jako zástupný znak: JHOVE by tak zkontroloval jiný soubor ze stejného adresáře.
+     */
+    static void checkFileNameArrives(boolean windowsHost, Charset argumentCharset, File targetFile) throws CliCommand.CliCommandException {
+        if (!windowsHost) {
+            return;
+        }
+        String name = targetFile.getName();
+        java.nio.charset.CharsetEncoder encoder = argumentCharset.newEncoder();
+        for (int i = 0; i < name.length(); ) {
+            int codePoint = name.codePointAt(i);
+            String character = new String(Character.toChars(codePoint));
+            if (!encoder.canEncode(character)) {
+                throw new CliCommand.CliCommandException(
+                        "název souboru obsahuje znak '" + character + "', který není ve znakové sadě systému (" + argumentCharset.name() + "), nástroj by soubor nenašel");
+            }
+            i += Character.charCount(codePoint);
         }
     }
 
