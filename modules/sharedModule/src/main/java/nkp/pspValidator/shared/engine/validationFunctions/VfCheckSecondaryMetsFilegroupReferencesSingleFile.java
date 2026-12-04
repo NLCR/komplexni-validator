@@ -183,9 +183,10 @@ public class VfCheckSecondaryMetsFilegroupReferencesSingleFile extends Validatio
             return false;
         }
         try {
-            String canonical = file.getCanonicalPath();
+            //toRealPath misto getCanonicalPath: ta na Windows symbolicke odkazy nerozvine
+            java.nio.file.Path real = file.toPath().toRealPath();
             for (File fileFromList : list) {
-                if (fileFromList.getCanonicalPath().equals(canonical)) {
+                if (fileFromList.exists() && fileFromList.toPath().toRealPath().equals(real)) {
                     return true;
                 }
             }
