@@ -703,8 +703,6 @@
                     <value name="primary-mets_file" type="FILE">
                         <value-ref name="PRIMARY-METS_FILE"/>
                     </value>
-                    <!--DMF tvar hodnoty v DC nepopisují, proto jen WARNING (issue #258)-->
-                    <value name="check_uuid_format" type="BOOLEAN">true</value>
                 </params>
             </validation>
         </rule>

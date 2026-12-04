@@ -21,7 +21,9 @@ import static org.junit.Assert.*;
 /**
  * Issue #258 (VEP #3): tvar UUID u e-publikaci. Vsech devet DMF pro e-publikace odkazuje u UUID na RFC 4122, proto
  * se tvar (8-4-4-4-12 hexadecimalnich znaku, velka i mala pismena, bez prefixu "uuid:") kontroluje v MODS profilech
- * vsech deviti fDMF (ERROR) a u hodnot dc:identifier typu uuid (WARNING, DMF tvar hodnoty v DC nepopisuji).
+ * vsech deviti fDMF (ERROR). Tvar hodnoty dc:identifier typu uuid se zvlast nekontroluje (do 3.0-beta WARNING funkce
+ * checkDcIdentifiersHaveTypeAndValue, zruseno na zadost NK): vadnou hodnotu jen v DC ohlasi pravidlo shody
+ * identifikatoru DC a MODS.
  * <p>
  * Balicek je kopie src/test/resources/epublikace/eperiodical_2.6/valid_pdf_originaldata s upravenym hlavnim METS;
  * kontroluji se jen hlasky tykajici se UUID (zmena METS rozbije jeho kontrolni soucet, to testy neresi).
@@ -109,17 +111,21 @@ public class EpubUuidFormatTest {
     }
 
     @Test
-    public void invalidUuidInDcIsWarning() throws Exception {
+    public void invalidUuidOnlyInDcIsReportedAsMismatchWithMods() throws Exception {
         String invalid = "uuid:5e0b0002-0000-4000-8000-00000000000g";
         String log = FdmfTestSupport.run(EPE_2_6, packageWith(TITLE_UUID, invalid));
-        List<String> problems = uuidProblems(log);
-        assertEquals(problems.toString(), 1, problems.size());
-        assertEquals("WARNING: identifikátor \"" + invalid + "\" typu uuid nemá hodnotu ve formátu UUID", problems.get(0));
-        assertEquals(problems, RepoPackagesSupport.problemsOfRule(log, "DC_IDENTIFIERS_CONTAIN_TYPE_AND_VALUE"));
+        // tvar hodnoty v DC se nekontroluje
+        assertEquals(new ArrayList<String>(), uuidProblems(log));
+        assertEquals(new ArrayList<String>(), RepoPackagesSupport.problemsOfRule(log, "DC_IDENTIFIERS_CONTAIN_TYPE_AND_VALUE"));
+        // hodnota v DC se lisi od MODS: varovani pravidla shody
+        List<String> mismatch = RepoPackagesSupport.problemsOfRule(log, "PRIMARY-METS_DC_IDENTIFIER_MATCH_MODS_IDENTIFIERS");
+        assertEquals(mismatch.toString(), 1, mismatch.size());
+        assertTrue(mismatch.get(0), mismatch.get(0).startsWith("WARNING: hodnota jediného identifikátoru typu uuid se liší mezi MODS ("
+                + TITLE_UUID + ") a DC (5e0b0002-0000-4000-8000-00000000000g) pro "));
     }
 
     /**
-     * Vsechny MODS profily vsech deviti e-fDMF kontroluji tvar UUID stejnym vzorem a pravidlo DC ma zapnutou kontrolu.
+     * Vsechny MODS profily vsech deviti e-fDMF kontroluji tvar UUID stejnym vzorem; kontrola tvaru v DC v konfiguraci neni.
      */
     @Test
     public void allEPublicationFdmfCheckUuidFormat() throws Exception {
@@ -138,7 +144,9 @@ public class EpubUuidFormatTest {
                 profiles++;
             }
             String rules = new String(Files.readAllBytes(new File(dir, "rules.xml").toPath()), StandardCharsets.UTF_8);
-            assertTrue(fdmf, Pattern.compile("functionName=\"checkDcIdentifiersHaveTypeAndValue\">.*?<value name=\"check_uuid_format\" type=\"BOOLEAN\">true</value>", Pattern.DOTALL).matcher(rules).find());
+            assertTrue(fdmf, rules.contains("functionName=\"checkDcIdentifiersHaveTypeAndValue\""));
+            assertFalse(fdmf, rules.contains("check_uuid_format"));
+            assertTrue(fdmf, rules.contains("<rule name=\"PRIMARY-METS_DC_IDENTIFIER_MATCH_MODS_IDENTIFIERS\">"));
         }
         assertEquals(92, profiles);
     }
