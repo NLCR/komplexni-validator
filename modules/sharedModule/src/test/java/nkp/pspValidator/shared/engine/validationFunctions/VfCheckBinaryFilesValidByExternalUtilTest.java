@@ -745,7 +745,20 @@ public class VfCheckBinaryFilesValidByExternalUtilTest {
     @Test
     public void jhoveInvalid() {
         assumeAvailable(ExternalUtil.JHOVE);
-        List<File> files = filesInDir("nevalidni");
+        List<File> files = new ArrayList<>(filesInDir("nevalidni"));
+        // 隨機中國文字.jp2 na Windows se systemovou znakovou sadou bez techto znaku: JHOVE (spoustec Javy) by misto nazvu
+        // dostal "??????.jp2" a vzal to jako zastupne znaky (stejne dlouhe nazvy jsou v adresari dalsi), validator mu
+        // proto soubor nepreda a ohlasi jednu chybu
+        File chinese = file("nevalidni", "隨機中國文字.jp2");
+        if (Platform.detectOs().getOperatingSystem() == OperatingSystem.WINDOWS
+                && !java.nio.charset.Charset.forName(System.getProperty("sun.jnu.encoding")).newEncoder().canEncode(chinese.getName())) {
+            files.remove(chinese);
+            List<ValidationProblem> chineseProblems = validate(ExternalUtil.JHOVE, ResourceType.IMAGE_MASTER_COPY, Collections.singletonList(chinese)).getProblems();
+            assertEquals(chineseProblems.toString(), 1, chineseProblems.size());
+            assertEquals(Level.ERROR, chineseProblems.get(0).getLevel());
+            assertTrue(chineseProblems.get(0).getFullMessage(), chineseProblems.get(0).getFullMessage().startsWith(
+                    "nástroj JHOVE soubor nezkontroloval: nejde spustit: název souboru obsahuje znak '隨', který není ve znakové sadě systému"));
+        }
         ValidationResult result = validate(ExternalUtil.JHOVE, ResourceType.IMAGE_MASTER_COPY, files);
         assertEveryFileHasProblem(files, result, null);
         // t4040i.jpf a u1910f.jp2 jsou podle JHOVE "Well-Formed and valid", ostatni ne

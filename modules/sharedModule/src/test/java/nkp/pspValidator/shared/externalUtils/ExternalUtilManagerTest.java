@@ -480,37 +480,53 @@ public class ExternalUtilManagerTest {
     }
 
     @Test
-    public void fileNameOutsideSystemCodePageIsNotPassedToUtilOnWindows() throws Exception {
+    public void fileNameOutsideSystemCodePageIsNotPassedToJavaUtilOnWindows() throws Exception {
         File cyrillicName = new File(tmp.newFolder("ascii"), "x\u044d.jp2");
-        // mimo Windows se nazev preda beze zmeny, nic se nekontroluje
-        ExternalUtilManager.checkFileNameArrives(false, CP1250, cyrillicName);
-        // Windows: cesky nazev je v sade Windows-1250, azbuka v adresari se resi spustenim v adresari souboru
-        ExternalUtilManager.checkFileNameArrives(true, CP1250, new File("/data/\u044d\u043a\u0441/Příliš žluťoučký kůň (1).jp2"));
-        ExternalUtilManager.checkFileNameArrives(true, StandardCharsets.UTF_8, cyrillicName);
-        // Windows: azbuka, kombinujici carka a znak mimo zakladni rovinu (dva znaky UTF-16) v nazvu
-        String[][] cases = {{"x\u044d.jp2", "\u044d"}, {"experime\u0301nt.jp2", "\u0301"}, {"a\uD83D\uDE00.jp2", "\uD83D\uDE00"}};
-        for (String[] c : cases) {
-            try {
-                ExternalUtilManager.checkFileNameArrives(true, CP1250, new File("/data/ascii", c[0]));
-                fail(c[0]);
-            } catch (CliCommand.CliCommandException e) {
-                assertEquals("název souboru obsahuje znak '" + c[1] + "', který není ve znakové sadě systému (windows-1250), nástroj by soubor nenašel", e.getMessage());
+        String message = "název souboru obsahuje znak '%s', který není ve znakové sadě systému (windows-1250), nástroj v Javě by soubor nenašel nebo zaměnil";
+        String[] javaPrograms = {"C:\\x\\jhove.bat", "verapdf.CMD", "java", "C:\\Program Files\\Java\\bin\\JAVA.EXE", "/usr/bin/java"};
+        for (String program : javaPrograms) {
+            // mimo Windows se nazev preda beze zmeny, nic se nekontroluje
+            ExternalUtilManager.checkFileNameArrives(false, CP1250, program, cyrillicName);
+            // Windows: cesky nazev je v sade Windows-1250, azbuka v adresari se resi spustenim v adresari souboru
+            ExternalUtilManager.checkFileNameArrives(true, CP1250, program, new File("/data/\u044d\u043a\u0441/Příliš žluťoučký kůň (1).jp2"));
+            ExternalUtilManager.checkFileNameArrives(true, StandardCharsets.UTF_8, program, cyrillicName);
+            // Windows: azbuka, kombinujici carka a znak mimo zakladni rovinu (dva znaky UTF-16) v nazvu
+            String[][] cases = {{"x\u044d.jp2", "\u044d"}, {"experime\u0301nt.jp2", "\u0301"}, {"a\uD83D\uDE00.jp2", "\uD83D\uDE00"}};
+            for (String[] c : cases) {
+                try {
+                    ExternalUtilManager.checkFileNameArrives(true, CP1250, program, new File("/data/ascii", c[0]));
+                    fail(program + " " + c[0]);
+                } catch (CliCommand.CliCommandException e) {
+                    assertEquals(String.format(message, c[1]), e.getMessage());
+                }
             }
         }
+        // nastroje, ktere pres spoustec Javy nejdou, dostanou jakykoli nazev (Jpylyzer ho precte, Kakadu soubor nenajde a ohlasi to)
+        for (String program : new String[]{"C:\\x\\jpylyzer.exe", "C:\\x\\kdu_expand.exe", "magick.exe", "javaw.exe", "C:\\java\\mpck.exe"}) {
+            ExternalUtilManager.checkFileNameArrives(true, CP1250, program, cyrillicName);
+        }
 
-        // pres manazer: nastroj (ani ten, ktery neni davka) se nespusti a profil ohlasi jednu chybu
-        fakeUtil(fakeUtilsDir, "identify", null, textFile("ok\n"), 0);
-        ExternalUtilManager manager = manager(OperatingSystem.LINUX);
-        manager.setPath(ExternalUtil.IMAGE_MAGICK, fakeUtilsDir);
+        // pres manazer: davka se nespusti a profil ohlasi jednu chybu
+        fakeUtil(fakeUtilsDir, "jhove.bat", outputFile("jhove", "tools_mc.xml"), null, 0);
+        ExternalUtilManager manager = manager(OperatingSystem.WINDOWS);
+        manager.setPath(ExternalUtil.JHOVE, fakeUtilsDir);
         manager.setHost(true, CP1250);
-        assertEquals(Collections.singletonList("nástroj ImageMagick soubor nezkontroloval: nejde spustit: název souboru obsahuje znak '\u044d', "
-                        + "který není ve znakové sadě systému (windows-1250), nástroj by soubor nenašel"),
-                loadProfile(manager, "fund_unit_0.2", "mc", ExternalUtil.IMAGE_MAGICK).validate("jp2k", cyrillicName));
-        assertFalse(new File(fakeUtilsDir, FakeExternalUtils.hostFileName("identify") + ".args").exists());
-        // tentyz soubor mimo Windows: nastroj se spusti
+        assertEquals(Collections.singletonList("nástroj JHOVE soubor nezkontroloval: nejde spustit: " + String.format(message, "\u044d")),
+                loadProfile(manager, "fund_unit_0.2", "mc", ExternalUtil.JHOVE).validate("jp2k", cyrillicName));
+        assertFalse(new File(fakeUtilsDir, FakeExternalUtils.hostFileName("jhove.bat") + ".args").exists());
+        // tentyz soubor mimo Windows: davka se spusti s absolutni cestou
         manager.setHost(false, CP1250);
-        manager.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.IMAGE_MAGICK), cyrillicName);
-        assertEquals("[-verbose][" + cyrillicName.getAbsolutePath() + "]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "identify"));
+        manager.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.JHOVE), cyrillicName);
+        assertEquals("[-h][XML][-m][jpeg2000-hul][-k][" + cyrillicName.getAbsolutePath() + "]", FakeExternalUtils.recordedArgs(fakeUtilsDir, "jhove.bat"));
+        // nastroj, ktery neni v Jave, se na Windows spusti i s takovym nazvem (falesny nastroj je na Windows davka,
+        // proto jen na ostatnich systemech; programy .exe overuje vycet vyse)
+        if (!FakeExternalUtils.WINDOWS_HOST) {
+            fakeUtil(fakeUtilsDir, "identify", null, textFile("ok\n"), 0);
+            ExternalUtilManager other = manager(OperatingSystem.LINUX);
+            other.setPath(ExternalUtil.IMAGE_MAGICK, fakeUtilsDir);
+            other.setHost(true, CP1250);
+            assertEquals("ok", other.runUtilExecution(new ExternalUtilExecution("jp2k", ExternalUtil.IMAGE_MAGICK), cyrillicName));
+        }
     }
 
     @Test
@@ -646,7 +662,7 @@ public class ExternalUtilManagerTest {
         // shntool, MP3val), ho dostanou jako "?" (overeni na Windows 20. 11. 2026, kap. 6.1). Validator sam
         // (CreateProcess s Unicode) i cmd.exe ho predaji beze zmeny.
         // lambda jen v adresari: nazev souboru se znakem mimo sadu se na Windows nastroji nepreda vubec
-        // (fileNameOutsideSystemCodePageIsNotPassedToUtilOnWindows)
+        // (fileNameOutsideSystemCodePageIsNotPassedToJavaUtilOnWindows)
         File pdf = new File(tmp.newFolder("λ λ"), "oc 0001.pdf");
         fakeUtil(fakeUtilsDir, "verapdf.bat", outputFile("verapdf", "noncompliant_dummy.xml"), null, 1);
         ExternalUtilManager manager = manager(OperatingSystem.WINDOWS);

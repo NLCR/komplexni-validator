@@ -262,7 +262,7 @@ public class ExternalUtilManager {
         CommandData commandData = utilHandler.getCommandData();
         String program = buildCommand(commandData, targetFile, false)[0];
         checkBatchFileArgument(program, targetFile);
-        checkFileNameArrives(windowsHost, argumentCharset, targetFile);
+        checkFileNameArrives(windowsHost, argumentCharset, program, targetFile);
         Map<String, String> environment = libraryEnvironment(commandData);
         if (!runsInFileDirectory(windowsHost, argumentCharset, program, targetFile)) {
             return new CliCommand(buildCommand(commandData, targetFile, false), environment).execute();
@@ -332,13 +332,22 @@ public class ExternalUtilManager {
         }
     }
 
+    /** Program je dávka nebo přímo spouštěč Javy (jhove.bat, verapdf.bat, „java -jar epubcheck.jar“). */
+    private static boolean runsJavaLauncher(String program) {
+        String name = new File(program).getName().toLowerCase();
+        int separator = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
+        name = name.substring(separator + 1);
+        return isBatchFile(program) || name.equals("java") || name.equals("java.exe");
+    }
+
     /**
-     * Na Windows se nástroji nepředá soubor, jehož název (ne adresář, ten řeší spuštění v adresáři souboru) obsahuje
-     * znak mimo systémovou znakovou sadu. Nástroje, které čtou argumenty v této sadě, by místo znaku dostaly otazník
-     * a spouštěč Javy otazník bere jako zástupný znak: JHOVE by tak zkontroloval jiný soubor ze stejného adresáře.
+     * Na Windows se dávce ani spouštěči Javy nepředá soubor, jehož název (ne adresář, ten řeší spuštění v adresáři
+     * souboru) obsahuje znak mimo systémovou znakovou sadu. Spouštěč Javy čte argumenty v této sadě, místo znaku
+     * dostane otazník a bere ho jako zástupný znak: JHOVE by tak mohl zkontrolovat jiný soubor ze stejného adresáře.
+     * Ostatní nástroje soubor buď přečtou (Jpylyzer, ImageMagick, Checkmate), nebo ho nenajdou a validace to ohlásí.
      */
-    static void checkFileNameArrives(boolean windowsHost, Charset argumentCharset, File targetFile) throws CliCommand.CliCommandException {
-        if (!windowsHost) {
+    static void checkFileNameArrives(boolean windowsHost, Charset argumentCharset, String program, File targetFile) throws CliCommand.CliCommandException {
+        if (!windowsHost || !runsJavaLauncher(program)) {
             return;
         }
         String name = targetFile.getName();
@@ -348,7 +357,7 @@ public class ExternalUtilManager {
             String character = new String(Character.toChars(codePoint));
             if (!encoder.canEncode(character)) {
                 throw new CliCommand.CliCommandException(
-                        "název souboru obsahuje znak '" + character + "', který není ve znakové sadě systému (" + argumentCharset.name() + "), nástroj by soubor nenašel");
+                        "název souboru obsahuje znak '" + character + "', který není ve znakové sadě systému (" + argumentCharset.name() + "), nástroj v Javě by soubor nenašel nebo zaměnil");
             }
             i += Character.charCount(codePoint);
         }
