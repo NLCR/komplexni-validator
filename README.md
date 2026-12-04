@@ -117,13 +117,15 @@ adresářem (`--<nástroj>-path`, např. `--jhove-path`) nebo vypínají (`--dis
 v PATH. Nástroj, jehož verzi se nepodaří zjistit, se pro validaci vypne: pravidlo pak hlásí jednu informaci „nástroj … není dostupný“ (dříve CLI hlásilo chybu spuštění
 u každého souboru). Když nástroj soubor nezkontroluje (spadne, nespustí se, skončí neobvyklým návratovým kódem nebo
 v jeho výstupu chybí údaj, že soubor zpracoval), validace u souboru ohlásí jednu chybu „nástroj … soubor nezkontroloval“
-s kódem a začátkem výstupu nástroje. Běžné kódy a znak zpracování každého nástroje uvádí
+s kódem a začátkem výstupu nástroje (u ImageMagicku a Kakadu se chybějící údaj hlásí jen tehdy, když profil u souboru
+sám žádný problém nenašel; vadný soubor tyto nástroje ohlásí vlastní chybou). Běžné kódy a znak zpracování každého nástroje uvádí
 `validatorConfig/externalUtils.xml` (elementy `exitCodes` a `processedFileEvidence`). Cesty k nástrojům i k balíkům smějí
 obsahovat mezery a českou diakritiku. Na Windows smí cesta k balíku obsahovat i znaky mimo znakovou sadu systému
 (například řecká nebo ruská písmena) a znaky `&`, `%` a `^`. Výjimky, u kterých validace ohlásí u souboru jednu
 chybu: síťová cesta (`\\server\…`) se znakem mimo znakovou sadu u nástrojů JHOVE a veraPDF, cesta delší než 260 znaků
 u nástrojů Jpylyzer, Kakadu, shntool, MP3val a Checkmate, a soubor, jehož vlastní název obsahuje znak mimo znakovou
-sadu systému nebo (u JHOVE a veraPDF) znak `& | < > ^ % "`. Podporované verze nástrojů a odkud je brát:
+sadu systému (nástrojům JHOVE, veraPDF a EPUBCheck se takový soubor nepředá, Kakadu, shntool a MP3val ho neotevřou;
+Jpylyzer, ImageMagick a Checkmate ho přečtou) nebo (u JHOVE a veraPDF) znak `& | < > ^ % "`. Podporované verze nástrojů a odkud je brát:
 [Podporované verze nástrojů](#podporované-verze-nástrojů).
 
 ### Podporované verze nástrojů

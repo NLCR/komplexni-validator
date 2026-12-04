@@ -4,8 +4,9 @@ Skutečné výstupy nástrojů nad obrazovými kopiemi oficiálních vzorových 
 `AudioImageRecommendationLevelsTest` (úrovně WARNING u kontrol, které DMF zvukových dokumentů uvádí jen jako
 doporučení). Pořízeno 23. 11. 2026 na macOS (Apple Silicon).
 
-- Jpylyzer 2.2.1 (`jpylyzer --version`), příkaz `jpylyzer jp2In <soubor>` jako spuštění `jp2k` v `externalUtils.xml`
-  (`jp2In` Jpylyzer 2.2 bere jako další, neexistující soubor a vypíše na stderr „User warning: jp2In does not exist“).
+- Jpylyzer 2.2.1 (`jpylyzer --version`), tehdejší příkaz `jpylyzer jp2In <soubor>` jako spuštění `jp2k`
+  v `externalUtils.xml` (`jp2In` Jpylyzer 2.2 bere jako další, neexistující soubor a vypíše na stderr „User warning:
+  jp2In does not exist“; argument byl z příkazu odstraněn 3. 12. 2026).
 - JHOVE 1.34.0 (`Jhove (Rel. 1.34.0, 2025-07-02)`), příkaz `jhove -h XML -m jpeg2000-hul -k <soubor>`.
 - Spuštěno v adresáři souboru s relativní cestou; v `filePath` Jpylyzeru je místo absolutní cesty jen název souboru,
   jinak jsou výstupy beze změny.

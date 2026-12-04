@@ -21,7 +21,8 @@ public class VfCheckIdentifiersNoDuplicates extends ValidationFunction {
     public static final String PARAM_IDENTIFIER_LIST = "identifier_list";
     public static final String PARAM_IDENTIFIER_LIST_LIST = "identifier_list_list";
     public static final String PARAM_IGNORED_TYPE_LIST = "ignored_type_list";
-    // volitelna uroven hlasky, vychozi ERROR (issue #224); fDMF e-publikaci maji WARNING jako Validator e-publikaci
+    // volitelna uroven hlasky, vychozi ERROR (issue #224); zadne fDMF ji dnes nenastavuje (e-publikace mely do 3.0-beta
+    // WARNING jako Validator e-publikaci, zruseno v issue #275)
     public static final String PARAM_LEVEL = "level";
 
     public VfCheckIdentifiersNoDuplicates(String name, Engine engine) {

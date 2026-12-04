@@ -14,8 +14,8 @@ public class VfCheckStringDerivedFromUrnnbnOrUuid extends ValidationFunction {
     public static final String PARAM_STRING = "string";
 
     public static final String PARAM_IDENTIFIERS = "identifiers";
-    // volitelna uroven hlasky "neni odvozen" a "nenalezen zadny identifikator", vychozi ERROR; fDMF e-publikaci maji
-    // WARNING jako Validator e-publikaci (pravidlo PSP_ID_DERIVED_FROM_TITLE_ID tam bylo WARNING)
+    // volitelna uroven hlasky "neni odvozen" a "nenalezen zadny identifikator", vychozi ERROR; zadne fDMF ji dnes
+    // nenastavuje (e-publikace mely do 3.0-beta WARNING jako Validator e-publikaci, zruseno v issue #276)
     public static final String PARAM_LEVEL = "level";
 
 

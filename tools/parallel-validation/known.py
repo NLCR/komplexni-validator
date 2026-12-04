@@ -15,7 +15,7 @@ def register(K, INTENDED, VEP_FIX):
     K('VEP #21: PSP-ID odvozené od identifikátorů intelektuální entity', VEP_FIX,
       'Pravidlo PSP_ID_DERIVED_FROM_TITLE_ID je v KV přejmenováno na PSP_ID_DERIVED_FROM_IE_ID, odvozuje PSP-ID '
       'od identifikátorů intelektuální entity (u přílohy a čísla jejich vlastní, ne titulu). Úroveň je u e-publikací '
-      'WARNING jako ve VEP (od 16. 11. 2026). P4, VEP issue #21.',
+      'ERROR jako u ostatních typů dokumentů (VEP: WARNING; od 4. 12. 2026, issue KV #276). P4, VEP issue #21.',
       rule=r'^PSP_ID_DERIVED_FROM_IE_ID$')
     K('VEP #18: dc:creator svazku nepovinný v RDA', VEP_FIX,
       'VEP vyžaduje dc:creator u svazku i v RDA; KV ho podle DMF bere jako nepovinný (P4, VEP issue #18).',
@@ -59,12 +59,16 @@ def register(K, INTENDED, VEP_FIX):
       rule=r'_VALID_BY_VERAPDF$', side='vep', msg=r'PDF/A')
 
     # --- úmyslné rozdíly KV ---
-    # (KV #224: od 16. 11. 2026 mají fDMF e-publikací u duplicitních identifikátorů WARNING jako VEP, rozdíl zanikl)
+    K('KV #275: duplicitní identifikátory napříč záznamy jsou ERROR (VEP: WARNING)', INTENDED,
+      'KV hlásí duplicitní identifikátor napříč dmdSec u e-publikací jako ERROR, stejně jako u ostatních typů '
+      'dokumentů (výchozí úroveň funkce, issue KV #224); VEP jako WARNING. Od 4. 12. 2026, issue KV #275.',
+      rule=r'^(MODS|DC)_IDENTIFIERS_NO_DUPLICATES_ACROSS_DMDSECS$', level=r'^(WARNING|ERROR)$')
     K('KV #258: tvar UUID podle RFC 4122', INTENDED,
       'KV kontroluje tvar UUID (8-4-4-4-12 hexadecimálních znaků) v MODS profilech všech e-fDMF (ERROR; VEP jen '
-      'u e-monografií 2.3, 2.4 a 3.0) a u hodnot dc:identifier typu uuid (WARNING, VEP vůbec). Všechny DMF pro '
-      'e-publikace odkazují u UUID na RFC 4122. Issue KV #258 (VEP #3).',
-      side='kv', msg=r"(uuid.*neodpovídá regulárním|typu uuid nemá hodnotu ve formátu UUID)")
+      'u e-monografií 2.3, 2.4 a 3.0). Všechny DMF pro e-publikace odkazují u UUID na RFC 4122. Tvar hodnoty '
+      'dc:identifier typu uuid se zvlášť nekontroluje (do 3.0-beta WARNING); vadnou hodnotu jen v DC hlásí shoda '
+      'identifikátorů DC a MODS. Issue KV #258 (VEP #3).',
+      side='kv', msg=r"uuid.*neodpovídá regulárním")
     K('KV: PDF, které se k PDF/A nehlásí, je WARNING (VEP: ERROR)', INTENDED,
       'DMF e-monografií a e-periodik (kap. 1.1, např. e-monografie 3.0 z 13. 6. 2024: „předpokládá zpracovávání '
       'dokumentů ve formátech .epub, PDF a PDF/A, přičemž doporučené jsou verze .epub 2.0.1 a PDF/A-1 a PDF/A-2“) '

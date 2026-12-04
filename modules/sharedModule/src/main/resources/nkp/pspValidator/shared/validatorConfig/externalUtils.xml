@@ -4,7 +4,10 @@
     ${UTIL_PATH} - in version detection and execution will be replaced by whole path to given util, if the path is set, and with empty string otherwise
     ${TARGET_FILE} - in execution will be replaced by target file, with absolute path. On Windows, when the path
                      contains a character outside the system (ANSI) code page, or a character & | < > ^ % " and the
-                     util is a batch file, the util is run in the directory of the target file and gets only its name
+                     util is a batch file, the util is run in the directory of the target file and gets only its name.
+                     A file whose NAME contains & | < > ^ % " is not passed to a batch file, and a file whose name
+                     contains a character outside the system code page is not passed to a batch file or to the Java
+                     launcher (JHOVE, veraPDF, EPUBCheck); the validation reports one error for such a file
 
     verifiedVersions: ověřené řady verzí nástroje podle platformy. Verze z ověřené řady (řada 7.1 platí pro 7.1.x
     včetně 7.1.2-35, ne pro 7.10 ani 7.2) se bere jako ověřená. Jiná verze, nebo verze, kterou nejde z výstupu detekce
