@@ -108,9 +108,19 @@ Návratové kódy CLI:
 | kód | význam |
 |-----|--------|
 | `0` | validace proběhla a protokol vznikl (balíček může být validní i nevalidní, verdikt je ve výpisu a v protokolu), nebo byla vyžádána nápověda či verze |
-| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: pro jeho typ a verzi DMF není fDMF, nejde přečíst nebo rozbalit, nebo jeho data nejdou zpracovat; neexistuje; stejný kód dává i neodchycená chyba |
+| `1` | balíček (u skupiny aspoň jeden) se nezvalidoval: nejde určit jeho typ a verzi DMF nebo pro ně není fDMF (protokol přesto vznikne, viz níže), nejde přečíst nebo rozbalit, nebo jeho data nejdou zpracovat; neexistuje; stejný kód dává i neodchycená chyba |
 | `2` | chyba použití: chybějící nebo neznámý parametr či akce, chybná hodnota parametru |
 | `3` | chyba konfigurace validátoru: adresář `--config-dir` neexistuje, chybí v něm `manifest.properties`, má jinou hlavní verzi nebo je vadný |
+
+Když CLI nedokáže určit typ dokumentu a verzi DMF (v adresáři chybí nebo je víckrát soubor METS či INFO, některý
+z nich není well-formed, METS má neznámý typ, pro zjištěnou verzi není fDMF, nebo adresář balíček vůbec neobsahuje),
+balíček se nezvaliduje, ale textový výpis i XML protokol (pokud je vyžádán) přesto vzniknou. Protokol je platný podle
+stejného schématu `validationProtocol.xsd` jako ostatní: element `fdmf` má `type="Neurčeno"` a prázdnou `version`,
+`package` obsahuje jen `file` (bez `info`), verdikt je `INVALID` a jediná sekce „Rozpoznání balíku“ má jediné pravidlo
+`PACKAGE_RECOGNIZED` s jednou chybou (`ERROR`), která uvádí důvod, například „nalezeno více možných souborů INFO, není
+jasné, který použít pro zjištění verze standardu DMF“. Stejná hláška jde i na chybový výstup a CLI skončí kódem `1`.
+Ve skupině balíčků (`VALIDATE_PSP_GROUP`) takový balíček dostane protokol a validace pokračuje dalším balíčkem.
+GUI se v těchto případech chová jako dřív (problém ohlásí a protokol nevytvoří).
 
 Externí nástroje (ImageMagick, JHOVE, Jpylyzer, Kakadu, MP3val, shntool, Checkmate, veraPDF, EPUBCheck) se zadávají
 adresářem (`--<nástroj>-path`, např. `--jhove-path`) nebo vypínají (`--disable-<nástroj>`); bez cesty se hledají

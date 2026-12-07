@@ -50,9 +50,10 @@ public class Main {
      */
     static final int EXIT_OK = 0;
     /**
-     * Balík (nebo aspoň jeden balík skupiny) se nezvalidoval a protokol nevznikl: pro zjištěný typ a verzi DMF není
-     * definovaná fDMF, balík nejde přečíst nebo rozbalit, nebo jeho data nejdou zpracovat. Stejný kód jako u
-     * neodchycené výjimky (např. neexistující balík), kdy JVM skončí kódem 1.
+     * Balík (nebo aspoň jeden balík skupiny) se nezvalidoval: nejde určit jeho typ a verzi DMF nebo pro ně není
+     * definovaná fDMF (protokol přesto vznikne, s jedinou chybou a verdiktem nevalidní, issue #186), balík nejde
+     * přečíst nebo rozbalit, nebo jeho data nejdou zpracovat (protokol nevznikne). Stejný kód jako u neodchycené
+     * výjimky (např. neexistující balík), kdy JVM skončí kódem 1.
      */
     static final int EXIT_PSP_NOT_VALIDATED = 1;
     /**
@@ -970,6 +971,7 @@ public class Main {
             return EXIT_USAGE_ERROR;
         } catch (XmlFileParsingException e) {
             //konfigurace se nacita jen pres ValidatorConfigurationException, tady jde vzdy o XML balíku
+            //(chybu XML pri urcovani typu a verze DMF uz osetri validatePspDir protokolem, issue #186)
             System.err.println("Chyba:" + e.getMessage());
             return EXIT_PSP_NOT_VALIDATED;
         } catch (ValidatorConfigurationException e) {
@@ -980,9 +982,6 @@ public class Main {
             return EXIT_PSP_NOT_VALIDATED;
         } catch (FdmfRegistry.UnknownFdmfException e) {
             System.err.println("Chyba:" + e.getMessage());
-            return EXIT_PSP_NOT_VALIDATED;
-        } catch (PspNotValidatedException e) {
-            System.err.println(e.getMessage());
             return EXIT_PSP_NOT_VALIDATED;
         } catch (InvalidXPathExpressionException e) {
             System.err.println("Chyba:" + e.getMessage());
@@ -1298,8 +1297,8 @@ public class Main {
                 "--------------\n" +
                 "  0: validace proběhla a protokol vznikl (balík může být validní i nevalidní, verdikt je ve výpisu a v protokolu)," +
                 " nebo byla vyžádána nápověda či verze\n" +
-                "  1: balík (u skupiny aspoň jeden balík) se nezvalidoval, např. pro jeho typ a verzi DMF není fDMF, balík neexistuje" +
-                " nebo nejde přečíst či rozbalit\n" +
+                "  1: balík (u skupiny aspoň jeden balík) se nezvalidoval, např. nejde určit jeho typ a verzi DMF nebo pro ně není fDMF" +
+                " (protokol přesto vznikne s jedinou chybou a verdiktem nevalidní), balík neexistuje nebo nejde přečíst či rozbalit\n" +
                 "  2: chyba použití, tj. chybějící nebo neznámý parametr či akce, chybná hodnota parametru\n" +
                 "  3: chyba konfigurace validátoru (adresář --config-dir neexistuje, chybí v něm manifest.properties," +
                 " má jinou hlavní verzi nebo je vadný)\n" +
@@ -1326,7 +1325,7 @@ public class Main {
         VALIDATED,
         /** Soubor, který není adresář ani ZIP, se přeskočil (ve skupině balíků to není chyba). */
         IGNORED,
-        /** Balík se nezvalidoval. */
+        /** Balík se nezvalidoval (u nerozpoznaného balíku protokol s jedinou chybou přesto vznikl). */
         NOT_VALIDATED
     }
 
@@ -1516,7 +1515,7 @@ public class Main {
                 }
                 return validatePspDir(pspDirOrZipFile,
                         externalUtilManager, validatorConfigManager, fdmfRegistry,
-                        out, verbosity, xmlProtocolDir, xmlProtocolFile,
+                        out, err, verbosity, xmlProtocolDir, xmlProtocolFile,
                         dmfDetectorParams,
                         devParams);
             } else {
@@ -1569,13 +1568,13 @@ public class Main {
                 if (filesInContainer.length == 1 && filesInContainer[0].isDirectory()) {
                     return validatePspDir(filesInContainer[0],
                             externalUtilManager, validatorConfigManager, fdmfRegistry,
-                            out, verbosity, xmlProtocolDir, xmlProtocolFile,
+                            out, err, verbosity, xmlProtocolDir, xmlProtocolFile,
                             dmfDetectorParams,
                             devParams);
                 } else {
                     return validatePspDir(containerDir,
                             externalUtilManager, validatorConfigManager, fdmfRegistry,
-                            out, verbosity, xmlProtocolDir, xmlProtocolFile,
+                            out, err, verbosity, xmlProtocolDir, xmlProtocolFile,
                             dmfDetectorParams,
                             devParams);
                 }
@@ -1589,26 +1588,13 @@ public class Main {
     private static PspOutcome validatePspDir(File pspDir,
                                        ExternalUtilManager externalUtilManager, ValidatorConfigurationManager validatorConfigManager,
                                        FdmfRegistry fdmfRegistry,
-                                       PrintStream out, Integer verbosity,
+                                       PrintStream out, PrintStream err, Integer verbosity,
                                        File xmlProtocolDir, File xmlProtocolFile,
                                        DmfDetector.Params dmfDetectorParams,
                                        Validator.DevParams devParams) throws ValidatorConfigurationException, FdmfRegistry.UnknownFdmfException, PspDataException, XmlFileParsingException, InvalidXPathExpressionException {
         //psp dir, dmf detection
         checkReadableDir(pspDir);
         out.println(String.format("Zpracovávám PSP balík %s", pspDir.getAbsolutePath()));
-
-
-        Dmf dmfResolved = new DmfDetector().resolveDmf(pspDir, dmfDetectorParams);
-        out.println(String.format("Bude použita verze standardu %s", dmfResolved));
-
-        //initializes j2k profiles according to selected fDMF
-        FdmfConfiguration fdmfConfig;
-        try {
-            fdmfConfig = fdmfRegistry.getFdmfConfig(dmfResolved);
-        } catch (FdmfRegistry.UnknownFdmfException e) {
-            throw new PspNotValidatedException(unknownFdmfMessage(dmfResolved, fdmfRegistry, dmfDetectorParams));
-        }
-        fdmfConfig.initBinaryFileProfiles(externalUtilManager);
 
         //xml protocol file
         if (xmlProtocolFile == null) {
@@ -1618,6 +1604,29 @@ public class Main {
                 xmlProtocolFile = new File(xmlProtocolDir, filename);
             }
         }
+
+        //typ a verzi DMF nejde urcit: protokol s jedinou chybou, balik se nezvalidoval (issue #186)
+        Dmf dmfResolved;
+        try {
+            dmfResolved = new DmfDetector().resolveDmf(pspDir, dmfDetectorParams);
+        } catch (PspDataException | XmlFileParsingException e) {
+            writeUnrecognizedPackageProtocol(pspDir, e.getMessage(), out, verbosity, xmlProtocolFile, devParams);
+            err.println("Chyba:" + e.getMessage());
+            return PspOutcome.NOT_VALIDATED;
+        }
+        out.println(String.format("Bude použita verze standardu %s", dmfResolved));
+
+        //initializes j2k profiles according to selected fDMF
+        FdmfConfiguration fdmfConfig;
+        try {
+            fdmfConfig = fdmfRegistry.getFdmfConfig(dmfResolved);
+        } catch (FdmfRegistry.UnknownFdmfException e) {
+            String reason = unknownFdmfReason(dmfResolved, fdmfRegistry, dmfDetectorParams);
+            writeUnrecognizedPackageProtocol(pspDir, reason.replace(System.lineSeparator(), " "), out, verbosity, xmlProtocolFile, devParams);
+            err.println(UNKNOWN_FDMF_PREFIX + reason);
+            return PspOutcome.NOT_VALIDATED;
+        }
+        fdmfConfig.initBinaryFileProfiles(externalUtilManager);
 
         //validate
         Validator validator = ValidatorFactory.buildValidator(fdmfConfig, pspDir, validatorConfigManager.getDictionaryManager());
@@ -1631,6 +1640,16 @@ public class Main {
         return PspOutcome.VALIDATED;
     }
 
+    /**
+     * Textový protokol (out) a XML protokol (pokud je požadován) balíku, u kterého nejde určit typ a verzi DMF:
+     * jedna sekce s jedinou chybou s důvodem, verdikt nevalidní, fDMF „Neurčeno“ (issue #186). Balík se
+     * nezvalidoval, CLI proto i tak skončí kódem {@link #EXIT_PSP_NOT_VALIDATED}.
+     */
+    private static void writeUnrecognizedPackageProtocol(File pspDir, String reason,
+                                                         PrintStream out, Integer verbosity, File xmlProtocolFile,
+                                                         Validator.DevParams devParams) {
+        UnrecognizedPackage.buildValidator(reason).run(pspDir, xmlProtocolFile, out, verbosity, devParams, null, null, null, null);
+    }
 
     /**
      * Zjisti dostupnost a verzi nastroju a vypise je. Radky "Kontroluji dostupnost nastroje X: nalezen, verze: ..."
@@ -1674,26 +1693,20 @@ public class Main {
         }
     }
 
-    /**
-     * Balík se nezvalidoval (pro zjištěný typ a verzi DMF není fDMF), hláška je určená uživateli. CLI skončí kódem
-     * {@link #EXIT_PSP_NOT_VALIDATED}.
-     */
-    static class PspNotValidatedException extends RuntimeException {
-        PspNotValidatedException(String message) {
-            super(message);
-        }
-    }
+    /** Začátek hlášky na chybovém výstupu u balíku, pro jehož typ a verzi DMF není fDMF. */
+    static final String UNKNOWN_FDMF_PREFIX = "Chyba: balík nebyl zvalidován. ";
 
     /**
      * Srozumitelná hláška k balíku, pro jehož typ a verzi DMF není definovaná fDMF: zjištěná (nebo vynucená) verze,
-     * podporované verze daného typu a volba, kterou lze verzi vynutit.
+     * podporované verze daného typu a volba, kterou lze verzi vynutit. Bez úvodního {@link #UNKNOWN_FDMF_PREFIX},
+     * řádky oddělené {@link System#lineSeparator()}; je i textem chyby v protokolu.
      */
-    static String unknownFdmfMessage(Dmf dmf, FdmfRegistry registry, DmfDetector.Params params) {
+    static String unknownFdmfReason(Dmf dmf, FdmfRegistry registry, DmfDetector.Params params) {
         String code = dmfTypeOptionCode(dmf.getType());
         String forcedOption = "--forced-dmf-" + code + "-version";
         boolean forced = dmf.getVersion() != null && dmf.getVersion().equals(forcedVersion(dmf.getType(), params));
         StringBuilder message = new StringBuilder();
-        message.append(String.format("Chyba: balík nebyl zvalidován a protokol nevznikl. Pro %s verzi standardu %s není definována fDMF (formalizovaná DMF).",
+        message.append(String.format("Pro %s verzi standardu %s není definována fDMF (formalizovaná DMF).",
                 forced ? "vynucenou (" + forcedOption + " " + dmf.getVersion() + ")" : "zjištěnou", dmf));
         message.append(System.lineSeparator());
         message.append(String.format("Podporované verze (%s): %s.", dmf.getType(), String.join(", ", sortVersions(supportedVersions(dmf.getType(), registry)))));

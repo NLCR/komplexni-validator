@@ -148,8 +148,14 @@ public class ValidatorProtocolXmlBuilder {
             validatorEl.setAttribute("buildDate", (Version.BUILD_DATE_ISO != null ? Version.BUILD_DATE_ISO : convertBuilDate(Version.BUILD_DATE)));
 
             Element fDmfEl = createChildElement(protocolEl, "fdmf");
-            fDmfEl.setAttribute("type", protocol.getDmfUsed().getType().toString());
-            fDmfEl.setAttribute("version", protocol.getDmfUsed().getVersion());
+            if (protocol.getDmfUsed() != null) {
+                fDmfEl.setAttribute("type", protocol.getDmfUsed().getType().toString());
+                fDmfEl.setAttribute("version", protocol.getDmfUsed().getVersion());
+            } else {
+                //typ a verzi DMF nejde urcit (issue #186), atributy schema vyzaduje
+                fDmfEl.setAttribute("type", UnrecognizedPackage.FDMF_TYPE);
+                fDmfEl.setAttribute("version", UnrecognizedPackage.FDMF_VERSION);
+            }
 
             //package
             Element packageEl = createChildElement(protocolEl, "package");

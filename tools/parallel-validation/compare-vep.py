@@ -132,6 +132,11 @@ def parse(path, ctx):
             pass  # popis pravidla
         elif ln.strip() and last is not None and not ln.startswith('---'):
             last[1] += ' ' + ln.strip()  # pokračování víceřádkové hlášky
+    # KV od issue #186 vypíše i u balíku bez určitelného typu a verze DMF (nebo bez fDMF pro zjištěnou verzi)
+    # protokol s jediným pravidlem PACKAGE_RECOGNIZED a verdiktem nevalidní; pro porovnání s VEP je to dál selhání
+    if 'PACKAGE_RECOGNIZED' in r['rules']:
+        r['rules'] = {}
+        r['totals'] = r['verdict'] = None
     for rd in r['rules'].values():
         rd['msgs'] = collections.Counter((lv, normalize(t, ctx)) for lv, t in rd['msgs'])
     if r['verdict'] is None:

@@ -18,10 +18,25 @@ import java.util.*;
  */
 public class Validator {
 
+    /** null u protokolu nerozpoznaného balíku ({@link UnrecognizedPackage}), sekce a pravidla jsou pak pevné */
     private final Engine engine;
+    private final List<RulesSection> fixedSections;
+    private final Map<RulesSection, List<Rule>> fixedRules;
 
     public Validator(Engine engine) {
         this.engine = engine;
+        this.fixedSections = null;
+        this.fixedRules = null;
+    }
+
+    /**
+     * Validátor bez enginu s pevnými sekcemi a pravidly, jen pro {@link UnrecognizedPackage}. Protokol pak neobsahuje
+     * údaje ze souboru INFO (balík jich může mít víc nebo žádný).
+     */
+    Validator(List<RulesSection> sections, Map<RulesSection, List<Rule>> rules) {
+        this.engine = null;
+        this.fixedSections = sections;
+        this.fixedRules = rules;
     }
 
     /**
@@ -97,13 +112,15 @@ public class Validator {
         boolean sectionsUnlimitted = devParams == null || devParams.getSectionsToRun() == null || devParams.getSectionsToRun().isEmpty();
         boolean noSectionsSkipped = skippedSections == null || skippedSections.isEmpty();
 
-        //MD5 souboru se cachuji jen v ramci jednoho behu validace
-        engine.clearMd5Cache();
-        //stejne tak vypisy adresaru pro kontrolu velikosti pismen v odkazech na soubory
-        engine.clearPackageFileLookupCache();
+        if (engine != null) {
+            //MD5 souboru se cachuji jen v ramci jednoho behu validace
+            engine.clearMd5Cache();
+            //stejne tak vypisy adresaru pro kontrolu velikosti pismen v odkazech na soubory
+            engine.clearPackageFileLookupCache();
+        }
         ValidationState state = initState(progressListener);
         state.setPackageFile(packageFile);
-        state.setInfoData(InfoExtractor.extract(packageFile));
+        state.setInfoData(engine != null ? InfoExtractor.extract(packageFile) : null);
         state.setDmfUsed(dmfUsed);
 
         List<RulesSection> rulesSections = state.getSections();
@@ -203,6 +220,9 @@ public class Validator {
     }
 
     private ValidationState initState(ValidationState.ProgressListener progressListener) {
+        if (engine == null) {
+            return new ValidationState(progressListener, fixedSections, fixedRules);
+        }
         List<RulesSection> sections = engine.getRuleSections();
         Map<RulesSection, List<Rule>> rules = new HashMap<>();
         for (RulesSection section : sections) {

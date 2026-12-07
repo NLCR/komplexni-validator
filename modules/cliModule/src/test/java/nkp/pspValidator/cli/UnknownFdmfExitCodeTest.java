@@ -18,8 +18,9 @@ import static org.junit.Assert.*;
 
 /**
  * Balík, pro jehož typ a verzi DMF není definovaná fDMF (např. e-periodikum s metadataversion 1.7.1 v info.xml,
- * vzorek NK e-periodik 2.3 RDA): CLI skončí kódem 1 (jako u neexistujícího balíku), protokol nevznikne a hláška
- * uvede verzi, podporované verze typu a volbu, kterou lze verzi vynutit. Detekce verze se nemění.
+ * vzorek NK e-periodik 2.3 RDA): CLI skončí kódem 1 (jako u neexistujícího balíku), hláška uvede verzi, podporované
+ * verze typu a volbu, kterou lze verzi vynutit. Detekce verze se nemění. Protokol s jedinou chybou přesto vznikne
+ * (issue #186, podrobně {@link UnrecognizedPackageProtocolTest}).
  */
 public class UnknownFdmfExitCodeTest {
 
@@ -59,12 +60,12 @@ public class UnknownFdmfExitCodeTest {
         int code = Main.run(null, concat(validateArgs(psp), "--" + Params.XML_PROTOCOL_FILE, xml.getPath()));
         assertEquals(1, code);
         assertTrue(stdout(), stdout().contains("Bude použita verze standardu E-periodika 1.7.1"));
-        assertEquals("Chyba: balík nebyl zvalidován a protokol nevznikl. Pro zjištěnou verzi standardu E-periodika 1.7.1 "
+        assertEquals("Chyba: balík nebyl zvalidován. Pro zjištěnou verzi standardu E-periodika 1.7.1 "
                 + "není definována fDMF (formalizovaná DMF)." + NL
                 + "Podporované verze (E-periodika): 2.3, 2.4, 2.5, 2.6." + NL
                 + "Pokud balík odpovídá jiné verzi, lze ji vynutit volbou --forced-dmf-epe-version VERZE "
                 + "(verzi v balíku zjišťuje validátor z info.xml, element metadataversion)." + NL, stderr());
-        assertFalse(xml.exists());
+        assertTrue(xml.isFile());
     }
 
     @Test
@@ -87,7 +88,7 @@ public class UnknownFdmfExitCodeTest {
         File psp = minimalEperiodical("2.3");
         int code = Main.run(null, concat(validateArgs(psp), "--" + Params.FORCED_DMF_EPE_VERSION, "9.9"));
         assertEquals(1, code);
-        assertEquals("Chyba: balík nebyl zvalidován a protokol nevznikl. Pro vynucenou (--forced-dmf-epe-version 9.9) "
+        assertEquals("Chyba: balík nebyl zvalidován. Pro vynucenou (--forced-dmf-epe-version 9.9) "
                 + "verzi standardu E-periodika 9.9 není definována fDMF (formalizovaná DMF)." + NL
                 + "Podporované verze (E-periodika): 2.3, 2.4, 2.5, 2.6." + NL
                 + "Zadejte ve volbě --forced-dmf-epe-version jednu z podporovaných verzí." + NL, stderr());
@@ -99,7 +100,7 @@ public class UnknownFdmfExitCodeTest {
         File psp = minimalEperiodical("2.3");
         int code = Main.run(null, concat(validateArgs(psp), "--" + Params.FORCED_DMF_EPER_VERSION_DEPRECATED, "1.7.1"));
         assertEquals(1, code);
-        assertTrue(stderr(), stderr().startsWith("Chyba: balík nebyl zvalidován a protokol nevznikl. Pro vynucenou "
+        assertTrue(stderr(), stderr().startsWith("Chyba: balík nebyl zvalidován. Pro vynucenou "
                 + "(--forced-dmf-epe-version 1.7.1) verzi standardu E-periodika 1.7.1 není definována fDMF"));
     }
 

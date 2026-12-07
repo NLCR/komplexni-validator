@@ -27,7 +27,9 @@ import static org.junit.Assert.*;
  * 1 = balík (u skupiny aspoň jeden) se nezvalidoval;
  * 2 = chyba použití (parametry, akce);
  * 3 = chyba konfigurace validátoru.
- * Chybové hlášky jdou na stderr, v chybových větvích nevznikne protokol.
+ * Chybové hlášky jdou na stderr, v chybových větvích nevznikne protokol. Výjimka (issue #186): když nejde určit typ
+ * a verzi DMF nebo pro ně není fDMF, kód je dál 1, ale protokol s jedinou chybou vznikne
+ * (podrobně {@link UnrecognizedPackageProtocolTest}).
  */
 public class ExitCodesTest {
 
@@ -122,7 +124,7 @@ public class ExitCodesTest {
         File xml = new File(tmp.getRoot(), "protokol.xml");
         assertEquals(1, run(concat(validate(minimalEperiodical("2.3"), xml), "--" + Params.FORCED_DMF_EPE_VERSION, "9.9")));
         assertTrue(stderr(), stderr().contains("není definována fDMF"));
-        assertFalse(xml.exists());
+        assertTrue(xml.isFile());
     }
 
     @Test
@@ -169,7 +171,7 @@ public class ExitCodesTest {
         File xml = new File(tmp.getRoot(), "protokol.xml");
         assertEquals(1, run(validate(empty, xml)));
         assertTrue(stderr(), stderr().startsWith("Chyba:"));
-        assertFalse(xml.exists());
+        assertTrue(xml.isFile());
     }
 
     @Test
@@ -180,7 +182,7 @@ public class ExitCodesTest {
         File xml = new File(tmp.getRoot(), "protokol.xml");
         assertEquals(1, run(validate(dir, xml)));
         assertTrue(stderr(), stderr().contains("Chyba:chyba parsování xml"));
-        assertFalse(xml.exists());
+        assertTrue(xml.isFile());
     }
 
     @Test
@@ -222,7 +224,7 @@ public class ExitCodesTest {
         assertEquals(1, run(concat(base("VALIDATE_PSP_GROUP"), "--" + Params.PSP_GROUP, group.getPath(),
                 "--" + Params.FORCED_DMF_EPE_VERSION, "9.9", "--" + Params.XML_PROTOCOL_DIR, protocols.getPath())));
         assertTrue(stderr(), stderr().contains("není definována fDMF"));
-        assertEquals(0, protocols.list().length);
+        assertEquals(1, protocols.list().length);
     }
 
     @Test
