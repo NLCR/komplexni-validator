@@ -32,6 +32,9 @@ Vzhled v base.css (trida main-root a nasledujici).
                             <MenuItem fx:id="exportCsvMenuItem" onAction="#exportGroupCsv"
                                       text="Exportovat souhrn do CSV…" disable="true"/>
                             <SeparatorMenuItem/>
+                            <!--jen kdyz je zobrazena dokoncena, zrusena nebo neuspesna validace a nic nebezi-->
+                            <MenuItem fx:id="closeValidationMenuItem" onAction="#closeValidation" text="Zavřít validaci"
+                                      disable="true"/>
                             <!--zkratka podle platformy (Cmd+. na macOS, jinde Esc) se nastavuje v MainController-->
                             <MenuItem fx:id="cancelMenuItem" onAction="#stopValidation" text="Zrušit validaci"
                                       disable="true"/>

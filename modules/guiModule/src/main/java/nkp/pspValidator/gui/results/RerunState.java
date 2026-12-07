@@ -28,6 +28,12 @@ public class RerunState {
         this.running = false;
     }
 
+    /** Zobrazená validace se zavřela („Zavřít validaci“): jako po startu aplikace, není co opakovat. */
+    public void clear() {
+        this.lastRequest = null;
+        this.running = false;
+    }
+
     public boolean isRunning() {
         return running;
     }

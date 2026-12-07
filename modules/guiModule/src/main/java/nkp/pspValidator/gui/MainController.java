@@ -102,6 +102,9 @@ public class MainController extends AbstractController implements ValidationStat
     static final String RERUN_ONE_TOOLTIP = "Validuje znovu jen vybraný balík se stejnými volbami dialogu Nová validace "
             + "jako skupina a s aktuálním Nastavením; výsledky ostatních balíků zůstanou.";
 
+    /** Stavový řádek po startu aplikace a po „Zavřít validaci“. */
+    static final String READY_STATUS = "Připraveno";
+
     private static final String[] STATUS_DOT_CLASSES = {"status-dot-ok", "status-dot-error", "status-dot-none"};
     /** manažer nástrojů, u kterého je zaregistrovaný posluchač dostupnosti pro prázdný stav */
     private ExternalUtilManager toolsListenerManager;
@@ -121,6 +124,8 @@ public class MainController extends AbstractController implements ValidationStat
     MenuItem newValidationMenuItem;
     @FXML
     MenuItem rerunMenuItem;
+    @FXML
+    MenuItem closeValidationMenuItem;
     @FXML
     MenuItem cancelMenuItem;
     @FXML
@@ -306,6 +311,8 @@ public class MainController extends AbstractController implements ValidationStat
 
     private final RerunState rerunState = new RerunState();
     private ProblemFilter filter = ProblemFilter.all();
+    /** zaškrtnutí filtru problémů po startu (z main.fxml), „Zavřít validaci“ je obnoví */
+    private boolean[] filterDefaults;
     private FilteredList<SectionWithState> filteredSections;
     private FilteredList<RuleWithState> filteredRules;
     private FilteredList<ValidationProblem> filteredProblems;
@@ -334,7 +341,7 @@ public class MainController extends AbstractController implements ValidationStat
     /** poslední hlášený průběh rozbalování skupiny (null před prvním hlášením) */
     private volatile UnpackProgress groupUnpackProgress;
     private final AtomicBoolean groupUnpackRefreshScheduled = new AtomicBoolean();
-    /** pracovní adresář s rozbalenou skupinou ze ZIPu (smaže se před další validací, jinak při ukončení aplikace) */
+    /** pracovní adresář s rozbalenou skupinou ze ZIPu (smaže se před další validací nebo při „Zavřít validaci“, jinak při ukončení aplikace) */
     private File groupWorkDir;
 
     @Override
@@ -373,9 +380,16 @@ public class MainController extends AbstractController implements ValidationStat
         cancelMenuItem.setAccelerator(cancelAccelerator());
         elapsedTimer = new Timeline(new KeyFrame(Duration.seconds(1), e -> refreshRunningHeader()));
         elapsedTimer.setCycleCount(Timeline.INDEFINITE);
+        filterDefaults = filterChecks();
         showCenter(emptyState);
         setGroupLayout(false);
-        updateStatus("Připraveno", TotalState.IDLE);
+        updateStatus(READY_STATUS, TotalState.IDLE);
+    }
+
+    /** Zaškrtnutí filtru problémů (chyby, varování, informace, jen s problémy). */
+    private boolean[] filterChecks() {
+        return new boolean[]{filterErrors.isSelected(), filterWarnings.isSelected(), filterInfos.isSelected(),
+                filterOnlyWithProblems.isSelected()};
     }
 
     /**
@@ -920,6 +934,7 @@ public class MainController extends AbstractController implements ValidationStat
         //menu: Validovat zustava dostupne kvuli zruseni
         newValidationMenuItem.setDisable(running);
         cancelMenuItem.setDisable(!running);
+        closeValidationMenuItem.setDisable(running || state == TotalState.IDLE);
         menuSettings.setDisable(running);
         menuShow.setDisable(running);
         //stavovy radek (prubeh behem behu ukazuje panel prubehu)
@@ -1619,7 +1634,7 @@ public class MainController extends AbstractController implements ValidationStat
     }
 
     /**
-     * Smaže pracovní adresář skupiny ze ZIPu z předchozí validace (spouští se nová validace; „Validovat znovu jen tento
+     * Smaže pracovní adresář skupiny ze ZIPu z předchozí validace (spouští se nová validace nebo se výsledek zavírá; „Validovat znovu jen tento
      * balík“ ho ještě potřebuje, proto se maže až tady). Maže se v pozadí, velká skupina by jinak zdržela okno.
      */
     private void discardGroupWorkDir() {
@@ -2247,6 +2262,50 @@ public class MainController extends AbstractController implements ValidationStat
                 onStopped();
             }
         }
+    }
+
+    /**
+     * „Zavřít validaci“: zobrazený výsledek (balíku nebo skupiny, i hláška místo výsledků) se zavře a okno je jako po
+     * startu aplikace: prázdný stav s aktuálními údaji, bez horní lišty, průběhu a hlášky, bez režimu skupiny, výchozí
+     * filtry, „Validovat znovu“ a položky menu Zobrazit nedostupné. Jen když nic neběží (rozbalování ani validace),
+     * běžící validaci je třeba nejdřív zrušit. Protokoly a logy na disku zůstávají; pracovní adresář skupiny ze ZIPu se
+     * smaže stejně jako před novou validací.
+     */
+    public void closeValidation(ActionEvent actionEvent) {
+        if (!canCloseValidation()) {
+            return;
+        }
+        //filtr tabulky skupiny jeste v rezimu skupiny (obnovi i text o poctu zobrazenych baliku)
+        groupOnlyInvalid.setSelected(false);
+        //data skupiny a rozbalena skupina ze ZIPu jako pred novou validaci
+        leaveGroupMode();
+        discardGroupWorkDir();
+        //data a panely vysledku jako pred novou validaci
+        initBeforeValidation();
+        validationTask = null;
+        currentRequest = null;
+        logTxtFile = null;
+        logXmlFile = null;
+        cancelValidation = false;
+        validationTaskEntered = false;
+        pendingOutcome = null;
+        groupContext = null;
+        rerunState.clear();
+        //vyber a filtry jako po startu
+        filterErrors.setSelected(filterDefaults[0]);
+        filterWarnings.setSelected(filterDefaults[1]);
+        filterInfos.setSelected(filterDefaults[2]);
+        filterOnlyWithProblems.setSelected(filterDefaults[3]);
+        //okno jako po startu
+        setVisibleManaged(header, false);
+        showCenter(emptyState);
+        refreshEmptyStateInfo();
+        updateStatus(READY_STATUS, TotalState.IDLE);
+    }
+
+    /** Je co zavřít: zobrazený výsledek nebo hláška a nic neběží (stejně jako dostupnost položky menu). */
+    boolean canCloseValidation() {
+        return totalState != TotalState.RUNNING && totalState != TotalState.IDLE;
     }
 
     /**

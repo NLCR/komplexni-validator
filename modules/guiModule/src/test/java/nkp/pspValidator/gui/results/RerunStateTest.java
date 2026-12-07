@@ -122,6 +122,29 @@ public class RerunStateTest {
         assertSame(request, state.requestForRerun());
     }
 
+    /** „Zavřít validaci“: jako před první validací, opakovat nejde nic; další validace se pak opakovat dá. */
+    @Test
+    public void clearedAfterCloseLikeBeforeAnyValidation() throws Exception {
+        RerunState state = new RerunState();
+        state.validationStarted(dirRequest(tmp.newFolder("prvni"), null));
+        state.validationEnded();
+        assertTrue(state.canRerun());
+        state.clear();
+        assertFalse(state.canRerun());
+        assertFalse(state.isRunning());
+        try {
+            state.requestForRerun();
+            fail("po zavření není co opakovat");
+        } catch (IllegalStateException expected) {
+            assertEquals("žádná validace neproběhla", expected.getMessage());
+        }
+        ValidationRequest next = dirRequest(tmp.newFolder("dalsi"), null);
+        state.validationStarted(next);
+        assertFalse(state.canRerun());
+        state.validationEnded();
+        assertSame(next, state.requestForRerun());
+    }
+
     @Test
     public void validationWithoutRequestCannotBeRepeated() throws Exception {
         RerunState state = new RerunState();
