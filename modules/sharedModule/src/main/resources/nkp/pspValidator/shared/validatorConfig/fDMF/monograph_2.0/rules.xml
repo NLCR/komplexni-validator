@@ -1008,6 +1008,8 @@
                         </evaluation>
                     </value>
 
+                    <!--WARNING místo ERROR (issue #250): pokyny k titleid a jeho typům zpřesnila až DMF Monografie 2.3 (viz její historie změn).-->
+                    <value name="level" type="LEVEL">WARNING</value>
                 </params>
             </validation>
         </rule>

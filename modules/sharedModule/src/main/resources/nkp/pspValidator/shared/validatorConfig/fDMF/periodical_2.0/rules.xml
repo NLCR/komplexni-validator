@@ -994,6 +994,9 @@
                         </evaluation>
                     </value>
 
+                    <!--WARNING místo ERROR (issue #250): DMF Periodika 2.0, kap. 5.1: titleid jsou identifikátory, které má titul přidělen, výčet typů ale
+                         uvádí i urnnbn, které titul periodika nemá (odstraněno v DMF Periodika 2.1).-->
+                    <value name="level" type="LEVEL">WARNING</value>
                 </params>
             </validation>
         </rule>
