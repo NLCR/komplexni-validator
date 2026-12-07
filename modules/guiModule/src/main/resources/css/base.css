@@ -211,7 +211,7 @@
 }
 
 .menu-item:focused .external-link-icon {
-    -fx-background-color: white;
+    -fx-background-color: -kv-primary;
 }
 
 .folder-icon {
@@ -230,7 +230,7 @@
 }
 
 .menu-item:focused .folder-icon {
-    -fx-background-color: white;
+    -fx-background-color: -kv-primary;
 }
 
 /* odkaz jen s ikonou slozky vedle odkazu na soubor (Zobrazit ve slozce) */
@@ -612,6 +612,20 @@
 .main-root .menu-bar > .container > .menu-button:focused,
 .main-root .menu-bar > .container > .menu-button:showing {
     -fx-background-color: -kv-primary-hover;
+}
+
+/*
+ * Polozky rozbalenych nabidek (menu, kontextova menu). Modena je pri najeti/fokusu vybarvuje -fx-selection-bar
+ * (= -fx-accent, tyrkysova #0096C9) s bilym textem. Vybrana polozka je jinde (seznamy, zalozky Nastaveni) svetle
+ * modry podklad -kv-primary-tint s tmavym textem, stejne zde. Text, sipku podnabidky a zatrzitko prebiji
+ * -fx-focused-text-base-color a -fx-focused-mark-color, aby zustaly (i text klavesove zkratky) citelne.
+ */
+.menu-item:focused {
+    -fx-background: -kv-primary-tint;
+    -fx-background-color: -kv-primary-tint;
+    -fx-text-fill: -kv-text;
+    -fx-focused-text-base-color: -kv-text;
+    -fx-focused-mark-color: -kv-text;
 }
 
 /* horni lista se souhrnem validace */
