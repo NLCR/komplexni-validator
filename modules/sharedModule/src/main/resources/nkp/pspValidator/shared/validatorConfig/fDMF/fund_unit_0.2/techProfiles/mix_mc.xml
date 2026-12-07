@@ -294,46 +294,46 @@
                                                             <regexp>[0-9]+</regexp>
                                                         </expectedContent>
                                                     </element>
+                                                </expectedElements>
+                                            </element>
 
-                                                    <element name="mix:TargetData" mandatory="false" repeatable="false">
+                                            <element name="mix:TargetData" mandatory="false" repeatable="false">
+                                                <expectedElements>
+                                                    <element name="mix:targetType" mandatory="true" repeatable="true">
+                                                        <expectedContent>
+                                                            <oneOf>
+                                                                <value>external</value>
+                                                                <value>internal</value>
+                                                            </oneOf>
+                                                        </expectedContent>
+                                                    </element>
+
+                                                    <element name="mix:TargetID" mandatory="true" repeatable="true">
                                                         <expectedElements>
-                                                            <element name="mix:targetType" mandatory="true" repeatable="true">
-                                                                <expectedContent>
-                                                                    <oneOf>
-                                                                        <value>0</value>
-                                                                        <value>1</value>
-                                                                    </oneOf>
-                                                                </expectedContent>
-                                                            </element>
-
-                                                            <element name="mix:TargetID" mandatory="true" repeatable="true">
-                                                                <expectedElements>
-                                                                    <element name="mix:targetManufacturer" mandatory="true" repeatable="false">
-                                                                        <expectedContent/>
-                                                                    </element>
-
-                                                                    <element name="mix:targetName" mandatory="true" repeatable="false">
-                                                                        <expectedContent/>
-                                                                    </element>
-
-                                                                    <element name="mix:targetNo" mandatory="true" repeatable="false">
-                                                                        <expectedContent/>
-                                                                    </element>
-
-                                                                    <element name="mix:targetMedia" mandatory="false" repeatable="false">
-                                                                        <expectedContent/>
-                                                                    </element>
-                                                                </expectedElements>
-                                                            </element>
-
-                                                            <element name="mix:externalTarget" mandatory="false" repeatable="true">
+                                                            <element name="mix:targetManufacturer" mandatory="true" repeatable="false">
                                                                 <expectedContent/>
                                                             </element>
 
-                                                            <element name="mix:performanceData" mandatory="false" repeatable="true">
+                                                            <element name="mix:targetName" mandatory="true" repeatable="false">
+                                                                <expectedContent/>
+                                                            </element>
+
+                                                            <element name="mix:targetNo" mandatory="true" repeatable="false">
+                                                                <expectedContent/>
+                                                            </element>
+
+                                                            <element name="mix:targetMedia" mandatory="false" repeatable="false">
                                                                 <expectedContent/>
                                                             </element>
                                                         </expectedElements>
+                                                    </element>
+
+                                                    <element name="mix:externalTarget" mandatory="false" repeatable="true">
+                                                        <expectedContent/>
+                                                    </element>
+
+                                                    <element name="mix:performanceData" mandatory="false" repeatable="true">
+                                                        <expectedContent/>
                                                     </element>
                                                 </expectedElements>
                                             </element>

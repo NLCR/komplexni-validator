@@ -545,12 +545,12 @@ Pravidlo MIX_FOR_FIRST_MASTER_COPY_MATCHES_PROFILE: 10 problémů (10x INFO)
 	INFO: amd_mets_1234567890_0001.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:BasicImageInformation/mix:BasicImageCharacteristics/mix:PhotometricInterpretation: nenalezen očekávaný doporučený element 'mix:ColorProfile'
 	INFO: amd_mets_1234567890_0001.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata/mix:SpatialMetrics: nenalezen očekávaný doporučený element 'mix:samplingFrequencyPlane'
 	INFO: amd_mets_1234567890_0001.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata/mix:ImageColorEncoding/mix:BitsPerSample: nenalezen očekávaný doporučený element 'mix:bitsPerSampleUnit'
-	INFO: amd_mets_1234567890_0001.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata/mix:ImageColorEncoding: nenalezen očekávaný doporučený element 'mix:TargetData'
+	INFO: amd_mets_1234567890_0001.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata: nenalezen očekávaný doporučený element 'mix:TargetData'
 	INFO: amd_mets_1234567890_0001.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ChangeHistory/mix:ImageProcessing: nenalezen očekávaný doporučený element 'mix:processingAgency'
 	INFO: amd_mets_1234567890_0002.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:BasicImageInformation/mix:BasicImageCharacteristics/mix:PhotometricInterpretation: nenalezen očekávaný doporučený element 'mix:ColorProfile'
 	INFO: amd_mets_1234567890_0002.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata/mix:SpatialMetrics: nenalezen očekávaný doporučený element 'mix:samplingFrequencyPlane'
 	INFO: amd_mets_1234567890_0002.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata/mix:ImageColorEncoding/mix:BitsPerSample: nenalezen očekávaný doporučený element 'mix:bitsPerSampleUnit'
-	INFO: amd_mets_1234567890_0002.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata/mix:ImageColorEncoding: nenalezen očekávaný doporučený element 'mix:TargetData'
+	INFO: amd_mets_1234567890_0002.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ImageAssessmentMetadata: nenalezen očekávaný doporučený element 'mix:TargetData'
 	INFO: amd_mets_1234567890_0002.xml: MIX_002: /mets:techMD/mets:mdWrap/mets:xmlData/mix:mix/mix:ChangeHistory/mix:ImageProcessing: nenalezen očekávaný doporučený element 'mix:processingAgency'
 Pravidlo MIX_FOR_OTHER_MASTER_COPIES_MATCHES_PROFILE: 0 problémů
 	Záznamy MIX v souborech SECONDARY-METS-IMAGE pro další verze archivních kopií, pokud existují, musí splňovat profil.
