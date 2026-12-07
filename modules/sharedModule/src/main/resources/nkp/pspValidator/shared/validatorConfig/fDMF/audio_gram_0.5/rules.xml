@@ -101,6 +101,8 @@
                         <!--MAIN_METS namísto FILENAME, viz issue #208. V novějších fDMF změnit zpět na FILENAME.-->
                         <pattern-ref name="MAIN_METS"/>
                     </pattern>
+                    <!--Sporná záležitost, předpis v DMF odporuje dlouhodobé praxi, viz issue #208. Z toho důvodu je zde snížen level na WARNING-->
+                    <value name="level" type="LEVEL">WARNING</value>
                 </params>
             </validation>
         </rule>
