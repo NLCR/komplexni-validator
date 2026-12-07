@@ -28,6 +28,9 @@
     -kv-info: #1565c0;
     -kv-info-tint: #e3f0fc;
     -kv-none: #9e9e9e;
+    /* obrys fokusu ostatnich ovladacich prvku (Modena ma tyrkysovou #039ED3) v barve palety */
+    -fx-focus-color: -kv-primary;
+    -fx-faint-focus-color: #1565c033;
 }
 
 /* ===== kostra dialogu (viz DialogFrame) ===== */
@@ -102,10 +105,23 @@
     -fx-font-weight: bold;
 }
 
+/* tmensi barva jen pri najeti mysi a stisku; fokus klavesnice se ukazuje svetlym vnejsim obrysem (viz nize) */
 .button-primary:hover,
-.button-primary:focused {
+.button-primary:armed {
     -fx-background-color: -kv-primary-hover;
     -fx-border-color: -kv-primary-hover;
+}
+
+/* fokus klavesnice: barva tlacitka zustava, kolem je obrys (vrstva podkladu s zapornym odsazenim, ramecek tlacitka se nemeni) */
+.button-primary:focused {
+    -fx-background-color: #7fb0e8, -kv-primary;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 8, 5;
+}
+
+.button-primary:focused:hover,
+.button-primary:focused:armed {
+    -fx-background-color: #7fb0e8, -kv-primary-hover;
 }
 
 .button-primary:disabled {
@@ -118,8 +134,22 @@
     -fx-text-fill: -kv-text;
 }
 
-.button-secondary:hover {
+.button-secondary:hover,
+.button-secondary:armed {
     -fx-background-color: -kv-table-header;
+}
+
+/* fokus klavesnice: ramecek v barve primary a obrys jako u .button-primary */
+.button-secondary:focused {
+    -fx-background-color: #7fb0e8, -kv-surface;
+    -fx-background-insets: -3, 0;
+    -fx-background-radius: 8, 5;
+    -fx-border-color: -kv-primary;
+}
+
+.button-secondary:focused:hover,
+.button-secondary:focused:armed {
+    -fx-background-color: #7fb0e8, -kv-table-header;
 }
 
 .button-secondary:disabled {
