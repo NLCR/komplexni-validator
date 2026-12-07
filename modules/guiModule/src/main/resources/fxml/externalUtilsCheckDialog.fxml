@@ -25,6 +25,7 @@
 
     <footerButtons>
         <Button fx:id="recheckButton" styleClass="button-secondary" onAction="#recheckAll" text="Zkontrolovat znovu" minWidth="-Infinity"/>
-        <Button fx:id="mainButton" styleClass="button-primary" onAction="#continueInApp" text="Pokračovat" minWidth="110" defaultButton="true"/>
+        <Button fx:id="mainButton" styleClass="button-primary" onAction="#continueInApp" text="Pokračovat" minWidth="110" defaultButton="true"
+                cancelButton="true"/>
     </footerButtons>
 </DialogFrame>

@@ -133,6 +133,7 @@
     </content>
 
     <footerButtons>
-        <Button styleClass="button-primary" onAction="#closeDialog" text="OK" minWidth="100" defaultButton="true"/>
+        <Button styleClass="button-primary" onAction="#closeDialog" text="OK" minWidth="100" defaultButton="true"
+                cancelButton="true"/>
     </footerButtons>
 </DialogFrame>
