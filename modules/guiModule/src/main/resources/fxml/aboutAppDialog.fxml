@@ -5,6 +5,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+<?import nkp.pspValidator.gui.BrandIcon?>
 <?import nkp.pspValidator.gui.DialogFrame?>
 <DialogFrame xmlns:fx="http://javafx.com/fxml"
              fx:controller="nkp.pspValidator.gui.AboutAppDialogController"
@@ -13,11 +14,7 @@
              subtitle="Validace balíků podle standardu Definice metadatových formátů pro digitalizaci"
 >
     <headerGraphic>
-        <ImageView fitWidth="64" fitHeight="64" preserveRatio="true" smooth="true">
-            <image>
-                <Image url="@/img/appIcon/appIcon.iconset/icon_128x128.png"/>
-            </image>
-        </ImageView>
+        <BrandIcon size="52"/>
     </headerGraphic>
 
     <content>

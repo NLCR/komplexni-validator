@@ -78,11 +78,11 @@ public class Main extends Application {
             //title
             primaryStage.setTitle("Komplexní validátor " + Version.VERSION_CODE);
             //icon
-            addIconIfFound(primaryStage, "img/appIcon/appIcon.iconset/icon_16x16.png");
-            addIconIfFound(primaryStage, "img/appIcon/appIcon.iconset/icon_32x32.png");
-            addIconIfFound(primaryStage, "img/appIcon/appIcon.iconset/icon_48x48.png");
-            addIconIfFound(primaryStage, "img/appIcon/appIcon.iconset/icon_128x128.png");
-            addIconIfFound(primaryStage, "img/appIcon/appIcon.iconset/icon_256x256.png");
+            addIconIfFound(primaryStage, "img/appIcon/appIcon-16.png");
+            addIconIfFound(primaryStage, "img/appIcon/appIcon-32.png");
+            addIconIfFound(primaryStage, "img/appIcon/appIcon-48.png");
+            addIconIfFound(primaryStage, "img/appIcon/appIcon-128.png");
+            addIconIfFound(primaryStage, "img/appIcon/appIcon-256.png");
 
             //window size and position
             primaryStage.setResizable(true);

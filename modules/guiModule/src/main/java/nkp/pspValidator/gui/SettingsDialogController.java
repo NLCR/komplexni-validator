@@ -297,7 +297,7 @@ public class SettingsDialogController extends DialogController {
         Stage prompt = new Stage(StageStyle.UTILITY);
         prompt.initOwner(stage);
         prompt.initModality(Modality.APPLICATION_MODAL);
-        prompt.setTitle("Nastavení");
+        prompt.setTitle(""); // maly potvrzovaci dialog: nazev je jen v hlavicce
         prompt.setResizable(false);
         CloseDecision.Choice[] chosen = new CloseDecision.Choice[1];
 
@@ -357,7 +357,7 @@ public class SettingsDialogController extends DialogController {
         Stage prompt = new Stage(StageStyle.UTILITY);
         prompt.initOwner(stage);
         prompt.initModality(Modality.APPLICATION_MODAL);
-        prompt.setTitle("Nastavení");
+        prompt.setTitle(""); // maly potvrzovaci dialog: nazev je jen v hlavicce
         prompt.setResizable(false);
 
         DialogFrame frame = new DialogFrame();

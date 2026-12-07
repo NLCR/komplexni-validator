@@ -14,7 +14,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
- * Společná kostra dialogu: bílá hlavička (volitelná ikona, nadpis a podtitul), obsah a bílá patička s volitelnou
+ * Společná kostra dialogu: modrá hlavička (ikona aplikace, nadpis a podtitul), obsah a bílá patička s volitelnou
  * poznámkou vlevo a tlačítky vpravo. Vzhled určují třídy z {@code /css/base.css} ({@code dialog-root},
  * {@code dialog-header}, {@code dialog-title}, {@code dialog-subtitle}, {@code dialog-content}, {@code dialog-footer}),
  * který načítá {@link AbstractDialog} do scény.
@@ -24,7 +24,7 @@ import javafx.scene.layout.VBox;
  * &lt;?import nkp.pspValidator.gui.DialogFrame?&gt;
  * &lt;DialogFrame xmlns:fx="http://javafx.com/fxml" fx:controller="..." title="Nadpis" subtitle="Podtitul"
  *              footerNote="Poznámka vlevo v patičce"&gt;
- *     &lt;headerGraphic&gt;&lt;ImageView .../&gt;&lt;/headerGraphic&gt;            &lt;!-- volitelné --&gt;
+ *     &lt;headerGraphic&gt;&lt;BrandIcon size="48"/&gt;&lt;/headerGraphic&gt;     &lt;!-- volitelné, jinak ikona 34 px --&gt;
  *     &lt;content&gt; ...uzly obsahu... &lt;/content&gt;
  *     &lt;footerButtons&gt; &lt;Button styleClass="button-secondary" .../&gt; &lt;Button styleClass="button-primary" .../&gt; &lt;/footerButtons&gt;
  * &lt;/DialogFrame&gt;
@@ -63,6 +63,7 @@ public class DialogFrame extends BorderPane {
         titleBox.setAlignment(Pos.CENTER_LEFT);
         header.getStyleClass().add("dialog-header");
         header.getChildren().add(titleBox);
+        setHeaderGraphic(new BrandIcon(34));
         HBox.setHgrow(titleBox, Priority.ALWAYS);
         setTop(header);
 
@@ -128,7 +129,7 @@ public class DialogFrame extends BorderPane {
         footerNote.set(value);
     }
 
-    /** Volitelná ikona vlevo v hlavičce. */
+    /** Ikona vlevo v hlavičce; výchozí je ikona aplikace pro modrý podklad, {@code null} ji odebere. */
     public Node getHeaderGraphic() {
         return headerGraphic;
     }

@@ -9,6 +9,7 @@
              fx:controller="nkp.pspValidator.gui.SettingsDialogController"
              fx:id="container"
              title="Nastavení"
+             subtitle="Změny se uloží tlačítkem Uložit."
 >
     <content>
         <HBox styleClass="settings-body" VBox.vgrow="ALWAYS">

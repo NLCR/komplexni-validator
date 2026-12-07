@@ -10,6 +10,7 @@
     -kv-primary: #1565c0;
     -kv-primary-hover: #0d47a1;
     -kv-primary-tint: #e3f0fc;
+    -kv-on-primary-muted: #d6e6f8;
     -kv-bg: #f4f4f4;
     -kv-surface: #ffffff;
     -kv-border: #d4d4d4;
@@ -45,25 +46,27 @@
 }
 
 .dialog-header {
-    -fx-background-color: -kv-surface;
-    -fx-border-color: transparent transparent -kv-border transparent;
+    -fx-background-color: -kv-primary;
+    -fx-border-color: transparent transparent -kv-primary-hover transparent;
     -fx-border-width: 0 0 1 0;
     -fx-padding: 18 24 16 24;
     -fx-spacing: 16;
     -fx-alignment: center-left;
 }
 
-.dialog-title {
+/* s .dialog-root kvuli specificite, viz .dialog-subtitle */
+.dialog-title,
+.dialog-root .dialog-title {
     -fx-font-size: 17px;
     -fx-font-weight: bold;
-    -fx-text-fill: -kv-text;
+    -fx-text-fill: white;
 }
 
 /* s .dialog-root, jinak prebije barvu pravidlo .dialog-root .label (vyssi specificita) */
 .dialog-subtitle,
 .dialog-root .dialog-subtitle {
     -fx-font-size: 13px;
-    -fx-text-fill: -kv-text-muted;
+    -fx-text-fill: -kv-on-primary-muted;
 }
 
 .dialog-content {
@@ -587,11 +590,28 @@
     -fx-font-size: 13px;
 }
 
+/* modry pruh s ikonou aplikace a nabidkou; rozbalene nabidky zustavaji svetle */
+.main-menu-row {
+    -fx-background-color: -kv-primary;
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0 10;
+    -fx-spacing: 4;
+}
+
 .main-root > .menu-bar,
 .main-root .menu-bar {
-    -fx-background-color: -kv-surface;
-    -fx-border-color: transparent transparent -kv-border transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.main-root .menu-bar > .container > .menu-button > .label {
+    -fx-text-fill: white;
+}
+
+.main-root .menu-bar > .container > .menu-button:hover,
+.main-root .menu-bar > .container > .menu-button:focused,
+.main-root .menu-bar > .container > .menu-button:showing {
+    -fx-background-color: -kv-primary-hover;
 }
 
 /* horni lista se souhrnem validace */

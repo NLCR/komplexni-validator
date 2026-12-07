@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Dokument s razitkem pro svetly podklad (uvodni obrazovka hlavniho okna): tmavomodry dokument se svetle modrym rohem a zelenym kruhem se zatrzitkem -->
+  <path d="M9 3h20l9 9v31a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#1565c0"/>
+  <path d="M29 3l9 9h-9z" fill="#bbdefb"/>
+  <!-- svetly prstenec a zeleny kruh -->
+  <circle cx="32" cy="33" r="12.5" fill="#ffffff"/>
+  <circle cx="32" cy="33" r="11" fill="#2e7d32"/>
+  <path d="M26 33.5l4.2 4.2 7.6-8.6" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

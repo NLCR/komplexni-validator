@@ -3,10 +3,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import nkp.pspValidator.gui.BrandIcon?>
 <?import nkp.pspValidator.gui.CopyableMessage?>
 
 <!--
-Hlavni okno: menu, horni lista se souhrnem validace (jen po spusteni validace), pod ni behem behu panel prubehu
+Hlavni okno: modry pruh s ikonou a menu, horni lista se souhrnem validace (jen po spusteni validace), pod ni behem behu panel prubehu
 a po zruseni nebo chybe hlaska, uprostred prazdny stav, hlaska
 (chyba nebo zruseni pred nactenim sekci) nebo vysledky (filtr, sekce, pravidla, problemy; u skupiny baliku nad nimi
 tabulka baliku) a dole stavovy radek.
@@ -18,7 +19,9 @@ Vzhled v base.css (trida main-root a nasledujici).
             styleClass="main-root">
     <top>
         <VBox>
-            <MenuBar fx:id="menuBar">
+            <HBox styleClass="main-menu-row">
+            <BrandIcon size="18"/>
+            <MenuBar fx:id="menuBar" HBox.hgrow="ALWAYS">
                 <menus>
                     <Menu fx:id="menuValidate" text="Validovat">
                         <items>
@@ -62,6 +65,7 @@ Vzhled v base.css (trida main-root a nasledujici).
                     </Menu>
                 </menus>
             </MenuBar>
+            </HBox>
 
             <!--horni lista se souhrnem-->
             <HBox fx:id="header" styleClass="main-header" visible="false" managed="false">
@@ -112,7 +116,7 @@ Vzhled v base.css (trida main-root a nasledujici).
             <VBox fx:id="emptyState" styleClass="empty-state">
                 <ImageView fitWidth="88" fitHeight="88" preserveRatio="true" smooth="true">
                     <image>
-                        <Image url="@/img/appIcon/appIcon.iconset/icon_128x128@2x.png"/>
+                        <Image url="@/img/appIcon/appIcon-document-256.png"/>
                     </image>
                 </ImageView>
                 <Label fx:id="emptyTitle" styleClass="empty-title"/>

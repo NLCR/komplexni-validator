@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
-  <!-- Ikona Komplexniho validatoru (koncept A): tmavomodry dokument se svetle modrym rohem a zelenym kruhem se zatrzitkem -->
-  <path d="M9 3h20l9 9v31a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#1565c0"/>
-  <path d="M29 3l9 9h-9z" fill="#bbdefb"/>
-  <!-- svetly prstenec a zeleny kruh -->
-  <circle cx="32" cy="33" r="12.5" fill="#ffffff"/>
-  <circle cx="32" cy="33" r="11" fill="#2e7d32"/>
-  <path d="M26 33.5l4.2 4.2 7.6-8.6" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ikona Komplexniho validatoru: modra dlazdice, v ni bily dokument se zelenym razitkem v bilem lemu.
+       Stejny dokument s razitkem kresli BrandIcon v modrych hlavickach oken. -->
+  <rect width="48" height="48" rx="10" fill="#1565c0"/>
+  <g transform="translate(7.5 6.5) scale(.72)">
+    <path d="M7 2h23l10 10v34H7z" fill="#ffffff"/>
+    <circle cx="31" cy="32" r="13.5" fill="#2e7d32" stroke="#ffffff" stroke-width="3.4"/>
+    <path d="M23 32.5l5.8 5.8 10.4-11.8" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
