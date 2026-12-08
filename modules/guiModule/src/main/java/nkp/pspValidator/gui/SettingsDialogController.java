@@ -332,7 +332,10 @@ public class SettingsDialogController extends DialogController {
         //volba se vyhodnoti az po uplnem zavreni dotazu (tlacitkem i krizkem), ne v onHidden: viz AbstractDialog.whenClosed
         AbstractDialog.whenClosed(prompt, () -> onChoice.accept(chosen[0]));
 
-        Scene scene = new Scene(frame, SAVE_PROMPT_WIDTH, SAVE_PROMPT_HEIGHT);
+        //sirka pevna, vyska podle obsahu (delsi cesta nebo podtitul se zalomi), nejmene SAVE_PROMPT_HEIGHT
+        frame.setPrefWidth(SAVE_PROMPT_WIDTH);
+        frame.setMinHeight(SAVE_PROMPT_HEIGHT);
+        Scene scene = new Scene(frame);
         AbstractDialog.addBaseStylesheet(scene);
         prompt.setScene(scene);
         prompt.show();
@@ -410,7 +413,10 @@ public class SettingsDialogController extends DialogController {
             closeWindow();
         });
 
-        Scene scene = new Scene(frame, SAVE_PROMPT_WIDTH, RESTART_PROMPT_HEIGHT);
+        //sirka pevna, vyska podle obsahu (delsi cesta nebo podtitul se zalomi), nejmene RESTART_PROMPT_HEIGHT
+        frame.setPrefWidth(SAVE_PROMPT_WIDTH);
+        frame.setMinHeight(RESTART_PROMPT_HEIGHT);
+        Scene scene = new Scene(frame);
         AbstractDialog.addBaseStylesheet(scene);
         prompt.setScene(scene);
         prompt.show();
@@ -418,10 +424,10 @@ public class SettingsDialogController extends DialogController {
         return prompt;
     }
 
-    /** výška dotazu na restart */
+    /** nejmenší výška dotazu na restart */
     private static final double RESTART_PROMPT_HEIGHT = 260;
 
-    /** velikost dotazu „Uložit změny?“ */
+    /** šířka obou dotazů a nejmenší výška dotazu „Uložit změny?“ */
     private static final double SAVE_PROMPT_WIDTH = 520;
     private static final double SAVE_PROMPT_HEIGHT = 220;
 

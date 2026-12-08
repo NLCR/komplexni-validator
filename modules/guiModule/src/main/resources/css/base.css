@@ -644,6 +644,17 @@
     -fx-background-color: -kv-primary-hover;
 }
 
+/* zakazana nabidka (behem validace): Modena ji zpruhledni na 0.4 a bily text na modrem pruhu pak neni citelny */
+.main-root .menu-bar > .container > .menu-button:disabled {
+    -fx-opacity: 0.65;
+}
+
+/* kruhovy ukazatel prubehu v barve palety (Modena: -fx-accent, tyrkysova) */
+.main-root .progress-indicator,
+.dialog-root .progress-indicator {
+    -fx-accent: -kv-primary;
+}
+
 /*
  * Polozky rozbalenych nabidek (menu, kontextova menu). Modena je pri najeti/fokusu vybarvuje -fx-selection-bar
  * (= -fx-accent, tyrkysova #0096C9) s bilym textem. Vybrana polozka je jinde (seznamy, zalozky Nastaveni) svetle

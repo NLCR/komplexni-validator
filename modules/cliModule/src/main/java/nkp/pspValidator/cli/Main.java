@@ -972,19 +972,19 @@ public class Main {
         } catch (XmlFileParsingException e) {
             //konfigurace se nacita jen pres ValidatorConfigurationException, tady jde vzdy o XML balíku
             //(chybu XML pri urcovani typu a verze DMF uz osetri validatePspDir protokolem, issue #186)
-            System.err.println("Chyba:" + e.getMessage());
+            System.err.println("Chyba: " + e.getMessage());
             return EXIT_PSP_NOT_VALIDATED;
         } catch (ValidatorConfigurationException e) {
-            System.err.println("Chyba:" + e.getMessage());
+            System.err.println("Chyba: " + e.getMessage());
             return EXIT_CONFIG_ERROR;
         } catch (PspDataException e) {
-            System.err.println("Chyba:" + e.getMessage());
+            System.err.println("Chyba: " + e.getMessage());
             return EXIT_PSP_NOT_VALIDATED;
         } catch (FdmfRegistry.UnknownFdmfException e) {
-            System.err.println("Chyba:" + e.getMessage());
+            System.err.println("Chyba: " + e.getMessage());
             return EXIT_PSP_NOT_VALIDATED;
         } catch (InvalidXPathExpressionException e) {
-            System.err.println("Chyba:" + e.getMessage());
+            System.err.println("Chyba: " + e.getMessage());
             return EXIT_PSP_NOT_VALIDATED;
         }
         return EXIT_OK;
@@ -1611,7 +1611,7 @@ public class Main {
             dmfResolved = new DmfDetector().resolveDmf(pspDir, dmfDetectorParams);
         } catch (PspDataException | XmlFileParsingException e) {
             writeUnrecognizedPackageProtocol(pspDir, e.getMessage(), out, verbosity, xmlProtocolFile, devParams);
-            err.println("Chyba:" + e.getMessage());
+            err.println("Chyba: " + e.getMessage());
             return PspOutcome.NOT_VALIDATED;
         }
         out.println(String.format("Bude použita verze standardu %s", dmfResolved));

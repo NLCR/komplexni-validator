@@ -181,7 +181,7 @@ public class ExitCodesTest {
         Files.write(new File(dir, "mets_x.xml").toPath(), "<mets:mets xmlns:mets=\"x\"".getBytes(StandardCharsets.UTF_8));
         File xml = new File(tmp.getRoot(), "protokol.xml");
         assertEquals(1, run(validate(dir, xml)));
-        assertTrue(stderr(), stderr().contains("Chyba:chyba parsování xml"));
+        assertTrue(stderr(), stderr().contains("Chyba: chyba parsování xml"));
         assertTrue(xml.isFile());
     }
 

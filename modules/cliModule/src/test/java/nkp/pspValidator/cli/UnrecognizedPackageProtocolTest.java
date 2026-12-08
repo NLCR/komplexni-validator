@@ -172,7 +172,7 @@ public class UnrecognizedPackageProtocolTest {
         // textový protokol na standardní výstup vznikne i tak
         assertTrue(stdout(), stdout().contains("\tERROR: nenalezen soubor INFO pro zjištění verze standardu DMF"));
         assertTrue(stdout(), stdout().contains("balík je: nevalidní"));
-        assertEquals("Chyba:nenalezen soubor INFO pro zjištění verze standardu DMF", stderr().trim());
+        assertEquals("Chyba: nenalezen soubor INFO pro zjištění verze standardu DMF", stderr().trim());
     }
 
     @Test
@@ -238,8 +238,8 @@ public class UnrecognizedPackageProtocolTest {
         found.sort(null);
         assertEquals(Arrays.asList("bez-info Neurčeno  INVALID", "dva-mets Neurčeno  INVALID", "epe E-periodika 2.6 INVALID", "nk-00027x Jednotky fondu 0.2 VALID"), found);
         assertEquals(2, count(stderr(), "Chyba:"));
-        assertEquals(1, count(stderr(), "Chyba:nalezeno více možných souborů PRIMARY-METS"));
-        assertEquals(1, count(stderr(), "Chyba:nenalezen soubor INFO pro zjištění verze standardu DMF"));
+        assertEquals(1, count(stderr(), "Chyba: nalezeno více možných souborů PRIMARY-METS"));
+        assertEquals(1, count(stderr(), "Chyba: nenalezen soubor INFO pro zjištění verze standardu DMF"));
         assertEquals(1, count(stdout(), "balík je: validní"));
         assertEquals(3, count(stdout(), "balík je: nevalidní"));
     }
@@ -253,7 +253,7 @@ public class UnrecognizedPackageProtocolTest {
         String reason = problemText(parseValid(xml));
         assertProtocol(xml, psp, reason);
         // u poškozeného XML předchází hlášce řádek „[Fatal Error] …“ parseru (beze změny proti dřívějšku)
-        assertTrue(stderr(), stderr().trim().endsWith("Chyba:" + reason));
+        assertTrue(stderr(), stderr().trim().endsWith("Chyba: " + reason));
         assertEquals(stderr(), 1, count(stderr(), "Chyba:"));
         assertTrue(stdout(), stdout().contains("\tERROR: " + reason));
         assertTrue(stdout(), stdout().contains("balík je: nevalidní"));
