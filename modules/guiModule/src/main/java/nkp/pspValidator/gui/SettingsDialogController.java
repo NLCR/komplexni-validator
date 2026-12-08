@@ -338,6 +338,7 @@ public class SettingsDialogController extends DialogController {
         Scene scene = new Scene(frame);
         AbstractDialog.addBaseStylesheet(scene);
         prompt.setScene(scene);
+        prompt.setOnShown(e -> AbstractDialog.centerOverOwner(prompt));
         prompt.show();
         saveNow.requestFocus();
         return prompt;
@@ -419,6 +420,7 @@ public class SettingsDialogController extends DialogController {
         Scene scene = new Scene(frame);
         AbstractDialog.addBaseStylesheet(scene);
         prompt.setScene(scene);
+        prompt.setOnShown(e -> AbstractDialog.centerOverOwner(prompt));
         prompt.show();
         (texts.isPrimaryEnabled() ? primary : later).requestFocus();
         return prompt;

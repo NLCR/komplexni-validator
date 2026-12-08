@@ -3,6 +3,7 @@ package nkp.pspValidator.gui;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Point2D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -106,6 +107,65 @@ public abstract class AbstractDialog {
         }
     }
 
+    /**
+     * Levý horní roh okna o velikosti {@code width} x {@code height}: vycentrované nad {@code owner} (okno, z něhož se
+     * otevírá) a posunuté tak, aby bylo celé ve viditelné ploše obrazovky {@code screen}; bez vlastníka uprostřed této
+     * plochy. Okno větší než plocha začíná v jejím levém horním rohu, aby zůstalo dosažitelné jeho záhlaví.
+     *
+     * @param owner  obdélník okna vlastníka v souřadnicích obrazovky, nebo null
+     * @param screen viditelná plocha obrazovky (bez hlavního panelu, Docku a pruhu nabídek)
+     */
+    static Point2D positionOver(Rectangle2D owner, Rectangle2D screen, double width, double height) {
+        Rectangle2D base = owner != null ? owner : screen;
+        double x = base.getMinX() + (base.getWidth() - width) / 2;
+        double y = base.getMinY() + (base.getHeight() - height) / 2;
+        x = Math.max(screen.getMinX(), Math.min(x, screen.getMaxX() - width));
+        y = Math.max(screen.getMinY(), Math.min(y, screen.getMaxY() - height));
+        return new Point2D(x, y);
+    }
+
+    /** Nejbližší zobrazené okno v řetězu vlastníků okna {@code window}, nebo null. */
+    static Window showingOwner(Window window) {
+        Window owner = window instanceof Stage ? ((Stage) window).getOwner() : null;
+        while (owner != null && !(owner.isShowing() && !Double.isNaN(owner.getX()) && !Double.isNaN(owner.getWidth()))) {
+            owner = owner instanceof Stage ? ((Stage) owner).getOwner() : null;
+        }
+        return owner;
+    }
+
+    /** Obdélník okna v souřadnicích obrazovky, nebo null. */
+    static Rectangle2D boundsOf(Window window) {
+        return window == null ? null : new Rectangle2D(window.getX(), window.getY(), window.getWidth(), window.getHeight());
+    }
+
+    /**
+     * Viditelná plocha obrazovky, na které leží střed okna {@code owner}; když okno není nebo jeho střed neleží na
+     * žádné obrazovce, plocha primární obrazovky.
+     */
+    static Rectangle2D screenBoundsFor(Window owner) {
+        if (owner != null) {
+            double centerX = owner.getX() + owner.getWidth() / 2;
+            double centerY = owner.getY() + owner.getHeight() / 2;
+            for (Screen screen : Screen.getScreens()) {
+                if (screen.getBounds().contains(centerX, centerY)) {
+                    return screen.getVisualBounds();
+                }
+            }
+        }
+        return Screen.getPrimary().getVisualBounds();
+    }
+
+    /**
+     * Přesune už zobrazené okno nad jeho vlastníka (viz {@link #positionOver}). Pro okna vytvořená mimo
+     * {@link AbstractDialog} (dotazy, podrobnosti), jejichž velikost je známá až po zobrazení: volat z {@code onShown}.
+     */
+    static void centerOverOwner(Stage window) {
+        Window owner = showingOwner(window);
+        Point2D position = positionOver(boundsOf(owner), screenBoundsFor(owner), window.getWidth(), window.getHeight());
+        window.setX(position.getX());
+        window.setY(position.getY());
+    }
+
     private void prepare() {
         try {
             // FIXME: 10.4.18 nefunguje, u vetsiny dialogu vraci isResizable() false, presto se daji zvetsovat
@@ -113,7 +173,9 @@ public abstract class AbstractDialog {
             stage.setTitle(getTitle());
             //set size; height is limited by the visible screen area so that bottom buttons stay reachable
             //(kv.maxDialogHeight is a dev hook to simulate a small screen, see SnapshotMode)
-            Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+            //obrazovka, na ktere je okno, z nehoz se dialog otevira (pri vice monitorech nemusi byt primarni)
+            Window owner = showingOwner(stage);
+            Rectangle2D visualBounds = screenBoundsFor(owner);
             double maxHeight = visualBounds.getHeight();
             Integer devMaxHeight = Integer.getInteger("kv.maxDialogHeight");
             if (devMaxHeight != null) {
@@ -124,9 +186,10 @@ public abstract class AbstractDialog {
             stage.setMinWidth(getWidth());
             stage.setHeight(height);
             stage.setMinHeight(Math.min(height, 400));
-            //center in visible screen area
-            stage.setX(visualBounds.getMinX() + (visualBounds.getWidth() - getWidth()) / 2);
-            stage.setY(visualBounds.getMinY() + (visualBounds.getHeight() - height) / 2);
+            //nad oknem, z nehoz se dialog otevira; bez nej uprostred viditelne plochy obrazovky
+            Point2D position = positionOver(boundsOf(owner), visualBounds, getWidth(), height);
+            stage.setX(position.getX());
+            stage.setY(position.getY());
 
             FXMLLoader loader = new FXMLLoader(getFxmlResource());
             Parent root = (Parent) loader.load();

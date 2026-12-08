@@ -260,6 +260,7 @@ public class ToolsTable extends VBox {
         stage.setScene(scene);
         stage.setMinWidth(DETAILS_WIDTH);
         stage.setMinHeight(DETAILS_HEIGHT);
+        stage.setOnShown(e -> AbstractDialog.centerOverOwner(stage));
         if (wait) {
             stage.showAndWait();
         } else {
