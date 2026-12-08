@@ -20,24 +20,41 @@ Vzhled v base.css (trida main-root a nasledujici).
     <top>
         <VBox>
             <HBox styleClass="main-menu-row">
-            <BrandIcon size="18"/>
+            <!--na Windows skryta (MainController): ikonu okna tam ukazuje systemovy pruh hned nad nabidkou-->
+            <BrandIcon fx:id="menuBrandIcon" size="18"/>
             <MenuBar fx:id="menuBar" HBox.hgrow="ALWAYS">
                 <menus>
-                    <Menu fx:id="menuValidate" text="Validovat">
+                    <Menu fx:id="menuValidate" text="Validace">
                         <items>
                             <MenuItem fx:id="newValidationMenuItem" onAction="#showNewValidationDialog"
                                       text="Nová validace…" accelerator="Shortcut+N"/>
                             <MenuItem fx:id="rerunMenuItem" onAction="#rerunValidation" text="Validovat znovu"
                                       accelerator="Shortcut+R" disable="true"/>
-                            <MenuItem fx:id="exportCsvMenuItem" onAction="#exportGroupCsv"
-                                      text="Exportovat souhrn do CSV…" disable="true"/>
                             <SeparatorMenuItem/>
-                            <!--jen kdyz je zobrazena dokoncena, zrusena nebo neuspesna validace a nic nebezi-->
-                            <MenuItem fx:id="closeValidationMenuItem" onAction="#closeValidation" text="Zavřít validaci"
-                                      disable="true"/>
+                            <!--v poradi, v jakem se pouzivaji: zrusit bezici, zavrit hotovou; nikdy nejsou dostupne obe-->
                             <!--zkratka podle platformy (Cmd+. na macOS, jinde Esc) se nastavuje v MainController-->
                             <MenuItem fx:id="cancelMenuItem" onAction="#stopValidation" text="Zrušit validaci"
                                       disable="true"/>
+                            <!--jen kdyz je zobrazena dokoncena, zrusena nebo neuspesna validace a nic nebezi-->
+                            <MenuItem fx:id="closeValidationMenuItem" onAction="#closeValidation" text="Zavřít validaci"
+                                      disable="true"/>
+                        </items>
+                    </Menu>
+                    <!--vystupy zobrazene validace; behem behu je cela nabidka nedostupna (MainController.updateStatus)-->
+                    <Menu fx:id="menuShow" text="Výsledky">
+                        <items>
+                            <MenuItem fx:id="showLogXmlMenuItem" text="Otevřít protokol XML" disable="true"
+                                      onAction="#showLogXml"/>
+                            <MenuItem fx:id="revealLogXmlMenuItem" text="Zobrazit protokol XML ve složce"
+                                      onAction="#revealLogXml"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem fx:id="showLogTxtMenuItem" text="Otevřít textový log" disable="true"
+                                      onAction="#showLogTxt"/>
+                            <MenuItem fx:id="revealLogTxtMenuItem" text="Zobrazit textový log ve složce"
+                                      onAction="#revealLogTxt"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem fx:id="exportCsvMenuItem" onAction="#exportGroupCsv"
+                                      text="Exportovat souhrn do CSV…" disable="true"/>
                         </items>
                     </Menu>
                     <Menu fx:id="menuSettings" text="Nastavení">
@@ -46,22 +63,9 @@ Vzhled v base.css (trida main-root a nasledujici).
                                       accelerator="Shortcut+Comma"/>
                         </items>
                     </Menu>
-                    <Menu fx:id="menuShow" text="Zobrazit">
-                        <items>
-                            <MenuItem fx:id="showLogXmlMenuItem" text="Protokol XML proběhlé validace" disable="true"
-                                      onAction="#showLogXml"/>
-                            <MenuItem fx:id="revealLogXmlMenuItem" text="Protokol XML ve složce"
-                                      onAction="#revealLogXml"/>
-                            <SeparatorMenuItem/>
-                            <MenuItem fx:id="showLogTxtMenuItem" text="Textový log proběhlé validace" disable="true"
-                                      onAction="#showLogTxt"/>
-                            <MenuItem fx:id="revealLogTxtMenuItem" text="Textový log ve složce"
-                                      onAction="#revealLogTxt"/>
-                        </items>
-                    </Menu>
                     <Menu text="Nápověda">
                         <items>
-                            <MenuItem fx:id="onlineHelpMenuItem" onAction="#showOnlineHelp" text="Online nápověda"/>
+                            <MenuItem fx:id="onlineHelpMenuItem" onAction="#showOnlineHelp" text="Nápověda na webu"/>
                             <SeparatorMenuItem/>
                             <MenuItem onAction="#showAboutAppDialog" text="O aplikaci"/>
                         </items>

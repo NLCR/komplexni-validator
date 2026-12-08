@@ -55,7 +55,7 @@ import java.util.function.Supplier;
  * {@code -Dkv.snapshot=main,mainMenu,settingsMenu,newValidation,settings,externalUtils,toolDetails,about,dictionaryContent,
  * dictionaryUpdate,init,initError,initManifestError,initManifestWarning,unzip,unzipError} (výchozí je vše; navíc {@code dev}, vývojářský dialog),
  * prodleva před snímkem přes {@code -Dkv.snapshotDelayMs} (výchozí 800 ms, aby proběhl layout a asynchronní
- * inicializace dialogu). {@code mainMenu} otevře v hlavním okně menu Validovat a uloží snímek jeho rozbalovací nabídky,
+ * inicializace dialogu). {@code mainMenu} otevře v hlavním okně menu Validace a uloží snímek jeho rozbalovací nabídky,
  * {@code settingsMenu} totéž pro menu Nastavení. {@code toolDetails} je okno „Podrobnosti…“ u nenalezeného nástroje
  * (JHOVE s pevným výstupem kontroly), {@code dictionaryContent} a {@code dictionaryUpdate} dialogy slovníku
  * siglaInstitutionCodes; krok {@code dictionaryUpdateRun} v dialogu aktualizace slovníku skutečně spustí aktualizaci
@@ -94,7 +94,7 @@ import java.util.function.Supplier;
  * Průběh validace (krok {@code progress}, také s {@code -Dkv.snapshotValidate}): vlákno validace se přes háček
  * {@link MainController.RunHook} pozastaví po ohlášení pravidel ({@code initializing.png}, panel „Inicializuji…“)
  * a po N-tém dokončeném pravidle ({@code -Dkv.snapshotPauseAt}: podíl 0 až 1, výchozí 0.5, nebo počet pravidel).
- * V pauze uloží {@code running.png}, rozbalené menu Validovat {@code running-menu.png}, pak vybere první hotovou
+ * V pauze uloží {@code running.png}, rozbalené menu Validace {@code running-menu.png}, pak vybere první hotovou
  * sekci a pravidlo s problémem ({@code running-browse.png}), nechá doběhnout dalších asi 10 % pravidel a uloží
  * {@code running-browse-later.png} (do výpisu napíše, zda výběr a seznam problémů zůstaly). Konec podle
  * {@code -Dkv.snapshotProgressEnd}: {@code finish} (výchozí, doběhne a uloží {@code finished.png} bez změny výběru),
@@ -346,9 +346,9 @@ public class SnapshotMode {
                         next();
                     });
                 } else if ("mainMenu".equals(name)) {
-                    Menu menu = findMenu(main.getPrimaryStage().getScene(), "Validovat");
+                    Menu menu = findMenu(main.getPrimaryStage().getScene(), "Validace");
                     if (menu == null) {
-                        System.err.println("SNAPSHOT MODE: menu Validovat not found");
+                        System.err.println("SNAPSHOT MODE: menu Validace not found");
                         failed = true;
                         next();
                         return;
@@ -395,10 +395,10 @@ public class SnapshotMode {
                 } else if ("helpMenu".equals(name)) {
                     saveMenu("Nápověda", name, this::next);
                 } else if ("showMenu".equals(name)) {
-                    saveMenu("Zobrazit", name, this::next);
+                    saveMenu("Výsledky", name, this::next);
                 } else if ("validateMenu".equals(name)) {
-                    //menu Validovat po validaci (Validovat znovu dostupne) a kontrola bubliny polozky
-                    saveMenu("Validovat", name, () -> System.out.println("SNAPSHOT MODE: rerun menu item tooltip: "
+                    //menu Validace po validaci (Validovat znovu dostupne) a kontrola bubliny polozky
+                    saveMenu("Validace", name, () -> System.out.println("SNAPSHOT MODE: rerun menu item tooltip: "
                             + main.getMainController().rerunMenuTooltip()), this::next);
                 } else if ("revealXml".equals(name)) {
                     //„Zobrazit ve slozce“ u protokolu XML naposledy zobrazene validace: skutecne otevre spravce souboru
@@ -570,7 +570,7 @@ public class SnapshotMode {
                     System.out.println("SNAPSHOT MODE: paused after " + gate.finished.get() + " of " + gate.total + " rules");
                     System.out.println("SNAPSHOT MODE: running: " + controller.describeShownResult());
                     save(main.getPrimaryStage().getScene(), "running");
-                    saveMenu("Validovat", "running-menu", () -> {
+                    saveMenu("Validace", "running-menu", () -> {
                         boolean selected = controller.selectFirstProblem(true);
                         after(() -> {
                             String before = controller.describeShownResult();

@@ -8,7 +8,7 @@ import nkp.pspValidator.gui.Main;
 import java.net.URL;
 
 /**
- * Vývojářský dialog (Nápověda → Online nápověda ve vývojářském módu): pracovní adresář aplikace.
+ * Vývojářský dialog (Nápověda → Nápověda na webu ve vývojářském módu): pracovní adresář aplikace.
  * <p>
  * Created by Lenovo on 19.12.2016.
  */

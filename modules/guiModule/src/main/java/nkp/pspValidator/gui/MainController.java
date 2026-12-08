@@ -118,6 +118,9 @@ public class MainController extends AbstractController implements ValidationStat
     //menu
     @FXML
     MenuBar menuBar;
+    /** ikona aplikace v pruhu nabídky; na Windows skrytá, viz {@link #initialize()} */
+    @FXML
+    javafx.scene.Node menuBrandIcon;
     @FXML
     Menu menuValidate;
     @FXML
@@ -351,6 +354,11 @@ public class MainController extends AbstractController implements ValidationStat
     @FXML
     public void initialize() {
         emptyTitle.setText("Komplexní validátor " + Version.VERSION_CODE);
+        //na Windows ukazuje ikonu okna systemovy pruh hned nad pruhem nabidky, dve podobne ikony nad sebou rusi
+        if (System.getProperty("os.name", "").toLowerCase().contains("windows")) {
+            menuBrandIcon.setVisible(false);
+            menuBrandIcon.setManaged(false);
+        }
         sectionList.setCellFactory(list -> new SectionCell(() -> filter));
         ruleList.setCellFactory(list -> new RuleCell(() -> filter));
         problemList.setCellFactory(list -> new ProblemCell(problemList));
@@ -393,7 +401,7 @@ public class MainController extends AbstractController implements ValidationStat
     }
 
     /**
-     * Odkazy: „Zobrazit ve složce“ u protokolu a logu (horní lišta, lišta balíku skupiny, menu Zobrazit), značka webu
+     * Odkazy: „Zobrazit ve složce“ u protokolu a logu (horní lišta, lišta balíku skupiny, menu Výsledky), značka webu
      * u online nápovědy, bubliny „Validovat znovu“.
      */
     private void initLinks() {
@@ -953,7 +961,7 @@ public class MainController extends AbstractController implements ValidationStat
                 break;
         }
         statusDot.setVisible(state == TotalState.FINISHED || state == TotalState.ERROR || state == TotalState.STOPPED);
-        //logy v menu Zobrazit jen po dokoncene validaci
+        //logy v menu Výsledky jen po dokoncene validaci
         boolean finished = state == TotalState.FINISHED;
         showLogTxtMenuItem.setDisable(!finished || logTxtFile == null);
         showLogXmlMenuItem.setDisable(!finished || logXmlFile == null);
@@ -2133,7 +2141,7 @@ public class MainController extends AbstractController implements ValidationStat
         return text.toString();
     }
 
-    /** Menu a tlačítko exportu, protokol a log v menu Zobrazit u skupiny podle vybraného balíku. */
+    /** Menu a tlačítko exportu, protokol a log v menu Výsledky u skupiny podle vybraného balíku. */
     private void refreshGroupMenus() {
         boolean group = groupRun != null;
         exportCsvMenuItem.setDisable(!group);
@@ -2267,7 +2275,7 @@ public class MainController extends AbstractController implements ValidationStat
     /**
      * „Zavřít validaci“: zobrazený výsledek (balíku nebo skupiny, i hláška místo výsledků) se zavře a okno je jako po
      * startu aplikace: prázdný stav s aktuálními údaji, bez horní lišty, průběhu a hlášky, bez režimu skupiny, výchozí
-     * filtry, „Validovat znovu“ a položky menu Zobrazit nedostupné. Jen když nic neběží (rozbalování ani validace),
+     * filtry, „Validovat znovu“ a položky menu Výsledky nedostupné. Jen když nic neběží (rozbalování ani validace),
      * běžící validaci je třeba nejdřív zrušit. Protokoly a logy na disku zůstávají; pracovní adresář skupiny ze ZIPu se
      * smaže stejně jako před novou validací.
      */
