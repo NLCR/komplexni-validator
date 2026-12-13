@@ -463,9 +463,9 @@
                 <expectedAttributes>
                     <!--nejasna povinnost-->
                     <attribute name="type" mandatory="false">
-                        <expectedContent>
+                        <recommendedContent>
                             <value>series</value>
-                        </expectedContent>
+                        </recommendedContent>
                     </attribute>
                 </expectedAttributes>
             </element>
