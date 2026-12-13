@@ -204,12 +204,12 @@
                         <expectedAttributes>
                             <!--dmf nespecifikuje povinnost atributu-->
                             <attribute name="authority" mandatory="false">
-                                <expectedContent>
+                                <recommendedContent>
                                     <oneOf>
                                         <value>rdamedia</value>
                                         <value>rdacarrier</value>
                                     </oneOf>
-                                </expectedContent>
+                                </recommendedContent>
                             </attribute>
                             <attribute name="type">
                                 <expectedContent>

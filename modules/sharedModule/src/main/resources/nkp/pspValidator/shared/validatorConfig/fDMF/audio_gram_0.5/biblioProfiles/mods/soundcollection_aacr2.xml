@@ -222,12 +222,12 @@
                         <expectedAttributes>
                             <!--neni jasne, jestli tohle ma byt povinne - je tam M/MA-->
                             <attribute name="authority" mandatory="false">
-                                <expectedContent>
+                                <recommendedContent>
                                     <oneOf>
                                         <value>marccategory</value>
                                         <value>gmd</value>
                                     </oneOf>
-                                </expectedContent>
+                                </recommendedContent>
                             </attribute>
                             <!--jen pro rda-->
                             <attribute name="type" mandatory="false"/>
