@@ -1,5 +1,5 @@
 Testovací balíčky podle DMF Jednotky fondu 0.2 (vygenerovány podle draftu z 20. 10. 2026, ověřeny proti finálnímu
-textu NK z 2. 11. 2026), vygenerované nástrojem src/test/tools/gen_fund_unit_package.py. Každý příkaz má navíc vždy
+textu NK z 2. 11. 2026; DMF 0.2 je na standardy.ndk.cz zveřejněn s datem 16. 11. 2026), vygenerované nástrojem src/test/tools/gen_fund_unit_package.py. Každý příkaz má navíc vždy
 --standard-version 0.2 --jp2-mc src/test/tools/jp2/mc.jp2 --jp2-uc src/test/tools/jp2/uc.jp2 (reálné JP2), uvedeny jsou
 jen ostatní parametry. Testy: FundUnitSmokeTest.
 

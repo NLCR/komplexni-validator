@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Generator synthetickeho SIP balicku podle DMF Jednotky fondu 0.1 (9. 12. 2025) nebo 0.2 (draft, 20. 10. 2026);
+Generator synthetickeho SIP balicku podle DMF Jednotky fondu 0.1 (9. 12. 2025) nebo 0.2 (draft, 20. 10. 2026;
+zverejnena verze ma datum 16. 11. 2026);
 verze se voli pres --standard-version (default 0.1, aby zustaly reprodukovatelne balicky v src/test/resources/fund_unit_0.1).
 Rozdily 0.2: metadataversion 0.2, u strany mods:genre s atributem type a dc:type model:page, u jednotky
 relatedItem/part/extent (rozsah stran ve zdroji).
