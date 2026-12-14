@@ -2075,6 +2075,32 @@
                     <value name="primary-mets_file" type="FILE">
                         <value-ref name="PRIMARY-METS_FILE"/>
                     </value>
+                    <!--skupiny a hodnoty USE podle DMF Datové disky 0.1, kap. 7.5.1; liší se od monografií (issue #277)-->
+                    <value name="filegroup_ids" type="STRING_LIST">
+                        <evaluation functionName="buildListOfStrings">
+                            <params>
+                                <value name="string" type="STRING">ISOIMGGRP</value>
+                                <value name="string" type="STRING">MC_IMGGRP</value>
+                                <value name="string" type="STRING">UC_IMGGRP</value>
+                                <value name="string" type="STRING">ALTOGRP</value>
+                                <value name="string" type="STRING">TXTGRP</value>
+                                <value name="string" type="STRING">TECHMDGRP</value>
+                            </params>
+                        </evaluation>
+                    </value>
+                    <value name="filegroup_uses" type="STRING_LIST">
+                        <evaluation functionName="buildListOfStrings">
+                            <params>
+                                <value name="string" type="STRING">isoimage</value>
+                                <value name="string" type="STRING">master</value>
+                                <value name="string" type="STRING">user</value>
+                                <value name="string" type="STRING">layout</value>
+                                <value name="string" type="STRING">text</value>
+                                <value name="string" type="STRING">technical metadata</value>
+                            </params>
+                        </evaluation>
+                    </value>
+                    <value name="use_level" type="LEVEL">ERROR</value>
                 </params>
             </validation>
         </rule>

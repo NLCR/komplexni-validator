@@ -2242,6 +2242,28 @@
                     <value name="primary-mets_file" type="FILE">
                         <value-ref name="PRIMARY-METS_FILE"/>
                     </value>
+                    <value name="filegroup_ids" type="STRING_LIST">
+                        <evaluation functionName="buildListOfStrings">
+                            <params>
+                                <value name="string" type="STRING">MC_IMGGRP</value>
+                                <value name="string" type="STRING">UC_IMGGRP</value>
+                                <value name="string" type="STRING">ALTOGRP</value>
+                                <value name="string" type="STRING">TXTGRP</value>
+                                <value name="string" type="STRING">TECHMDGRP</value>
+                            </params>
+                        </evaluation>
+                    </value>
+                    <value name="filegroup_uses" type="STRING_LIST">
+                        <evaluation functionName="buildListOfStrings">
+                            <params>
+                                <value name="string" type="STRING">Images</value>
+                                <value name="string" type="STRING">Images</value>
+                                <value name="string" type="STRING">Layout</value>
+                                <value name="string" type="STRING">Text</value>
+                                <value name="string" type="STRING">Technical Metadata</value>
+                            </params>
+                        </evaluation>
+                    </value>
                 </params>
             </validation>
         </rule>

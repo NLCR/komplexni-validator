@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Syntetický hlavní METS datového disku pro issue #277: fileSec se šesti skupinami fileGrp přesně podle
+    DMF Datové disky 0.1, kap. 7.5.1 (ID a USE). Soubory, na které skupiny odkazují, v balíčku nejsou.-->
+<mets:mets xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
+           LABEL="Datový disk: testovací" TYPE="data_disc">
+    <mets:metsHdr CREATEDATE="2026-10-21T10:00:00" LASTMODDATE="2026-10-21T10:00:00"/>
+    <mets:fileSec>
+        <mets:fileGrp ID="ISOIMGGRP" USE="isoimage">
+            <mets:file ID="isoimg_nk-00028d_0001" MIMETYPE="application/x-iso9660-image" SIZE="1" SEQ="0" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="isoimage/isoimg_nk-00028d_0001.iso"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="MC_IMGGRP" USE="master">
+            <mets:file ID="mc_nk-00028d_0001" MIMETYPE="image/jp2" SIZE="1" SEQ="0" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="mastercopy/mc_nk-00028d_0001.jp2"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="UC_IMGGRP" USE="user">
+            <mets:file ID="uc_nk-00028d_0001" MIMETYPE="image/jp2" SIZE="1" SEQ="0" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="usercopy/uc_nk-00028d_0001.jp2"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="ALTOGRP" USE="layout">
+            <mets:file ID="alto_nk-00028d_0001" MIMETYPE="text/xml" SIZE="1" SEQ="0" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="alto/alto_nk-00028d_0001.xml"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TXTGRP" USE="text">
+            <mets:file ID="txt_nk-00028d_0001" MIMETYPE="text/plain" SIZE="1" SEQ="0" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="txt/txt_nk-00028d_0001.txt"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp ID="TECHMDGRP" USE="technical metadata">
+            <mets:file ID="amd_mets_isoimg_nk-00028d_0001" MIMETYPE="text/xml" SIZE="1" SEQ="0" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_isoimg_nk-00028d_0001.xml"/>
+            </mets:file>
+            <mets:file ID="amd_mets_nk-00028d_0001" MIMETYPE="text/xml" SIZE="1" SEQ="1" CHECKSUMTYPE="MD5" CHECKSUM="d41d8cd98f00b204e9800998ecf8427e" CREATED="2026-10-21T10:00:00">
+                <mets:FLocat LOCTYPE="URL" xlink:href="amdsec/amd_mets_nk-00028d_0001.xml"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+</mets:mets>
