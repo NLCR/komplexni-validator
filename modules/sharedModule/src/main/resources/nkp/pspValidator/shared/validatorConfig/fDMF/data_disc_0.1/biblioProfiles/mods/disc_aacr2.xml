@@ -276,16 +276,17 @@
 
             <element name="mods:note" mandatory="false">
                 <expectedAttributes>
+                    <!--DMF Datové disky 0.1 uvádí hodnoty podle polí MARC, pro jiná pole 5XX typ nepředepisuje; jiná hodnota je proto jen varování (issue #253)-->
                     <attribute name="type" mandatory="false">
-                        <expectedContent>
+                        <recommendedContent>
                             <oneOf>
                                 <value>ownership</value>
-                                <value>identification</value>
+                                <value>version identification</value>
                                 <value>statement of responsibility</value>
                                 <value>creation/production credits</value>
                                 <value>language</value>
                             </oneOf>
-                        </expectedContent>
+                        </recommendedContent>
                     </attribute>
                 </expectedAttributes>
                 <expectedContent/>
