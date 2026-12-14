@@ -133,7 +133,8 @@ public class PrimaryMetsFilegroupsConfigTest {
         String log = FdmfTestSupport.run(dmf, pspDir);
         List<String> lines = new ArrayList<>();
         boolean inRule = false;
-        for (String line : log.split("\n")) {
+        // na Windows konci radky logu znaky CR LF
+        for (String line : log.split("\r?\n")) {
             if (line.startsWith("Pravidlo " + RULE + ":")) {
                 inRule = true;
                 lines.add(line);
