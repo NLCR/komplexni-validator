@@ -12,9 +12,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 /**
- * Odkazy z aplikace na wiki. Po dobu bety 3.0 míří dočasně na stránky s příponou {@code -3.0-beta} (hlavní stránky
- * wiki popisují verzi 2.9). Test připomene vrácení odkazů: u finální verze (bez přípony předvydání) selže, dokud
- * odkazy na stránky bety v kódu zůstávají.
+ * Odkazy z aplikace na wiki. Po dobu bety 3.0 mířily dočasně na stránky s příponou {@code -3.0-beta} (hlavní stránky
+ * wiki tehdy popisovaly verzi 2.9), od finální 3.0 míří na hlavní stránky. Test hlídá, aby finální verze (bez přípony
+ * předvydání) neodkazovala na stránky wiki pro betu.
  */
 public class WikiLinksTest {
 

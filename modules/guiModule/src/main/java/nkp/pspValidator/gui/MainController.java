@@ -93,10 +93,10 @@ public class MainController extends AbstractController implements ValidationStat
     private static Logger LOG = Logger.getLogger(MainController.class.getSimpleName());
 
     //TODO: nahradit konkretni wiki strankou
-    /** DOČASNĚ PRO BETU 3.0: úvodní stránka dokumentace bety; před finální 3.0 vrátit na kořen wiki (hlídá WikiLinksTest). */
+    /** Úvodní stránka wiki projektu (odkazy na stránky wiki pro předvydání hlídá WikiLinksTest). */
+    static final String URL_ONLINE_HELP = "https://github.com/NLCR/komplexni-validator/wiki";
     /** Bublina ozubeného kola u odkazů na výstupy. */
     static final String OUTPUT_SETTINGS_TOOLTIP = "Nastavení výstupů validace (záložka Adresáře a protokoly), platí pro další validace i pro Validovat znovu";
-    static final String URL_ONLINE_HELP = "https://github.com/NLCR/komplexni-validator/wiki/Home-3.0-beta";
     /** Bublina „Validovat znovu“ (tlačítko a položka menu). */
     static final String RERUN_TOOLTIP = "Spustí validaci stejného zdroje znovu, bez dialogu. Z dialogu Nová validace se "
             + "použijí stejné volby (vynucené verze, vypnuté nástroje), z Nastavení aktuální hodnoty (výchozí verze DMF, "
