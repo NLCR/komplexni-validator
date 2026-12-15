@@ -220,6 +220,6 @@ public class RerunStateTest {
         assertEquals(Arrays.asList("disable", "zip"), launcher.calls);
         assertEquals(zip, launcher.files.get(0));
         assertEquals(EnumSet.of(ExternalUtil.JPYLYZER), launcher.disabled.get(0));
-        assertEquals("txt=false,xml=false,verbosity=3", launcher.outputs.get(0));
+        assertEquals("txt=false,xml=true,verbosity=3", launcher.outputs.get(0));
     }
 }

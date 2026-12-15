@@ -104,7 +104,8 @@ public class ValidationRequestTest {
         assertEquals("1.4", launcher.params.preferredDmfMonVersion);
         assertNull(launcher.params.forcedDmfMonVersion);
         assertTrue(launcher.txt);
-        assertFalse(launcher.xml);
+        //nenastaveny protokol v XML: vychozi stav zapnuto
+        assertTrue(launcher.xml);
         assertEquals(2, launcher.verbosity);
     }
 
@@ -119,8 +120,9 @@ public class ValidationRequestTest {
         //prazdna sada: nastroje vypnute pri predchozi validaci se znovu zapnou
         assertTrue(launcher.disabled.isEmpty());
         assertEquals(zip, launcher.file);
+        //nic nenastaveno: protokol v XML ano, textovy log ne
         assertFalse(launcher.txt);
-        assertFalse(launcher.xml);
+        assertTrue(launcher.xml);
         assertEquals(3, launcher.verbosity);
     }
 

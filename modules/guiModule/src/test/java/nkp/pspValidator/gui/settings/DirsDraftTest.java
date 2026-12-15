@@ -32,7 +32,8 @@ public class DirsDraftTest {
         DirsDraft draft = new DirsDraft(config);
         assertEquals(defaultLogDir, draft.getLogDir());
         assertEquals(config.getFileOrNull("validatorConfig.dir"), draft.getValidatorConfigDir());
-        assertFalse(draft.isCreateXmlLog());
+        //vychozi stav od 3.0: protokol v XML ano, textovy log ne
+        assertTrue(draft.isCreateXmlLog());
         assertFalse(draft.isCreateTxtLog());
         assertEquals(OutputSettings.Verbosity.ALL, draft.getVerbosity());
         assertFalse(draft.isChanged());
@@ -46,11 +47,12 @@ public class DirsDraftTest {
     @Test
     public void onlyChangedValuesAreSaved() throws Exception {
         DirsDraft draft = new DirsDraft(config);
-        draft.setCreateXmlLog(true);
+        //protokol v XML je ve vychozim stavu zapnuty, zmenou je jeho vypnuti
+        draft.setCreateXmlLog(false);
         assertTrue(draft.isChanged());
         assertNull(config.getStringOrDefault("psp_validation.create_xml_log", null));
         draft.save();
-        assertEquals("true", config.getStringOrDefault("psp_validation.create_xml_log", null));
+        assertEquals("false", config.getStringOrDefault("psp_validation.create_xml_log", null));
         assertNull(config.getStringOrDefault("psp_validation.create_txt_log", null));
         assertNull(config.getStringOrDefault("text_log.verbosity", null));
     }

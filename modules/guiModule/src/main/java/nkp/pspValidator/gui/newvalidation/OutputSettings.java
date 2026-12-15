@@ -7,7 +7,8 @@ import java.util.List;
 
 /**
  * Výstupy validace (XML protokol, textový log a jeho podrobnost) uložené ve stejných klíčích config.properties jako
- * u dřívějších dialogů validace. Výchozí hodnoty také stejné: bez protokolu, bez logu, podrobnost 3 (úplně vše).
+ * u dřívějších dialogů validace. Výchozí hodnoty: protokol v XML ano (od 3.0; dřívější dialogy ho měly vypnutý
+ * a uživatel po validaci neměl žádný výstup na disku), textový log ne, podrobnost 3 (úplně vše).
  */
 public class OutputSettings {
 
@@ -63,7 +64,7 @@ public class OutputSettings {
     }
 
     public boolean isCreateXmlLog() {
-        return config.getBooleanOrDefault(ConfigurationManager.PROP_PSP_VALIDATION_CREATE_XML_LOG, false);
+        return config.getBooleanOrDefault(ConfigurationManager.PROP_PSP_VALIDATION_CREATE_XML_LOG, true);
     }
 
     public void setCreateXmlLog(boolean create) {

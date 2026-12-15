@@ -274,6 +274,52 @@
     -fx-background-color: -kv-primary;
 }
 
+/* odkaz na vystup validace s ikonou slozky (OutputLink); kdyz vystup nevznikl, je cely sedy a neaktivni */
+.output-link {
+    -fx-spacing: 8;
+    -fx-alignment: center-left;
+}
+
+.output-missing .link:disabled,
+.output-missing .reveal-link:disabled {
+    -fx-opacity: 1;
+}
+
+.output-missing .link {
+    -fx-text-fill: #8a8a8a;
+    -fx-underline: false;
+}
+
+.output-missing .folder-icon {
+    -fx-background-color: #b0b0b0;
+}
+
+/* odkaz jen s ikonou (ozubene kolo: nastaveni vystupu) */
+.icon-link {
+    -fx-padding: 0 2 0 2;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.icon-link:disabled {
+    -fx-opacity: 0.4;
+}
+
+.settings-icon {
+    -fx-shape: "M19.14 12.94 c0.04 -0.3 0.06 -0.61 0.06 -0.94 s-0.02 -0.64 -0.07 -0.94 l2.03 -1.58 a0.49 0.49 0 0 0 0.12 -0.61 l-1.92 -3.32 a0.49 0.49 0 0 0 -0.59 -0.22 l-2.39 0.96 a7 7 0 0 0 -1.62 -0.94 l-0.36 -2.54 a0.48 0.48 0 0 0 -0.48 -0.41 h-3.84 a0.48 0.48 0 0 0 -0.47 0.41 l-0.36 2.54 c-0.59 0.24 -1.13 0.57 -1.62 0.94 l-2.39 -0.96 a0.49 0.49 0 0 0 -0.59 0.22 l-1.92 3.32 a0.48 0.48 0 0 0 0.12 0.61 l2.03 1.58 c-0.05 0.3 -0.09 0.63 -0.09 0.94 s0.02 0.64 0.07 0.94 l-2.03 1.58 a0.49 0.49 0 0 0 -0.12 0.61 l1.92 3.32 c0.12 0.22 0.37 0.29 0.59 0.22 l2.39 -0.96 c0.5 0.38 1.03 0.7 1.62 0.94 l0.36 2.54 c0.05 0.24 0.24 0.41 0.48 0.41 h3.84 c0.24 0 0.44 -0.17 0.47 -0.41 l0.36 -2.54 c0.59 -0.24 1.13 -0.56 1.62 -0.94 l2.39 0.96 c0.22 0.08 0.47 0 0.59 -0.22 l1.92 -3.32 a0.48 0.48 0 0 0 -0.12 -0.61 z M12 15.6 a3.6 3.6 0 1 1 0 -7.2 a3.6 3.6 0 0 1 0 7.2 z";
+    -fx-background-color: -kv-link;
+    -fx-min-width: 14;
+    -fx-pref-width: 14;
+    -fx-max-width: 14;
+    -fx-min-height: 14;
+    -fx-pref-height: 14;
+    -fx-max-height: 14;
+}
+
+.icon-link:hover .settings-icon {
+    -fx-background-color: -kv-primary;
+}
+
 /* ===== tabulky ===== */
 
 /* radek zahlavi tabulky slozene z vlastnich uzlu (HBox, GridPane) */

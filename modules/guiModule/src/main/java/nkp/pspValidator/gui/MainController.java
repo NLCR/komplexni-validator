@@ -30,6 +30,7 @@ import nkp.pspValidator.gui.group.GroupZipLayout;
 import nkp.pspValidator.gui.group.PackageStatus;
 import nkp.pspValidator.gui.newvalidation.DmfParamsBuilder;
 import nkp.pspValidator.gui.newvalidation.DocumentTypes;
+import nkp.pspValidator.gui.newvalidation.OutputSettings;
 import nkp.pspValidator.gui.newvalidation.ToolChecks;
 import nkp.pspValidator.gui.newvalidation.UnpackProgress;
 import nkp.pspValidator.gui.newvalidation.ValidationRequest;
@@ -93,11 +94,13 @@ public class MainController extends AbstractController implements ValidationStat
 
     //TODO: nahradit konkretni wiki strankou
     /** DOČASNĚ PRO BETU 3.0: úvodní stránka dokumentace bety; před finální 3.0 vrátit na kořen wiki (hlídá WikiLinksTest). */
+    /** Bublina ozubeného kola u odkazů na výstupy. */
+    static final String OUTPUT_SETTINGS_TOOLTIP = "Nastavení výstupů validace (záložka Adresáře a protokoly), platí pro další validace i pro Validovat znovu";
     static final String URL_ONLINE_HELP = "https://github.com/NLCR/komplexni-validator/wiki/Home-3.0-beta";
     /** Bublina „Validovat znovu“ (tlačítko a položka menu). */
     static final String RERUN_TOOLTIP = "Spustí validaci stejného zdroje znovu, bez dialogu. Z dialogu Nová validace se "
-            + "použijí stejné volby (vynucené verze, vypnuté nástroje, výstupy, podrobnost logu), z Nastavení aktuální "
-            + "hodnoty (výchozí verze DMF, přeskakovaná pravidla, adresář protokolů).";
+            + "použijí stejné volby (vynucené verze, vypnuté nástroje), z Nastavení aktuální hodnoty (výchozí verze DMF, "
+            + "přeskakovaná pravidla, protokol XML, textový log a jejich adresář).";
     /** Bublina „Validovat znovu jen tento balík“ v tabulce skupiny. */
     static final String RERUN_ONE_TOOLTIP = "Validuje znovu jen vybraný balík se stejnými volbami dialogu Nová validace "
             + "jako skupina a s aktuálním Nastavením; výsledky ostatních balíků zůstanou.";
@@ -164,6 +167,8 @@ public class MainController extends AbstractController implements ValidationStat
     Hyperlink xmlLogLink;
     @FXML
     Hyperlink txtLogLink;
+    @FXML
+    Hyperlink outputSettingsLink;
     @FXML
     Label verdictBadge;
     @FXML
@@ -245,6 +250,8 @@ public class MainController extends AbstractController implements ValidationStat
     @FXML
     Hyperlink packageTxtLink;
     @FXML
+    Hyperlink packageOutputSettingsLink;
+    @FXML
     SplitPane resultsSplit;
     @FXML
     VBox packageMessagePane;
@@ -299,6 +306,12 @@ public class MainController extends AbstractController implements ValidationStat
     /** jen pro SnapshotMode: zastavení vlákna validace v definovaném bodě */
     private volatile RunHook runHook;
     private ValidationRequest currentRequest;
+
+    /** Odkazy na výstupy v horní liště a u vybraného balíku skupiny (vzniknou v initLinks). */
+    private OutputLink xmlOutput;
+    private OutputLink txtOutput;
+    private OutputLink packageXmlOutput;
+    private OutputLink packageTxtOutput;
 
     private File logTxtFile;
     private File logXmlFile;
@@ -405,10 +418,16 @@ public class MainController extends AbstractController implements ValidationStat
      * u online nápovědy, bubliny „Validovat znovu“.
      */
     private void initLinks() {
-        Links.addRevealLinkAfter(xmlLogLink, this::shownXmlProtocol);
-        Links.addRevealLinkAfter(txtLogLink, this::shownTxtLog);
-        Links.addRevealLinkAfter(packageXmlLink, this::shownXmlProtocol);
-        Links.addRevealLinkAfter(packageTxtLink, this::shownTxtLog);
+        xmlOutput = new OutputLink(xmlLogLink, this::shownXmlProtocol, OutputLink.Output.XML_PROTOCOL);
+        txtOutput = new OutputLink(txtLogLink, this::shownTxtLog, OutputLink.Output.TXT_LOG);
+        packageXmlOutput = new OutputLink(packageXmlLink, this::shownXmlProtocol, OutputLink.Output.XML_PROTOCOL);
+        packageTxtOutput = new OutputLink(packageTxtLink, this::shownTxtLog, OutputLink.Output.TXT_LOG);
+        for (Hyperlink settingsLink : new Hyperlink[]{outputSettingsLink, packageOutputSettingsLink}) {
+            settingsLink.setGraphic(Links.settingsIcon());
+            settingsLink.setTooltip(new Tooltip(OUTPUT_SETTINGS_TOOLTIP));
+            //Nastavení není za běhu validace dostupné (skupina: další balíky se ještě validují)
+            settingsLink.disableProperty().bind(menuSettings.disableProperty());
+        }
         revealLogXmlMenuItem.setGraphic(Links.folderIcon());
         revealLogTxtMenuItem.setGraphic(Links.folderIcon());
         revealLogXmlMenuItem.disableProperty().bind(showLogXmlMenuItem.disableProperty());
@@ -906,9 +925,10 @@ public class MainController extends AbstractController implements ValidationStat
 
         //odkazy na vystupy, ktere si validace vyzadala (protokol XML jadro dopisuje az po ohlaseni konce validace)
         boolean finished = content.getPhase() == ResultHeader.Phase.FINISHED;
-        setVisibleManaged(xmlLogLink, finished && logXmlFile != null);
-        setVisibleManaged(txtLogLink, finished && logTxtFile != null);
-        setVisibleManaged(headerLinks, finished && (logXmlFile != null || logTxtFile != null));
+        //vystup, ktery nevznikl, zustava videt sede s vysvetlenim, aby bylo jasne, co aplikace umi vytvorit
+        xmlOutput.update(finished, logXmlFile != null);
+        txtOutput.update(finished, logTxtFile != null);
+        setVisibleManaged(headerLinks, finished);
     }
 
     /** Barva odznaku s počtem (třída úrovně, nebo šedá při nule), ostatní třídy odznaku zůstávají. */
@@ -1978,9 +1998,10 @@ public class MainController extends AbstractController implements ValidationStat
             //stejne vypnute nastroje jako pri behu cele skupiny
             main.getValidationDataManager().getExternalUtilManager().setUtilsDisabled(currentRequest.getDisabledUtils());
         }
-        //preferovane verze z aktualniho Nastaveni, ostatni volby z behu skupiny (stejne jako „Validovat znovu“)
+        //preferovane verze a vystupy z aktualniho Nastaveni, ostatni volby z behu skupiny (stejne jako „Validovat znovu“)
+        OutputSettings outputs = currentOutputSettings();
         groupParams = new GroupParams(DmfParamsBuilder.withCurrentPreferred(groupParams.params, currentVersionSettings()),
-                groupParams.createTxtLog, groupParams.createXmlLog, groupParams.verbosity);
+                outputs.isCreateTxtLog(), outputs.isCreateXmlLog(), outputs.getVerbosity().getLevel());
         followRunning = false;
         selectGroupItem(item);
         startGroupRun(Collections.singletonList(item), currentRequest, true);
@@ -2072,8 +2093,14 @@ public class MainController extends AbstractController implements ValidationStat
             packageSubtitle.setText(subtitle);
             packageSubtitle.setTooltip(new Tooltip(subtitle));
             boolean done = shownItem.getStatus().isDone();
-            setVisibleManaged(packageXmlLink, done && shownItem.getXmlProtocol() != null);
-            setVisibleManaged(packageTxtLink, done && shownItem.getTxtLog() != null);
+            boolean hasXml = done && shownItem.getXmlProtocol() != null;
+            boolean hasTxt = done && shownItem.getTxtLog() != null;
+            //balik bez verdiktu (chyba, zruseno, nevalidovano) vystupy nema z jineho duvodu nez kvuli nastaveni
+            boolean hasVerdict = shownItem.getStatus() == PackageStatus.VALID || shownItem.getStatus() == PackageStatus.INVALID;
+            boolean showOutputs = hasVerdict || hasXml || hasTxt;
+            packageXmlOutput.update(showOutputs, hasXml);
+            packageTxtOutput.update(showOutputs, hasTxt);
+            setVisibleManaged(packageOutputSettingsLink, showOutputs);
             message = GroupDetailTexts.message(shownItem, shownManager != null, groupDetails.wasEvicted(shownItem));
         }
         packageMessage.setText(message);
@@ -2324,12 +2351,17 @@ public class MainController extends AbstractController implements ValidationStat
         if (!rerunState.canRerun()) {
             return;
         }
-        main.launchValidation(rerunState.requestForRerun().forRerun(currentVersionSettings()));
+        main.launchValidation(rerunState.requestForRerun().forRerun(currentVersionSettings(), currentOutputSettings()));
     }
 
     /** Verze DMF podle aktuálního nastavení (pro „Validovat znovu“). */
     private VersionSettings currentVersionSettings() {
         return new VersionSettings(main.getConfigurationManager(), main.getValidationDataManager().getFdmfRegistry());
+    }
+
+    /** Výstupy validace podle aktuálního nastavení (pro „Validovat znovu“). */
+    private OutputSettings currentOutputSettings() {
+        return new OutputSettings(main.getConfigurationManager());
     }
 
     /** Pro SnapshotMode: seznam zobrazený v panelu problémů (kontrola, že se při událostech nepřestavuje). */
@@ -2423,6 +2455,11 @@ public class MainController extends AbstractController implements ValidationStat
     /** Menu Nastavení → Nastavení… */
     public void showSettings(ActionEvent actionEvent) {
         main.showSettingsDialog(null);
+    }
+
+    /** Ozubené kolo u odkazů na výstupy: Nastavení na záložce Adresáře a protokoly. */
+    public void showOutputSettings(ActionEvent actionEvent) {
+        main.showSettingsDialog(SettingsTab.DIRS);
     }
 
     /** Odkaz „Zkontrolovat nástroje“ v prázdném stavu: Nastavení na záložce Externí nástroje. */

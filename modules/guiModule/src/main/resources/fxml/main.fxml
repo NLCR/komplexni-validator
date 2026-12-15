@@ -82,6 +82,8 @@ Vzhled v base.css (trida main-root a nasledujici).
                     <HBox fx:id="headerLinks" styleClass="main-header-links">
                         <Hyperlink fx:id="xmlLogLink" text="Protokol XML" styleClass="link" onAction="#showLogXml"/>
                         <Hyperlink fx:id="txtLogLink" text="Textový log" styleClass="link" onAction="#showLogTxt"/>
+                        <!--nastaveni vystupu: otevre Nastaveni na zalozce Adresare a protokoly (ikona v MainController)-->
+                        <Hyperlink fx:id="outputSettingsLink" styleClass="icon-link" onAction="#showOutputSettings"/>
                     </HBox>
                 </VBox>
                 <Label fx:id="verdictBadge" styleClass="verdict" minWidth="-Infinity"/>
@@ -171,6 +173,8 @@ Vzhled v base.css (trida main-root a nasledujici).
                                            minWidth="-Infinity"/>
                                 <Hyperlink fx:id="packageTxtLink" text="Textový log" styleClass="link" onAction="#showLogTxt"
                                            minWidth="-Infinity"/>
+                                <Hyperlink fx:id="packageOutputSettingsLink" styleClass="icon-link"
+                                           onAction="#showOutputSettings" minWidth="-Infinity"/>
                             </HBox>
                             <HBox styleClass="filter-bar">
                                 <Label text="Zobrazit" styleClass="text-muted"/>

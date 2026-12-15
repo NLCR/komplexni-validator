@@ -13,7 +13,7 @@ import java.util.Set;
  * a preferované verze všech typů), výstupy a nástroje vypnuté jen pro tuto validaci.
  * <p>
  * Neměnná hodnota: parametry pro {@link DmfDetector} se při vytvoření, při čtení i při každém spuštění kopírují.
- * Pro „Validovat znovu“ vznikne z požadavku nový přes {@link #forRerun(VersionSettings)}: volby dialogu (zdroj, vynucené
+ * Pro „Validovat znovu“ vznikne z požadavku nový přes {@link #forRerun(VersionSettings, OutputSettings)}: volby dialogu (zdroj, vynucené
  * verze, výstupy, podrobnost logu, vypnuté nástroje) zůstanou, preferované verze se vezmou z aktuálního Nastavení.
  */
 public class ValidationRequest {
@@ -72,13 +72,15 @@ public class ValidationRequest {
     }
 
     /**
-     * Požadavek pro „Validovat znovu“: stejný zdroj, vynucené verze, výstupy, podrobnost logu a vypnuté nástroje,
-     * preferované (výchozí) verze z aktuálního nastavení. Přeskakované sekce a adresář logů se čtou z nastavení až při
-     * běhu, takže se také projeví aktuální Nastavení.
+     * Požadavek pro „Validovat znovu“: stejný zdroj, vynucené verze a vypnuté nástroje, preferované (výchozí) verze
+     * a výstupy (protokol XML, textový log, jeho podrobnost) z aktuálního nastavení; výstupy se nastavují i z výsledku
+     * validace (ozubené kolo u odkazů) a změna se má při opakování projevit. Přeskakované sekce a adresář logů se čtou
+     * z nastavení až při běhu, takže se také projeví aktuální Nastavení.
      */
-    public ValidationRequest forRerun(VersionSettings currentSettings) {
-        return new ValidationRequest(source, file, DmfParamsBuilder.withCurrentPreferred(params, currentSettings),
-                createTxtLog, createXmlLog, verbosity, disabledUtils);
+    public ValidationRequest forRerun(VersionSettings currentVersions, OutputSettings currentOutputs) {
+        return new ValidationRequest(source, file, DmfParamsBuilder.withCurrentPreferred(params, currentVersions),
+                currentOutputs.isCreateTxtLog(), currentOutputs.isCreateXmlLog(), currentOutputs.getVerbosity().getLevel(),
+                disabledUtils);
     }
 
     /** Spustí validaci stejnými metodami jako dřívější dialogy adresáře a ZIPu, skupinu balíků jako skupinu. */

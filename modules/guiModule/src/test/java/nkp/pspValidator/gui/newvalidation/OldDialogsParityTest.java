@@ -293,7 +293,8 @@ public class OldDialogsParityTest {
     @Test
     public void outputsDefaultsAndKeysAsOldDialogs() {
         OutputSettings outputs = new OutputSettings(config);
-        assertFalse(outputs.isCreateXmlLog());
+        //jedina zamerna odchylka od starych dialogu: protokol v XML je od 3.0 ve vychozim stavu zapnuty
+        assertTrue(outputs.isCreateXmlLog());
         assertFalse(outputs.isCreateTxtLog());
         assertEquals(3, outputs.getVerbosity().getLevel());
         outputs.setCreateXmlLog(true);

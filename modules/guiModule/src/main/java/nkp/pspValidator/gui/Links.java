@@ -51,6 +51,13 @@ public final class Links {
         return icon;
     }
 
+    /** Ikona ozubeného kola: odkaz do Nastavení. */
+    public static Region settingsIcon() {
+        Region icon = new Region();
+        icon.getStyleClass().add("settings-icon");
+        return icon;
+    }
+
     /** Třída odkazu na web; v FXML stačí ji uvést, značku doplní {@link #markExternalLinks(Parent)}. */
     public static final String EXTERNAL_LINK_CLASS = "external-link";
 

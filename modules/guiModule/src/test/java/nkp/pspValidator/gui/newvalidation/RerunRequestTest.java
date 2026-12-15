@@ -59,7 +59,7 @@ public class RerunRequestTest {
         versions.setPreferredVersion(Dmf.Type.MONOGRAPH, "2.0");
         versions.setPreferredVersion(Dmf.Type.FUND_UNIT, null);
 
-        DmfDetector.Params rerun = original.forRerun(new VersionSettings(config, registry)).getParams();
+        DmfDetector.Params rerun = original.forRerun(new VersionSettings(config, registry), new OutputSettings(config)).getParams();
         assertEquals("2.0", rerun.preferredDmfMonVersion);
         assertNull("vypnutá výchozí verze se nepředává", rerun.preferredDmfFduVersion);
         //puvodni pozadavek se nezmenil
@@ -75,30 +75,30 @@ public class RerunRequestTest {
         versions.setForcedVersion(Dmf.Type.FUND_UNIT, null);
         versions.setForcedVersion(Dmf.Type.MONOGRAPH, "2.0");
 
-        DmfDetector.Params rerun = original.forRerun(new VersionSettings(config, registry)).getParams();
+        DmfDetector.Params rerun = original.forRerun(new VersionSettings(config, registry), new OutputSettings(config)).getParams();
         assertEquals("0.1", rerun.forcedDmfFduVersion);
         assertNull(rerun.forcedDmfMonVersion);
         assertNull(rerun.forcedDmfPerVersion);
     }
 
     @Test
-    public void otherDialogChoicesAreKeptOnRerun() throws Exception {
+    public void outputsFollowSettingsAndOtherChoicesAreKeptOnRerun() throws Exception {
         File dir = tmp.newFolder("balik");
         ValidationRequest original = requestFromDialog(dir);
 
-        //zmena vystupu v nastaveni (dialog je pri dalsi validaci predvyplni) opakovani nemeni
+        //zmena vystupu v Nastaveni po validaci se pri opakovani projevi (hlaseni uzivatele 15. 12. 2026)
         OutputSettings outputs = new OutputSettings(config);
         outputs.setCreateTxtLog(false);
         outputs.setCreateXmlLog(true);
         outputs.setVerbosity(OutputSettings.Verbosity.ALL);
 
-        ValidationRequest rerun = original.forRerun(new VersionSettings(config, registry));
+        ValidationRequest rerun = original.forRerun(new VersionSettings(config, registry), new OutputSettings(config));
         assertNotSame(original, rerun);
         assertEquals(ValidationSource.DIRECTORY, rerun.getSource());
         assertEquals(dir, rerun.getFile());
-        assertTrue(rerun.isCreateTxtLog());
-        assertFalse(rerun.isCreateXmlLog());
-        assertEquals(2, rerun.getVerbosity());
+        assertFalse(rerun.isCreateTxtLog());
+        assertTrue(rerun.isCreateXmlLog());
+        assertEquals(3, rerun.getVerbosity());
         assertEquals(EnumSet.of(ExternalUtil.KAKADU), rerun.getDisabledUtils());
     }
 
@@ -106,7 +106,7 @@ public class RerunRequestTest {
     public void unchangedSettingsGiveSameParams() throws Exception {
         ValidationRequest original = requestFromDialog(tmp.newFolder("balik"));
         DmfDetector.Params before = original.getParams();
-        DmfDetector.Params rerun = original.forRerun(new VersionSettings(config, registry)).getParams();
+        DmfDetector.Params rerun = original.forRerun(new VersionSettings(config, registry), new OutputSettings(config)).getParams();
         assertEquals("1.4", rerun.preferredDmfMonVersion);
         assertEquals("0.2", rerun.preferredDmfFduVersion);
         assertEquals("0.1", rerun.forcedDmfFduVersion);
@@ -158,7 +158,7 @@ public class RerunRequestTest {
         versions.setPreferredVersion(Dmf.Type.FUND_UNIT, "0.1");
         final DmfDetector.Params[] launched = new DmfDetector.Params[1];
         final Set<?>[] disabled = new Set<?>[1];
-        original.forRerun(new VersionSettings(config, registry)).launch(new ValidationRequest.Launcher() {
+        original.forRerun(new VersionSettings(config, registry), new OutputSettings(config)).launch(new ValidationRequest.Launcher() {
             @Override
             public void setUtilsDisabled(Set<ExternalUtil> utils) {
                 disabled[0] = utils;
